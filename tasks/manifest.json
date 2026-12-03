@@ -1,0 +1,52 @@
+[
+  {
+    "task_id": "SB-01",
+    "instance_id": "django__django-11179",
+    "repo": "django/django",
+    "base_commit": "19fc6376ce67d01ca37a91ef2f55ef769f50513a",
+    "difficulty": "<15 min fix",
+    "n_files": 1,
+    "n_lines": 1,
+    "f2p": 1
+  },
+  {
+    "task_id": "SB-02",
+    "instance_id": "pydata__xarray-3677",
+    "repo": "pydata/xarray",
+    "base_commit": "ef6e6a7b86f8479b9a1fecf15ad5b88a2326b31e",
+    "difficulty": "15 min - 1 hour",
+    "n_files": 1,
+    "n_lines": 1,
+    "f2p": 1
+  },
+  {
+    "task_id": "SB-03",
+    "instance_id": "pylint-dev__pylint-7080",
+    "repo": "pylint-dev/pylint",
+    "base_commit": "3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0",
+    "difficulty": "15 min - 1 hour",
+    "n_files": 1,
+    "n_lines": 1,
+    "f2p": 1
+  },
+  {
+    "task_id": "SB-04",
+    "instance_id": "scikit-learn__scikit-learn-14141",
+    "repo": "scikit-learn/scikit-learn",
+    "base_commit": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+    "difficulty": "<15 min fix",
+    "n_files": 1,
+    "n_lines": 1,
+    "f2p": 1
+  },
+  {
+    "task_id": "SB-05",
+    "instance_id": "sphinx-doc__sphinx-8269",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "1e2ccd8f0eca0870cf6f8fce6934e2da8eba9b72",
+    "difficulty": "<15 min fix",
+    "n_files": 1,
+    "n_lines": 1,
+    "f2p": 1
+  }
+]
