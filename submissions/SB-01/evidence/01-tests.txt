@@ -1,0 +1,28 @@
+=== red: base source + new test ===
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/work/django/tests/delete/tests.py", line 475, in test_fast_delete_sets_pk_to_none
+    self.assertIsNone(b.pk)
+AssertionError: 1 is not None
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...
+Testing against Django installed in '/workspace/work/django/django' with up to 176 processes
+System check identified no issues (0 silenced).
+exit=1
+
+=== green: fixed source + new test ===
+$ PYTHONPATH=. python tests/runtests.py delete.tests.FastDeleteTests.test_fast_delete_sets_pk_to_none -v 1
+Creating test database for alias 'default'...
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+Destroying test database for alias 'default'...
+Testing against Django installed in '/workspace/work/django/django' with up to 176 processes
+System check identified no issues (0 silenced).
+exit=0

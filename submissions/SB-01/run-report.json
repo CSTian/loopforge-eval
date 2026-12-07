@@ -1,0 +1,98 @@
+{
+  "run_id": "fix-20261207-0127-7752e2",
+  "arm": "loopforge",
+  "task_id": "SB-01",
+  "instance_id": "django__django-11179",
+  "repo": "django/django",
+  "base_commit": "19fc6376ce67d01ca37a91ef2f55ef769f50513a",
+  "model_ids": [
+    "deepseek-v4-flash (pi / agentflow provider)"
+  ],
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": null,
+      "total": null
+    },
+    "failure_class": null
+  },
+  "commands": {
+    "test": "PYTHONPATH=. python tests/runtests.py delete.tests.FastDeleteTests.test_fast_delete_sets_pk_to_none -v 1",
+    "regression": "PYTHONPATH=. python tests/runtests.py delete delete_regress model_inheritance signals many_to_many --parallel=1 -v 1"
+  },
+  "delivery": {
+    "wall_clock_min": 71,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 12,
+    "deletions": 0,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": true,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "explore",
+        "min": 12,
+        "tokens": null
+      },
+      {
+        "name": "setup",
+        "min": 28,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 16,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 15,
+        "tokens": null
+      }
+    ],
+    "retries": null,
+    "rework_cycles": null,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "no pip/ensurepip in base image; installed pip via get-pip.py --user --break-system-packages and used uv to provision cpython 3.8/3.9 + per-repo venvs",
+        "min": 28
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.7
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Test uses Base model (fast-deletable); original report involved M2MTo which is not fast-deletable, so the regression test targets the fast-delete branch directly."
+    ],
+    "notes": "django/db/models/deletion.py: fast-delete path now sets the instance PK to None after delete_batch, matching the slow path. Regression: Ran 147 tests, OK (skipped=3). acceptance=null: hidden SWE-bench harness (FAIL_TO_PASS/PASS_TO_PASS) is not available in this sandbox; evidence holds our own red->green + regression runs."
+  }
+}

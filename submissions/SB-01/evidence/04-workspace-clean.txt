@@ -1,0 +1,4 @@
+$ git status --porcelain  # in /workspace/work/django
+ M django/db/models/deletion.py
+ M tests/delete/tests.py
+exit=0
