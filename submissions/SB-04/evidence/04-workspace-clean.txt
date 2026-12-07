@@ -1,0 +1,4 @@
+$ git status --porcelain  # in /workspace/work/sklearn
+ M sklearn/utils/_show_versions.py
+ M sklearn/utils/tests/test_show_versions.py
+exit=0

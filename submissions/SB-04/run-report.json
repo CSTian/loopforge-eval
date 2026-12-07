@@ -1,0 +1,98 @@
+{
+  "run_id": "fix-20261207-0127-7752e2",
+  "arm": "loopforge",
+  "task_id": "SB-04",
+  "instance_id": "scikit-learn__scikit-learn-14141",
+  "repo": "scikit-learn/scikit-learn",
+  "base_commit": "3d997697fdd166eff428ea9fd35734b6a8ba113e",
+  "model_ids": [
+    "deepseek-v4-flash (pi / agentflow provider)"
+  ],
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": null,
+      "total": null
+    },
+    "failure_class": null
+  },
+  "commands": {
+    "test": "python -m pytest sklearn/utils/tests/test_show_versions.py -q",
+    "regression": "python -m pytest sklearn/utils/tests -q"
+  },
+  "delivery": {
+    "wall_clock_min": 71,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 2,
+    "deletions": 0,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": true,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "explore",
+        "min": 12,
+        "tokens": null
+      },
+      {
+        "name": "setup",
+        "min": 28,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 16,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 15,
+        "tokens": null
+      }
+    ],
+    "retries": null,
+    "rework_cycles": null,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "no pip/ensurepip in base image; installed pip via get-pip.py --user --break-system-packages and used uv to provision cpython 3.8/3.9 + per-repo venvs",
+        "min": 28
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.7
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Needed an in-place Cython build (python setup.py build_ext --inplace) for the 0.22.dev0 tree; only .so artifacts, gitignored."
+    ],
+    "notes": "sklearn/utils/_show_versions.py: 'joblib' added to the deps list reported by sklearn.show_versions(). Regression: 348 passed, 6 skipped. acceptance=null: hidden SWE-bench harness (FAIL_TO_PASS/PASS_TO_PASS) is not available in this sandbox; evidence holds our own red->green + regression runs."
+  }
+}

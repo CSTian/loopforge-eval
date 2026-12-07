@@ -1,0 +1,8 @@
+$ python -m pytest sklearn/utils/tests -q
+=========================== short test summary info ============================
+SKIPPED [3] /workspace/work/envs/sklearn/lib/python3.8/site-packages/_pytest/unittest.py:258: Pandas not found
+SKIPPED [1] /workspace/work/envs/sklearn/lib/python3.8/site-packages/_pytest/unittest.py:258: numpydoc is required to test the docstrings
+SKIPPED [1] /workspace/work/sklearn/sklearn/utils/tests/test_validation.py:706: could not import 'pandas': No module named 'pandas'
+SKIPPED [1] /workspace/work/sklearn/sklearn/utils/tests/test_validation.py:719: could not import 'pandas': No module named 'pandas'
+348 passed, 6 skipped, 117 warnings in 18.62s
+exit=0

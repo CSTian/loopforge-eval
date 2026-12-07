@@ -1,0 +1,25 @@
+=== red: base source + new assertion ===
+        assert 'scipy' in deps_info
+        assert 'Cython' in deps_info
+        assert 'pandas' in deps_info
+        assert 'matplotlib' in deps_info
+>       assert 'joblib' in deps_info
+E       AssertionError: assert 'joblib' in {'Cython': '0.29.24', 'matplotlib': None, 'numpy': '1.18.5', 'pandas': None, ...}
+
+sklearn/utils/tests/test_show_versions.py:26: AssertionError
+1 failed, 2 passed, 3 warnings in 0.14s
+exit=1
+
+=== green: fixed source ===
+
+Python deps:
+       pip: None
+setuptools: 59.8.0
+   sklearn: 0.22.dev0
+     numpy: 1.18.5
+     scipy: 1.4.1
+    Cython: 0.29.24
+    pandas: None
+matplotlib: None
+    joblib: 0.14.1
+exit=0
