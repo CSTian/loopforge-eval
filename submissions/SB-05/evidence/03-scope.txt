@@ -1,0 +1,11 @@
+$ git diff --stat HEAD  # in /workspace/work/sphinx
+ sphinx/builders/linkcheck.py  |  1 +
+ tests/test_build_linkcheck.py | 21 +++++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+
+$ git diff --name-only HEAD
+sphinx/builders/linkcheck.py
+tests/test_build_linkcheck.py
+untracked (excluded from patch):
+tests/roots/test-linkcheck-anchor-error/conf.py
+tests/roots/test-linkcheck-anchor-error/links.txt

@@ -1,0 +1,5 @@
+$ git status --porcelain  # in /workspace/work/sphinx
+ M sphinx/builders/linkcheck.py
+ M tests/test_build_linkcheck.py
+?? tests/roots/test-linkcheck-anchor-error/
+exit=0

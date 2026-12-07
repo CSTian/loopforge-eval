@@ -1,0 +1,19 @@
+=== red: base source + new test ===
+$ PYTHONPATH=. python -m pytest tests/test_build_linkcheck.py -q -k test_linkcheck_reports_http_error_instead_of_missing_anchor
+tests/test_build_linkcheck.py::test_linkcheck_reports_http_error_instead_of_missing_anchor
+  /workspace/work/sphinx/sphinx/jinja2glue.py:106: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    def warning(context: Dict, message: str, *args: Any, **kwargs: Any) -> str:
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_build_linkcheck.py::test_linkcheck_reports_http_error_instead_of_missing_anchor
+1 failed, 5 deselected, 2 warnings in 0.16s
+exit=1
+
+=== green: fixed source + new test ===
+$ PYTHONPATH=. python -m pytest tests/test_build_linkcheck.py -q -k test_linkcheck_reports_http_error_instead_of_missing_anchor
+    def warning(context: Dict, message: str, *args: Any, **kwargs: Any) -> str:
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+1 passed, 5 deselected, 2 warnings in 0.12s
+exit=0
