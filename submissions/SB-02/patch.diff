@@ -1,0 +1,43 @@
+diff --git a/xarray/core/merge.py b/xarray/core/merge.py
+index 10c7804..e006909 100644
+--- a/xarray/core/merge.py
++++ b/xarray/core/merge.py
+@@ -805,6 +805,11 @@ def dataset_merge_method(
+ ) -> _MergeResult:
+     """Guts of the Dataset.merge method.
+     """
++    from .dataarray import DataArray
++
++    if isinstance(other, DataArray):
++        other = other.to_dataset()
++
+     # we are locked into supporting overwrite_vars for the Dataset.merge
+     # method due for backwards compatibility
+     # TODO: consider deprecating it?
+diff --git a/xarray/tests/test_merge.py b/xarray/tests/test_merge.py
+index c1e6c7a..af40a7d 100644
+--- a/xarray/tests/test_merge.py
++++ b/xarray/tests/test_merge.py
+@@ -159,6 +159,22 @@ class TestMergeMethod:
+         with raises_regex(ValueError, "should be coordinates or not"):
+             data.merge(data.reset_coords())
+ 
++    def test_merge_dataarray(self):
++        ds = xr.Dataset({"a": 0})
++        da = xr.DataArray(1, name="b")
++        expected = xr.merge([ds, da])
++        actual = ds.merge(da)
++        assert expected.identical(actual)
++        assert set(actual.data_vars) == {"a", "b"}
++
++        # Conflicts are still reported using the usual rules.
++        with pytest.raises(xr.MergeError):
++            ds.merge(xr.DataArray(2, name="a"))
++
++        # An unnamed DataArray cannot be converted into a Dataset.
++        with raises_regex(ValueError, "unable to convert unnamed DataArray"):
++            ds.merge(xr.DataArray(1))
++
+     def test_merge_broadcast_equals(self):
+         ds1 = xr.Dataset({"x": 0})
+         ds2 = xr.Dataset({"x": ("y", [0, 0])})

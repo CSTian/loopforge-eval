@@ -1,0 +1,4 @@
+$ git status --porcelain  # in /workspace/work/xarray
+ M xarray/core/merge.py
+ M xarray/tests/test_merge.py
+exit=0
