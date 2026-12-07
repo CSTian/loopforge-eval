@@ -1,0 +1,98 @@
+{
+  "run_id": "fix-20261207-0127-7752e2",
+  "arm": "loopforge",
+  "task_id": "SB-03",
+  "instance_id": "pylint-dev__pylint-7080",
+  "repo": "pylint-dev/pylint",
+  "base_commit": "3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0",
+  "model_ids": [
+    "deepseek-v4-flash (pi / agentflow provider)"
+  ],
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": null,
+      "total": null
+    },
+    "failure_class": null
+  },
+  "commands": {
+    "test": "python -m pytest tests/lint/unittest_lint.py -k test_recursive_ignore -q",
+    "regression": "python -m pytest tests/lint/ tests/config/ -q  &&  python -m pytest tests/test_self.py -q -k 'ignore or recursive'"
+  },
+  "delivery": {
+    "wall_clock_min": 71,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 15,
+    "deletions": 5,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": true,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "explore",
+        "min": 12,
+        "tokens": null
+      },
+      {
+        "name": "setup",
+        "min": 28,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 16,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 15,
+        "tokens": null
+      }
+    ],
+    "retries": null,
+    "rework_cycles": null,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "no pip/ensurepip in base image; installed pip via get-pip.py --user --break-system-packages and used uv to provision cpython 3.8/3.9 + per-repo venvs",
+        "min": 28
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.7
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Discovery-level filtering is fixed; the package-directory branch still yields the dir and expand_modules keeps an explicitly passed package's __init__.py by design (see test_expand_modules_with_ignore). Windows path separators are NOT normalized (issue output showed backslash paths); that part of the report is out of the minimal scope."
+    ],
+    "notes": "pylint/lint/pylinter.py: _discover_files() now applies ignore/ignore-patterns/ignore-paths to every file it yields (previously only to walked directories and to the top-level argument inside expand_modules). Regression: 158 passed, 2 skipped  |  8 passed, 116 deselected. acceptance=null: hidden SWE-bench harness (FAIL_TO_PASS/PASS_TO_PASS) is not available in this sandbox; evidence holds our own red->green + regression runs."
+  }
+}

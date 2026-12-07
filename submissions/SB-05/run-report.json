@@ -1,0 +1,98 @@
+{
+  "run_id": "fix-20261207-0127-7752e2",
+  "arm": "loopforge",
+  "task_id": "SB-05",
+  "instance_id": "sphinx-doc__sphinx-8269",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "1e2ccd8f0eca0870cf6f8fce6934e2da8eba9b72",
+  "model_ids": [
+    "deepseek-v4-flash (pi / agentflow provider)"
+  ],
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": null,
+      "total": null
+    },
+    "failure_class": null
+  },
+  "commands": {
+    "test": "PYTHONPATH=. python -m pytest tests/test_build_linkcheck.py -q -k test_linkcheck_reports_http_error_instead_of_missing_anchor",
+    "regression": "PYTHONPATH=. python -m pytest tests/test_build_linkcheck.py -q"
+  },
+  "delivery": {
+    "wall_clock_min": 71,
+    "commits": 1,
+    "files_changed": 4,
+    "insertions": 27,
+    "deletions": 0,
+    "test_files_touched": 2
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": true,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "explore",
+        "min": 12,
+        "tokens": null
+      },
+      {
+        "name": "setup",
+        "min": 28,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 16,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 15,
+        "tokens": null
+      }
+    ],
+    "retries": null,
+    "rework_cycles": null,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "no pip/ensurepip in base image; installed pip via get-pip.py --user --break-system-packages and used uv to provision cpython 3.8/3.9 + per-repo venvs",
+        "min": 28
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.7
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Three tests in test_build_linkcheck.py fail on this sandbox both before and after the change (documented base-commit repro); they are environment/network failures, not regressions."
+    ],
+    "notes": "sphinx/builders/linkcheck.py: call response.raise_for_status() before parsing the anchor so HTTP errors are reported as linkcheck errors instead of a bogus 'anchor not found'. Regression: 3 failed, 3 passed - the 3 failures are network-dependent (google.com) and reproduce identically at the base commit. acceptance=null: hidden SWE-bench harness (FAIL_TO_PASS/PASS_TO_PASS) is not available in this sandbox; evidence holds our own red->green + regression runs."
+  }
+}

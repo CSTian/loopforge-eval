@@ -1,0 +1,5 @@
+$ PYTHONPATH=. python -m pytest xarray/tests/test_merge.py xarray/tests/test_combine.py -q
+.............................................................x.......... [ 71%]
+............................s                                            [100%]
+99 passed, 1 skipped, 1 xfailed in 1.09s
+exit=0

@@ -1,0 +1,12 @@
+$ PYTHONPATH=. python tests/runtests.py delete delete_regress model_inheritance signals many_to_many --parallel=1 -v 1
+$ PYTHONPATH=. python tests/runtests.py delete delete_regress model_inheritance signals many_to_many --parallel=1 -v 1
+Creating test database for alias 'default'...
+..s....................................................s.......................................................................s...................
+----------------------------------------------------------------------
+Ran 147 tests in 0.837s
+
+OK (skipped=3)
+Destroying test database for alias 'default'...
+Testing against Django installed in '/workspace/work/django/django'
+System check identified no issues (0 silenced).
+exit=0

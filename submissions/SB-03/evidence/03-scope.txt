@@ -1,0 +1,9 @@
+$ git diff --stat HEAD  # in /workspace/work/pylint
+ pylint/lint/pylinter.py     | 14 +++++++++-----
+ tests/lint/unittest_lint.py |  6 ++++++
+ 2 files changed, 15 insertions(+), 5 deletions(-)
+
+$ git diff --name-only HEAD
+pylint/lint/pylinter.py
+tests/lint/unittest_lint.py
+untracked (excluded from patch):

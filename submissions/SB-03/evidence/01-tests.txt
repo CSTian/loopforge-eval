@@ -1,0 +1,18 @@
+=== red: base source + new assertion ===
+$ # base source (git stash pylint/lint/pylinter.py) + new assertion in test
+$ python -m pytest tests/lint/unittest_lint.py -k test_recursive_ignore -q
+E       AssertionError: assert '/workspace/work/pylint/tests/regrtest_data/directory/ignored_subdirectory/failing.py' not in ('/workspace/work/pylint/tests/regrtest_data/directory/ignored_subdirectory/failing.py', '/workspace/work/pylint/tests...subdirectory/module.py', '/workspace/work/pylint/tests/regrtest_data/directory/subdirectory/subsubdirectory/module.py')
+
+tests/lint/unittest_lint.py:909: AssertionError
+=========================== short test summary info ============================
+FAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-failing.py]
+FAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-patterns-failing.*]
+FAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-paths-.*ignored.*/failing.*]
+3 failed, 3 passed, 49 deselected in 0.19s
+exit=1
+
+=== green: fixed source ===
+$ python -m pytest tests/lint/unittest_lint.py -k test_recursive_ignore -q
+......                                                                   [100%]
+6 passed, 49 deselected in 0.14s
+exit=0

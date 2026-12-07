@@ -1,0 +1,66 @@
+=== post-fix: full linkcheck test file (tail 40) ===
+
+tests/test_build_linkcheck.py::test_defaults
+  /workspace/.agentflow/private-home/pi-generic-backend-delivery-implement/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/json/__init__.py:231: ResourceWarning: unclosed <ssl.SSLSocket fd=15, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6, laddr=('172.17.0.6', 47078)>
+    return _default_encoder.encode(obj)
+
+tests/test_build_linkcheck.py::test_defaults
+  /workspace/work/envs/sphinx/lib/python3.8/site-packages/urllib3/connection.py:223: ResourceWarning: unclosed <ssl.SSLSocket fd=16, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6, laddr=('172.17.0.6', 36490)>
+    if not any(isinstance(v, str) and v == SKIP_HEADER for v in values):
+
+tests/test_build_linkcheck.py::test_defaults
+  /workspace/work/envs/sphinx/lib/python3.8/site-packages/urllib3/connection.py:223: ResourceWarning: unclosed <ssl.SSLSocket fd=14, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6, laddr=('172.17.0.6', 36478)>
+    if not any(isinstance(v, str) and v == SKIP_HEADER for v in values):
+
+tests/test_build_linkcheck.py::test_defaults
+  /workspace/work/envs/sphinx/lib/python3.8/site-packages/urllib3/connection.py:223: ResourceWarning: unclosed <ssl.SSLSocket fd=15, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6, laddr=('172.17.0.6', 36504)>
+    if not any(isinstance(v, str) and v == SKIP_HEADER for v in values):
+
+tests/test_build_linkcheck.py::test_defaults
+  /workspace/work/envs/sphinx/lib/python3.8/site-packages/urllib3/connection.py:223: ResourceWarning: unclosed <ssl.SSLSocket fd=17, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6, laddr=('172.17.0.6', 36506)>
+    if not any(isinstance(v, str) and v == SKIP_HEADER for v in values):
+
+tests/test_build_linkcheck.py::test_defaults_json
+  /workspace/work/envs/sphinx/lib/python3.8/site-packages/urllib3/connectionpool.py:802: ResourceWarning: unclosed <ssl.SSLSocket fd=14, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6, laddr=('172.17.0.6', 36512)>
+    retries = retries.increment(
+
+tests/test_build_linkcheck.py::test_anchors_ignored
+  /workspace/work/envs/sphinx/lib/python3.8/site-packages/docutils/statemachine.py:722: ResourceWarning: unclosed <ssl.SSLSocket fd=15, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6, laddr=('172.17.0.6', 47094)>
+    method = getattr(self, name)
+
+tests/test_build_linkcheck.py::test_linkcheck_request_headers
+  /workspace/.agentflow/private-home/pi-generic-backend-delivery-implement/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/posixpath.py:357: ResourceWarning: unclosed <ssl.SSLSocket fd=12, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6, laddr=('172.17.0.6', 36536)>
+    for comp in comps:
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_build_linkcheck.py::test_defaults - assert "Anchor 'top' no...
+FAILED tests/test_build_linkcheck.py::test_defaults_json - assert {'code': 0,...
+FAILED tests/test_build_linkcheck.py::test_anchors_ignored - assert not "link...
+3 failed, 3 passed, 10 warnings in 6.47s
+exit=1
+
+=== base commit, patch reverted: identical failure set (tail 20) ===
+
+tests/test_build_linkcheck.py::test_defaults
+  /workspace/work/sphinx/sphinx/jinja2glue.py:106: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    def warning(context: Dict, message: str, *args: Any, **kwargs: Any) -> str:
+
+tests/test_build_linkcheck.py::test_defaults
+  /workspace/work/envs/sphinx/lib/python3.8/site-packages/urllib3/connectionpool.py:800: ResourceWarning: unclosed <ssl.SSLSocket fd=14, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6, laddr=('172.17.0.6', 55086)>
+    e = ProtocolError("Connection aborted.", e)
+
+tests/test_build_linkcheck.py::test_defaults_json
+  /workspace/work/envs/sphinx/lib/python3.8/site-packages/requests/adapters.py:60: ResourceWarning: unclosed <ssl.SSLSocket fd=13, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6, laddr=('172.17.0.6', 55140)>
+    super(BaseAdapter, self).__init__()
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_build_linkcheck.py::test_defaults - assert "Anchor 'top' no...
+FAILED tests/test_build_linkcheck.py::test_defaults_json - assert {'code': 0,...
+FAILED tests/test_build_linkcheck.py::test_anchors_ignored - assert not "link...
+3 failed, 2 deselected, 4 warnings in 4.89s
+exit=1
+
+failure sets diff (base vs post-fix):
+IDENTICAL -> pre-existing, network-dependent

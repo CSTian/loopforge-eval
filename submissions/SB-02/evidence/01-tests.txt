@@ -1,0 +1,18 @@
+=== red: base source + new test ===
+$ # base source (git stash xarray/core/merge.py) + new test
+$ PYTHONPATH=. python -m pytest xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray -q
+            "{!r} object has no attribute {!r}".format(type(self).__name__, name)
+        )
+E       AttributeError: 'DataArray' object has no attribute 'items'
+
+xarray/core/common.py:232: AttributeError
+=========================== short test summary info ============================
+FAILED xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray - At...
+1 failed in 0.45s
+exit=1
+
+=== green: fixed source + new test ===
+$ PYTHONPATH=. python -m pytest xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray -q
+.                                                                        [100%]
+1 passed in 0.42s
+exit=0

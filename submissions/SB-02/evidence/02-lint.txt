@@ -1,0 +1,16 @@
+$ flake8 xarray/core/merge.py xarray/tests/test_merge.py   # repo-local setup.cfg/.flake8, flake8 4.0.1
+
+exit=0
+
+$ black --check xarray/core/merge.py xarray/tests/test_merge.py   # black 22.3.0
+
+Oh no! 💥 💔 💥
+1 file would be reformatted, 1 file would be left unchanged.
+exit=1
+
+$ git show HEAD:xarray/core/merge.py | black --check -   # same check on base-commit content
+Oh no! 💥 💔 💥
+1 file would be reformatted.
+exit=1
+# note: black is not a project gate at this base commit (base content is also unformatted);
+#       flake8 with the repo config is the applicable static check.

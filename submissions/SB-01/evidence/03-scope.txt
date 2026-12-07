@@ -1,0 +1,9 @@
+$ git diff --stat HEAD  # in /workspace/work/django
+ django/db/models/deletion.py |  1 +
+ tests/delete/tests.py        | 11 +++++++++++
+ 2 files changed, 12 insertions(+)
+
+$ git diff --name-only HEAD
+django/db/models/deletion.py
+tests/delete/tests.py
+untracked (excluded from patch):
