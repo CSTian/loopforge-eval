@@ -1,0 +1,15 @@
+$ flake8 pylint/lint/pylinter.py tests/lint/unittest_lint.py   # repo-local setup.cfg/.flake8, flake8 4.0.1
+
+exit=0
+
+$ black --check pylint/lint/pylinter.py tests/lint/unittest_lint.py   # black 22.3.0
+All done! ✨ 🍰 ✨
+2 files would be left unchanged.
+exit=0
+
+$ git show HEAD:pylint/lint/pylinter.py | black --check -   # same check on base-commit content
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+exit=0
+# note: black is not a project gate at this base commit (base content is also unformatted);
+#       flake8 with the repo config is the applicable static check.

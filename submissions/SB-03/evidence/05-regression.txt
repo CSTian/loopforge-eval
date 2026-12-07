@@ -1,0 +1,11 @@
+$ python -m pytest tests/lint/ tests/config/ -q
+.....ss................................................................. [ 45%]
+........................................................................ [ 90%]
+................                                                         [100%]
+158 passed, 2 skipped in 4.85s
+exit=0
+
+$ python -m pytest tests/test_self.py -q -k "ignore or recursive"
+........                                                                 [100%]
+8 passed, 116 deselected in 0.22s
+exit=0

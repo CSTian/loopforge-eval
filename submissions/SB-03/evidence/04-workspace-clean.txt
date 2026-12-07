@@ -1,0 +1,4 @@
+$ git status --porcelain  # in /workspace/work/pylint
+ M pylint/lint/pylinter.py
+ M tests/lint/unittest_lint.py
+exit=0

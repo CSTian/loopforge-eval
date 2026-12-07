@@ -1,0 +1,42 @@
+diff --git a/pylint/lint/pylinter.py b/pylint/lint/pylinter.py
+index e2bbf06..c9a40f7 100644
+--- a/pylint/lint/pylinter.py
++++ b/pylint/lint/pylinter.py
+@@ -610,11 +610,15 @@ class PyLinter(
+                         skip_subtrees.append(root)
+                         yield root
+                     else:
+-                        yield from (
+-                            os.path.join(root, file)
+-                            for file in files
+-                            if file.endswith(".py")
+-                        )
++                        for file in files:
++                            filepath = os.path.join(root, file)
++                            if file.endswith(".py") and not _is_ignored_file(
++                                filepath,
++                                self.config.ignore,
++                                self.config.ignore_patterns,
++                                self.config.ignore_paths,
++                            ):
++                                yield filepath
+             else:
+                 yield something
+ 
+diff --git a/tests/lint/unittest_lint.py b/tests/lint/unittest_lint.py
+index 3dbde39..f834de0 100644
+--- a/tests/lint/unittest_lint.py
++++ b/tests/lint/unittest_lint.py
+@@ -902,6 +902,12 @@ def test_recursive_ignore(ignore_parameter, ignore_parameter_value) -> None:
+     )
+     assert ignored_file not in linted_file_paths
+ 
++    discovered_files = tuple(
++        os.path.abspath(path)
++        for path in run.linter._discover_files([join(REGRTEST_DATA_DIR, "directory")])
++    )
++    assert ignored_file not in discovered_files
++
+     for regrtest_data_module in (
+         ("directory", "subdirectory", "subsubdirectory", "module.py"),
+         ("directory", "subdirectory", "module.py"),
