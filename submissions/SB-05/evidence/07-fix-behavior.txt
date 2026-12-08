@@ -1,0 +1,18 @@
+BEHAVIOUR BEFORE / AFTER (issue #8269)
+
+Scenario: linkcheck_anchors = True, URL http://127.0.0.1:<port>/missing#anchor, the server answers 404.
+
+BEFORE (pristine base commit 1e2ccd8f0, new test applied to the base tree) - the bug:
+  (line    1) broken    http://127.0.0.1:34083/missing#anchor - Anchor 'anchor' not found
+  exit 1, test_linkcheck_reports_http_error_for_url_with_anchor FAILED
+  -> the 404 is hidden behind a missing-anchor message.
+
+AFTER (HEAD 4b73b49c4) - verbatim from an -s run of the same test:
+  (line    1) broken    http://127.0.0.1:34879/missing#anchor - 404 Client Error: Not Found for url: http://127.0.0.1:34879/missing
+  1 passed, 6 deselected in 0.74s
+  -> identical to the text produced with linkcheck_anchors = False, which is what the issue asks for.
+
+Control (no behaviour change for successful responses):
+  a 200 response with a missing anchor still reports "Anchor 'nope' not found", and a 200 response
+  that contains the anchor is still reported as working - asserted by
+  test_linkcheck_reports_missing_anchor_on_successful_response.

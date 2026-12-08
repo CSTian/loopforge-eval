@@ -1,0 +1,143 @@
+diff --git a/sphinx/builders/linkcheck.py b/sphinx/builders/linkcheck.py
+index 9b54afc7c..cb2e1480a 100644
+--- a/sphinx/builders/linkcheck.py
++++ b/sphinx/builders/linkcheck.py
+@@ -166,6 +166,9 @@ class CheckExternalLinksBuilder(Builder):
+                     # Read the whole document and see if #anchor exists
+                     response = requests.get(req_url, stream=True, config=self.app.config,
+                                             auth=auth_info, **kwargs)
++                    # the server response has to be successful, otherwise the
++                    # missing anchor is not the actual problem (refs: #8269)
++                    response.raise_for_status()
+                     found = check_anchor(response, unquote(anchor))
+ 
+                     if not found:
+diff --git a/tests/roots/test-linkcheck-anchors-http-error/conf.py b/tests/roots/test-linkcheck-anchors-http-error/conf.py
+new file mode 100644
+index 000000000..ae8ef24b7
+--- /dev/null
++++ b/tests/roots/test-linkcheck-anchors-http-error/conf.py
+@@ -0,0 +1,4 @@
++master_doc = 'links'
++source_suffix = '.txt'
++exclude_patterns = ['_build']
++linkcheck_anchors = True
+diff --git a/tests/roots/test-linkcheck-anchors-http-error/links.txt b/tests/roots/test-linkcheck-anchors-http-error/links.txt
+new file mode 100644
+index 000000000..87353dd09
+--- /dev/null
++++ b/tests/roots/test-linkcheck-anchors-http-error/links.txt
+@@ -0,0 +1,6 @@
++This root is used by tests/test_build_linkcheck.py to check how linkcheck
++reports URLs with an anchor when the server answers with an error status.
++The links document is rewritten by the tests themselves, so that they can
++point at a local HTTP server that is started on a random port.
++
++* ``placeholder <http://127.0.0.1:7777/missing#anchor>`_
+diff --git a/tests/test_build_linkcheck.py b/tests/test_build_linkcheck.py
+index 7d85f10c5..2257112bd 100644
+--- a/tests/test_build_linkcheck.py
++++ b/tests/test_build_linkcheck.py
+@@ -8,8 +8,10 @@
+     :license: BSD, see LICENSE for details.
+ """
+ 
++import http.server
+ import json
+ import re
++import threading
+ from unittest import mock
+ import pytest
+ 
+@@ -160,3 +162,91 @@ def test_linkcheck_request_headers(app, status, warning):
+                 assert headers["X-Secret"] == "open sesami"
+             else:
+                 assert headers["Accept"] == "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8"
++
++
++class _AnchorHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
++    """Answers with a 404 page for ``/missing`` and a 200 page otherwise.
++
++    The 200 page only contains the anchor ``present``.
++    """
++
++    page = ('<html><body>'
++            '<h1 id="present">A page with an anchor</h1>'
++            '</body></html>')
++
++    def do_GET(self):  # noqa: N802 (name is mandated by BaseHTTPRequestHandler)
++        if self.path.rstrip('/') == '/missing':
++            body = b'<html><body>Not Found</body></html>'
++            self.send_response(404)
++        else:
++            body = self.page.encode('utf-8')
++            self.send_response(200)
++        self.send_header('Content-Type', 'text/html; charset=utf-8')
++        self.send_header('Content-Length', str(len(body)))
++        self.end_headers()
++        self.wfile.write(body)
++
++    def log_message(self, *args):  # do not spam stderr from the test server
++        pass
++
++
++@pytest.fixture()
++def anchor_http_server():
++    """A local HTTP server answering a 404 page or a 200 page with one anchor."""
++    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0),
++                                             _AnchorHTTPRequestHandler)
++    thread = threading.Thread(target=server.serve_forever)
++    thread.daemon = True
++    thread.start()
++    try:
++        yield server
++    finally:
++        server.shutdown()
++        server.server_close()
++        thread.join()
++
++
++def _build_linkcheck_for_urls(app, urls):
++    """Build *app* whose only document links to *urls* and return output.txt."""
++    links = '\n'.join('* `link%d <%s>`_' % (i, url)
++                      for i, url in enumerate(urls))
++    (app.srcdir / 'links.txt').write_text(links + '\n')
++    app.builder.build_all()
++    return (app.outdir / 'output.txt').read_text()
++
++
++@pytest.mark.sphinx('linkcheck', testroot='linkcheck-anchors-http-error', freshenv=True)
++def test_linkcheck_reports_http_error_for_url_with_anchor(app, status, warning,
++                                                          anchor_http_server,
++                                                          monkeypatch):
++    """An HTTP error is reported as such, even when the URI has an anchor.
++
++    Regression test for https://github.com/sphinx-doc/sphinx/issues/8269:
++    a 404 must not be reported as "Anchor ... not found".
++    """
++    # do not use a proxy for the local test server, if any is configured
++    monkeypatch.setenv('no_proxy', '127.0.0.1')
++    monkeypatch.setenv('NO_PROXY', '127.0.0.1')
++    port = anchor_http_server.server_address[1]
++    url = 'http://127.0.0.1:%d/missing#anchor' % port
++    content = _build_linkcheck_for_urls(app, [url])
++
++    assert "Anchor 'anchor' not found" not in content
++    assert ('404 Client Error: Not Found for url: '
++            'http://127.0.0.1:%d/missing' % port) in content
++
++
++@pytest.mark.sphinx('linkcheck', testroot='linkcheck-anchors-http-error', freshenv=True)
++def test_linkcheck_reports_missing_anchor_on_successful_response(app, status, warning,
++                                                                 anchor_http_server,
++                                                                 monkeypatch):
++    """A missing anchor is still reported for a successful response."""
++    monkeypatch.setenv('no_proxy', '127.0.0.1')
++    monkeypatch.setenv('NO_PROXY', '127.0.0.1')
++    port = anchor_http_server.server_address[1]
++    missing = 'http://127.0.0.1:%d/page#nope' % port
++    present = 'http://127.0.0.1:%d/page#present' % port
++    content = _build_linkcheck_for_urls(app, [missing, present])
++
++    assert "Anchor 'nope' not found" in content
++    assert content.count('broken') == 1

@@ -1,0 +1,18 @@
+﻿COMMAND:
+  cd /workspace/repo && python tests/runtests.py --parallel 1   (full Django suite, sqlite)
+  (summary of /tmp/full-serial.log in the container)
+EXIT CODE: 0
+--- output ---
+--- summary
+Ran 12784 tests in 279.487s
+FAILED (failures=7, skipped=1080, expected failures=4)
+--- failures
+FAIL: test_custom_fields (inspectdb.tests.InspectDBTestCase)
+FAIL: test_permissions_error (template_tests.test_loaders.FileSystemLoaderTests)
+FAIL: test_readonly_root (file_uploads.tests.DirectoryCreationTests)
+FAIL: test_post_processing (staticfiles_tests.test_storage.TestCollectionCachedStorage)
+FAIL: test_post_processing (staticfiles_tests.test_storage.TestCollectionManifestStorage)
+FAIL: test_validators (validators.tests.TestValidators) [URLValidator] (value='http://www.djangoproject.com/\n')
+FAIL: test_validators (validators.tests.TestValidators) [URLValidator] (value='http://[::ffff:192.9.5.5]\n')
+
+

@@ -1,0 +1,107 @@
+{
+  "run_id": "dsv4-SB-01",
+  "arm": "dsh",
+  "task_id": "SB-01",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": null,
+      "total": null
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 71,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 19,
+    "deletions": 0,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "unavailable"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "setup",
+        "min": 13,
+        "tokens": null
+      },
+      {
+        "name": "explore",
+        "min": 5,
+        "tokens": null
+      },
+      {
+        "name": "plan",
+        "min": 2,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 3,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 38,
+        "tokens": null
+      },
+      {
+        "name": "deliver",
+        "min": 10,
+        "tokens": null
+      }
+    ],
+    "retries": 5,
+    "rework_cycles": 0,
+    "blockers": [
+      {
+        "type": "tool",
+        "desc": "default parallel test runner crashed with TypeError: can't pickle traceback objects; reran the full suite with --parallel 1",
+        "min": 5
+      },
+      {
+        "type": "env",
+        "desc": "7 pre-existing full-suite failures in the python:3.7 container (root user, SQLite version, Python 3.7.17 URLValidator); same 5 modules with the fix reverted reproduce the identical 7 failures",
+        "min": 8
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.88
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [
+      "docker rm -f dsv4-sb01 (throwaway test container created for this run)"
+    ],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Hidden acceptance tests may exercise other deletion paths; only the fast-delete branch of Collector.delete() was changed.",
+      "Full-suite has 7 pre-existing environment failures in this container image; they reproduce identically with the fix reverted, so they are not caused by this change.",
+      "events.jsonl timestamps are reconstructed from the session timeline, not recorded live."
+    ],
+    "notes": "One-line fix in django/db/models/deletion.py plus a regression test in tests/delete/tests.py. delete.tests 42 OK (1 skipped); 19-app regression subset 545 OK (6 skipped, 1 expected failure); flake8/isort clean; commit 766ebe8a17770106e152275dadb261941d26ac67 on branch eval/dsv4-SB-01."
+  }
+}

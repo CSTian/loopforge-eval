@@ -1,0 +1,7 @@
+﻿COMMAND:
+  git status --porcelain
+(working dir: upstream)
+EXIT CODE: 0
+--- output (tail, last 40 lines) ---
+(empty output)
+

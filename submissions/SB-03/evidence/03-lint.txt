@@ -1,0 +1,7 @@
+CMD: cd /workspace/repo && python -m pylint --rcfile=pylintrc pylint/lint/expand_modules.py pylint/lint/pylinter.py tests/test_self.py
+EXIT: 0
+--- last 40 lines of output ---
+
+--------------------------------------------------------------------
+Your code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)
+

@@ -1,0 +1,3 @@
+CMD: rg -n 'def test_ignore_paths_recursive' tests/test_self.py   (at commit 2eb8a93a8)
+tests/test_self.py:1317:     def test_ignore_paths_recursive_current_dir(self):
+tests/test_self.py:1352:     def test_ignore_paths_recursive_package_dir(self):

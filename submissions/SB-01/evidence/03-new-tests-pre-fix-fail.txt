@@ -1,0 +1,31 @@
+﻿COMMAND:
+  # deletion.py fix temporarily reverted inside the container (fix kept on the eval branch)
+  cd /workspace/repo && python tests/runtests.py delete.tests.FastDeleteTests.test_fast_delete_clears_pk -v 2
+EXIT CODE: 0
+--- output ---
+test_exit=1
+test_fast_delete_clears_pk (delete.tests.FastDeleteTests)
+#11179 - Model.delete() must set the instance's pk to None even when the ... FAIL
+
+======================================================================
+FAIL: test_fast_delete_clears_pk (delete.tests.FastDeleteTests)
+#11179 - Model.delete() must set the instance's pk to None even when the
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/repo/tests/delete/tests.py", line 538, in test_fast_delete_clears_pk
+    self.assertIsNone(b.pk)
+AssertionError: 1 is not None
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Testing against Django installed in '/workspace/repo/django' with up to 4 processes
+Importing application delete
+  Synchronize unmigrated apps: auth, contenttypes, delete, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+  Creating tables...
+    Running deferred SQL...
+
+

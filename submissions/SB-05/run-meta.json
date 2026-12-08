@@ -1,0 +1,20 @@
+{
+  "run_id": "dsv4-SB-05",
+  "arm": "dsh",
+  "task_id": "SB-05",
+  "base_sha": "1e2ccd8f0eca0870cf6f8fce6934e2da8eba9b72",
+  "workdir": "C:/Users/TA4IEZ9/OneDrive - Volkswagen Group China/Documents/07_LoopForge/eval/dsh-runs/dsv4/SB-05/upstream",
+  "outdir": "C:/Users/TA4IEZ9/OneDrive - Volkswagen Group China/Documents/07_LoopForge/eval/dsh-runs/dsv4/SB-05/submissions/SB-05",
+  "model_ids": {
+    "agent": "deepseek-v4-flash",
+    "harness": "DSH (DeepSeek Harness), web GUI"
+  },
+  "branch": "eval/dsv4-SB-05",
+  "head_at_delivery": "4b73b49c4f1e799b9eb8b564ef2b7e1e2d5effd6",
+  "head_at_start": "1e2ccd8f0eca0870cf6f8fce6934e2da8eba9b72",
+  "git_status_porcelain_at_start": "",
+  "git_status_porcelain_at_delivery": "",
+  "recorded_at": "2026-12-08T10:47:00+08:00",
+  "recorded_late": true,
+  "note": "run-meta.json was written at delivery time, not as the first action (process deviation, see notes.md); head_at_start and the empty status were observed at checkout time."
+}

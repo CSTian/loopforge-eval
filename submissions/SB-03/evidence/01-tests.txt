@@ -1,0 +1,43 @@
+CMD: cd /workspace/repo && python -m pytest tests/test_self.py -v   [env: pip install -q pytest==5.4.3 && pip install -q -e /workspace/repo -> tomlkit 0.12.5]
+EXIT: 1
+--- last 40 lines of output ---
+tests/test_self.py:1579: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pylint/testutils/_run.py:45: in __init__
+    super().__init__(args, reporter, exit, do_exit)
+pylint/lint/run.py:162: in __init__
+    linter, args, reporter, config_file=self._rcfile, verbose_mode=self.verbose
+pylint/config/config_initialization.py:73: in _config_initialization
+    parsed_args_list = linter._parse_command_line_configuration(args_list)
+pylint/config/arguments_manager.py:272: in _parse_command_line_configuration
+    arguments, self.config
+/usr/local/lib/python3.7/argparse.py:1787: in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+/usr/local/lib/python3.7/argparse.py:1993: in _parse_known_args
+    start_index = consume_optional(start_index)
+/usr/local/lib/python3.7/argparse.py:1933: in consume_optional
+    take_action(action, args, option_string)
+/usr/local/lib/python3.7/argparse.py:1861: in take_action
+    action(self, namespace, argument_values, option_string)
+pylint/config/callback_actions.py:281: in __call__
+    print(self.run.linter._generate_config_file())
+pylint/config/arguments_manager.py:681: in _generate_config_file
+    toml_doc.add(tomlkit.key(["tool", "pylint"]), pylint_tool_table)
+/usr/local/lib/python3.7/site-packages/tomlkit/container.py:116: in add
+    return self.append(key, item)
+/usr/local/lib/python3.7/site-packages/tomlkit/container.py:171: in append
+    self._handle_dotted_key(key, item)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {}, key = <Key tool.pylint>, value = {}
+
+    def _handle_dotted_key(self, key: Key, value: Item) -> None:
+        if isinstance(value, (Table, AoT)):
+>           raise TOMLKitError("Can't add a table to a dotted key")
+E           tomlkit.exceptions.TOMLKitError: Can't add a table to a dotted key
+
+/usr/local/lib/python3.7/site-packages/tomlkit/container.py:120: TOMLKitError
+=========================== short test summary info ============================
+FAILED tests/test_self.py::TestCallbackOptions::test_generate_toml_config - a...
+FAILED tests/test_self.py::TestCallbackOptions::test_generate_toml_config_disable_symbolic_names
+================== 2 failed, 123 passed, 1 xfailed in 21.93s ===================

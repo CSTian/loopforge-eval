@@ -1,0 +1,38 @@
+diff --git a/django/db/models/deletion.py b/django/db/models/deletion.py
+index 92fe4affb9..3a462f1c4c 100644
+--- a/django/db/models/deletion.py
++++ b/django/db/models/deletion.py
+@@ -277,6 +277,7 @@ class Collector:
+             if self.can_fast_delete(instance):
+                 with transaction.mark_for_rollback_on_error():
+                     count = sql.DeleteQuery(model).delete_batch([instance.pk], self.using)
++                setattr(instance, model._meta.pk.attname, None)
+                 return count, {model._meta.label: count}
+ 
+         with transaction.atomic(using=self.using, savepoint=False):
+diff --git a/tests/delete/tests.py b/tests/delete/tests.py
+index 55eeb226ea..cae1c0b6df 100644
+--- a/tests/delete/tests.py
++++ b/tests/delete/tests.py
+@@ -522,3 +522,21 @@ class FastDeleteTests(TestCase):
+                 User.objects.filter(avatar__desc='missing').delete(),
+                 (0, {'delete.User': 0})
+             )
++
++    def test_fast_delete_clears_pk(self):
++        """
++        #11179 - Model.delete() must set the instance's pk to None even when the
++        object is removed through the fast-delete optimization, i.e. when it has
++        no dependencies (all its related objects use DO_NOTHING).
++        """
++        b = Base.objects.create()
++        other = Base.objects.create()
++        pk = b.pk
++        # The object is removed by a single query and its pk is cleared.
++        with self.assertNumQueries(1):
++            self.assertEqual(b.delete(), (1, {Base._meta.label: 1}))
++        self.assertIsNone(b.pk)
++        self.assertFalse(Base.objects.filter(pk=pk).exists())
++        # Other instances aren't affected.
++        self.assertEqual(Base.objects.get(), other)
++        self.assertTrue(Base.objects.filter(pk=other.pk).exists())

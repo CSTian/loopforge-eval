@@ -1,0 +1,9 @@
+CMD: git status --porcelain   (after commit)
+EXIT: 0
+OUTPUT: []
+
+CMD: git rev-parse HEAD
+2eb8a93a80bfabfff120c6c7d06d6ffd2575ab36
+
+CMD: git branch --show-current
+eval/dsv4-SB-03

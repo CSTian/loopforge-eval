@@ -1,0 +1,10 @@
+# DoD 2 — lint_pass
+# task-brief 的 {{lint/类型检查命令}} 占位符未被替换；仓库无独立 lint 入口（setup.cfg 只有 flake8 配置，
+# CI 用 build_tools/circle/flake8_diff.sh 只查 diff）。因此用仓库配置的 flake8 对本改动两个文件做 lint。
+# container: dsv4-sb-04 (python:3.7)，flake8==3.9.2（pycodestyle 2.7.0 / pyflakes 2.3.1 / mccabe 0.6.1）
+# command: cd /workspace/repo && python -m flake8 sklearn/utils/_show_versions.py sklearn/utils/tests/test_show_versions.py
+3.9.2 (mccabe: 0.6.1, pycodestyle: 2.7.0, pyflakes: 2.3.1) CPython 3.7.17 on
+Linux
+FLAKE8_EXIT=0
+
+# verdict: FLAKE8_EXIT=0, 无任何告警输出。

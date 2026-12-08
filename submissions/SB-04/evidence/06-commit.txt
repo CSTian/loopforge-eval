@@ -1,0 +1,34 @@
+# DoD 6 — commit_convention: commit message states what and why, repo-style prefix (MNT)
+# host repo: C:\Users\TA4IEZ9\OneDrive - Volkswagen Group China\Documents\07_LoopForge\eval\dsh-runs\dsv4\SB-04\upstream
+# command: git log --oneline
+0a57c13ad MNT Add joblib to show_versions
+3d997697f [MRG] Error for cosine affinity when zero vectors present (#7943)
+da96da96f EHN Add warm_start parameter to HistGradientBoosting (#14012)
+
+# command: git show --stat --oneline HEAD
+0a57c13ad MNT Add joblib to show_versions
+ sklearn/utils/_show_versions.py           | 1 +
+ sklearn/utils/tests/test_show_versions.py | 2 ++
+ 2 files changed, 3 insertions(+)
+
+# command: git log -1 --pretty=fuller
+commit 0a57c13ad29032051b93a434133dfcc6e12b2775
+Author:     dsv4-sb-04 <dsv4-sb-04@example.invalid>
+AuthorDate: Tue Dec 8 09:35:09 2026 +0800
+Commit:     dsv4-sb-04 <dsv4-sb-04@example.invalid>
+CommitDate: Tue Dec 8 09:35:09 2026 +0800
+
+    MNT Add joblib to show_versions
+    
+    joblib has been a hard runtime dependency of scikit-learn since the
+    vendored copy under sklearn.externals was dropped (see setup.py,
+    JOBLIB_MIN_VERSION), but sklearn.show_versions() still did not report
+    its version. That makes it hard to triage bug reports where the joblib
+    version matters (e.g. parallel/loky failures).
+    
+    Add "joblib" to the list of dependencies reported by
+    sklearn.utils._show_versions._get_deps_info() and cover the new entry
+    in the existing tests.
+    
+    Fixes #14141
+

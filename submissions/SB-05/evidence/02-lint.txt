@@ -1,0 +1,23 @@
+DoD ITEM: lint_pass -> TRUE
+COMMANDS + EXIT CODES (same container/env as the test run):
+  python3 -m pip install -q flake8==3.8.4 flake8-import-order==0.18.1 importlib-metadata==2.1.3
+  python3 -m flake8 --version
+    3.8.4 (import-order: 0.18.1, mccabe: 0.6.1, pycodestyle: 2.6.0, pyflakes: 2.2.0,
+           sphinx_has_header: 3.3.0) CPython 3.7.17 on Linux
+  python3 -m flake8 sphinx/builders/linkcheck.py
+    exit 0, no output
+  python3 -m flake8 --max-line-length=95 --extend-ignore=E116,E241,E251,E741,W504 tests/test_build_linkcheck.py
+    exit 0, no output   (the repo [flake8] config in setup.cfg excludes tests/*, so the changed test
+                         file was linted explicitly with the repo's max-line-length and ignores)
+  python3 -m compileall -q sphinx/builders/linkcheck.py tests/test_build_linkcheck.py
+    exit 0, no output
+
+NOTES:
+  mypy was not run; the brief's lint/type-check placeholder was not filled in, and flake8 is the
+  repo's own lint env (tox -e flake8). The repo's local flake8 plugin (utils.checks) loaded fine
+  (reported as sphinx_has_header: 3.3.0).
+
+EARLIER FAILED ATTEMPT (kept on purpose):
+  python3 -m flake8 sphinx/builders/linkcheck.py with flake8 3.8.4 and an unpinned importlib-metadata
+    -> exit 1, Traceback ... AttributeError: 'EntryPoints' object has no attribute 'get'
+  fixed by pinning importlib-metadata==2.1.3.

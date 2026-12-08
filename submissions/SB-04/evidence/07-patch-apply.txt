@@ -1,0 +1,13 @@
+# 附：交付的 patch.diff 能在 BASE_SHA 的干净工作树上 apply（与交付代码一致）
+# command: git worktree add --detach <tmp> 3d997697fd; cd <tmp>; git apply --check --verbose <patch.diff>
+# APPLY_CHECK_EXIT: 0
+Checking patch sklearn/utils/_show_versions.py...
+Checking patch sklearn/utils/tests/test_show_versions.py...
+
+# command: git apply --stat <patch.diff>
+ sklearn/utils/_show_versions.py           |    1 +
+ sklearn/utils/tests/test_show_versions.py |    2 ++
+ 2 files changed, 3 insertions(+)
+
+# note: patch.diff 由 "git diff 3d997697fd..HEAD --output=..." 直接落盘（UTF-8/LF，1013 bytes）；
+#       首次用 PowerShell ">" 重定向生成的是 UTF-16LE，已作废重生成（git apply 报 "No valid patches in input"）。

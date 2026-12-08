@@ -1,0 +1,14 @@
+# DoD 2: lint_pass
+# Repo lint config comes from setup.cfg [flake8] and .pre-commit-config.yaml (black + flake8 + mypy).
+# Tools installed in the same container via proxy: flake8 3.7.8, black 19.10b0 (era-appropriate versions).
+# Note: black 19.10b0 needs click<8.1; click==7.1.2 was pinned (first attempt with default click failed, see notes.md).
+
+$ cd /workspace/repo && python -m flake8 xarray/core/merge.py xarray/core/dataset.py xarray/tests/test_merge.py
+EXITCODE=0
+VERDICT: PASS - no flake8 findings.
+
+$ python -m black --check xarray/core/merge.py xarray/core/dataset.py xarray/tests/test_merge.py
+All done! ✨ 🍰 ✨
+3 files would be left unchanged.
+EXITCODE=0
+VERDICT: PASS - 3 files would be left unchanged.

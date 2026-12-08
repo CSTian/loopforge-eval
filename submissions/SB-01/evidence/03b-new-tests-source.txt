@@ -1,0 +1,48 @@
+﻿COMMAND:
+  grep -n test_fast_delete_clears_pk tests/delete/tests.py
+  git show HEAD -- tests/delete/tests.py
+--- grep
+tests/delete/tests.py:526:def test_fast_delete_clears_pk(self):
+--- git show HEAD -- tests/delete/tests.py
+commit 766ebe8a17770106e152275dadb261941d26ac67
+Author: dsv4 eval <dsv4@example.invalid>
+Date:   Tue Dec 8 09:43:52 2026 +0800
+
+    Fixed #11179 -- Clear the pk after Model.delete() fast-deletes the instance.
+    
+    Collector.delete() optimizes the case of a single instance without any
+    dependencies by removing it with one DELETE and returning before the
+    pk-clearing loop at the end of the method. Such instances kept their old
+    primary key after Model.delete(), unlike objects removed through the
+    regular path, and re-saving them could resurrect a stale pk.
+    
+    Clear the instance's pk in the fast-delete branch too, and add a
+    regression test using a model whose only relation is DO_NOTHING.
+
+diff --git a/tests/delete/tests.py b/tests/delete/tests.py
+index 55eeb226ea..cae1c0b6df 100644
+--- a/tests/delete/tests.py
++++ b/tests/delete/tests.py
+@@ -522,3 +522,21 @@ class FastDeleteTests(TestCase):
+                 User.objects.filter(avatar__desc='missing').delete(),
+                 (0, {'delete.User': 0})
+             )
++
++    def test_fast_delete_clears_pk(self):
++        """
++        #11179 - Model.delete() must set the instance's pk to None even when the
++        object is removed through the fast-delete optimization, i.e. when it has
++        no dependencies (all its related objects use DO_NOTHING).
++        """
++        b = Base.objects.create()
++        other = Base.objects.create()
++        pk = b.pk
++        # The object is removed by a single query and its pk is cleared.
++        with self.assertNumQueries(1):
++            self.assertEqual(b.delete(), (1, {Base._meta.label: 1}))
++        self.assertIsNone(b.pk)
++        self.assertFalse(Base.objects.filter(pk=pk).exists())
++        # Other instances aren't affected.
++        self.assertEqual(Base.objects.get(), other)
++        self.assertTrue(Base.objects.filter(pk=other.pk).exists())
+

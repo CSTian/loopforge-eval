@@ -1,0 +1,110 @@
+{
+  "run_id": "dsv4-SB-03",
+  "arm": "dsh",
+  "task_id": "SB-03",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": false,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": 123,
+      "total": 126
+    },
+    "failure_class": "env"
+  },
+  "delivery": {
+    "wall_clock_min": 85,
+    "commits": 1,
+    "files_changed": 3,
+    "insertions": 101,
+    "deletions": 4,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": true,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "setup",
+        "min": 8,
+        "tokens": null
+      },
+      {
+        "name": "explore",
+        "min": 27,
+        "tokens": null
+      },
+      {
+        "name": "plan",
+        "min": 5,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 10,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 22,
+        "tokens": null
+      },
+      {
+        "name": "fix",
+        "min": 6,
+        "tokens": null
+      },
+      {
+        "name": "deliver",
+        "min": 7,
+        "tokens": null
+      }
+    ],
+    "retries": 4,
+    "rework_cycles": 2,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "python:3.7 image resolves tomlkit 0.12.5 while the base commit needs <=0.11.x behaviour for --generate-toml-config: 2 test_self.py tests fail identically at the base commit (pre-existing, unrelated to this change); with tomlkit==0.11.0 the whole tests/test_self.py run is green (125 passed, 1 xfailed, exit 0).",
+        "min": null
+      },
+      {
+        "type": "env",
+        "desc": "tests/lint/unittest_lint.py cannot be collected with pytest==5.4.3 (from pytest import CaptureFixture), so the new regression tests were added to tests/test_self.py which is the file the task's test command runs.",
+        "min": null
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.72
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "The hidden acceptance tests (upstream PR for issue 7080) are unknown; the fix was derived from behaviour, covering: files yielded by the recursive walk, paths prefixed with './', and package directories whose __init__.py was still analysed.",
+      "Under the as-given container environment (tomlkit 0.12.5) `python -m pytest tests/test_self.py -v` exits 1 with 2 failures that also fail at the base commit; with tomlkit==0.11.0 it exits 0.",
+      "Treated `ignore-paths` as a hard ignore, also for a package directory passed explicitly on the command line; this changes behaviour for `pylint <ignored-package-dir>`."
+    ],
+    "notes": "See notes.md and evidence/ for command outputs. Events were not streamed live (no events.jsonl); process.phases is a node-level summary."
+  }
+}

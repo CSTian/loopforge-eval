@@ -1,0 +1,13 @@
+DoD ITEM: workspace_clean -> TRUE
+
+COMMAND: git status --porcelain   (cwd = eval/dsh-runs/dsv4/SB-05/upstream, branch eval/dsv4-SB-05)
+OUTPUT: (empty - nothing printed)
+
+COMMAND: git log --oneline -1
+4b73b49c4 Fix #8269: linkcheck: Report HTTP errors for URLs with anchors
+
+COMMAND: git rev-parse HEAD
+4b73b49c4f1e799b9eb8b564ef2b7e1e2d5effd6
+
+NOTE: the run scaffolding (kit-*.sh, commit-msg.txt, pytest-final.log) lives in
+eval/dsh-runs/dsv4/SB-05/, outside the repository working tree; no repository file is untracked.

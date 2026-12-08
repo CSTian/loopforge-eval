@@ -1,0 +1,97 @@
+{
+  "run_id": "dsv4-SB-04",
+  "arm": "dsh",
+  "task_id": "SB-04",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": null,
+      "total": null
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 39,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 3,
+    "deletions": 0,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": null,
+    "estimated": false,
+    "source": "session-log"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "setup",
+        "min": 6,
+        "tokens": null
+      },
+      {
+        "name": "explore",
+        "min": 2,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 2,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 22,
+        "tokens": null
+      },
+      {
+        "name": "deliver",
+        "min": 7,
+        "tokens": null
+      }
+    ],
+    "retries": 3,
+    "rework_cycles": 2,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "提交后才发现容器内 repo 是提交前 cp 的副本（HEAD=base），git checkout HEAD -- 把修复回退成 base，导致一次假失败；改用 git bundle + git fetch HEAD:refs/tmp/fix + reset --hard 把容器对齐到 0a57c13ad 后重测",
+        "min": 8
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.86
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [
+      "docker-vm\\docker.cmd rm -f dsv4-sb-04（仅清理本次自建容器，执行前不存在同名容器已记录，实际输出为新建容器 id）"
+    ],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "只跑了 DoD 指定的 sklearn/utils/tests/test_show_versions.py（3 passed），未跑全仓套件，回归面仅限该模块",
+      "task-brief 的 {{lint/类型检查命令}} 未被替换；用 flake8==3.9.2 对改动两文件做 lint（rc=0），与仓库 CI 的 flake8_diff.sh 语义接近但非同一脚本",
+      "acceptance 隐藏用例不可见，未自评通过数"
+    ],
+    "notes": "改动为最小化：show_versions 依赖表加一行 joblib + 2 条断言。反证已做：同一测试在 base 实现上 2 failed / 1 passed。"
+  }
+}

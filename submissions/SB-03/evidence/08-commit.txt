@@ -1,0 +1,33 @@
+CMD: git log --oneline -3
+2eb8a93a8 Fix ``ignore-paths`` when linting recursively
+3c5eca2de Add documentation examples for `too-many-ancestors` (#7067)
+24aa4d299 Bump furo from 2022.6.4.1 to 2022.6.21 (#7075)
+
+CMD: git log -1 --format=full
+commit 2eb8a93a80bfabfff120c6c7d06d6ffd2575ab36
+Author: Tian <TA4IEZ9@cn.vwgroup.com>
+Commit: Tian <TA4IEZ9@cn.vwgroup.com>
+
+    Fix ``ignore-paths`` when linting recursively
+    
+    ``--recursive=y`` ignored ``ignore-paths`` in several cases: the files
+    discovered while walking a non-package directory were returned without
+    checking the ignore patterns, relative patterns did not match the paths
+    prefixed with ``./`` when the current directory was linted, and the
+    ``__init__.py`` of a package directory matched by an ignore pattern was
+    still analyzed.
+    
+    Check the discovered files against all the ignore lists, normalize the
+    paths before matching them against ``ignore-paths`` and, for directories,
+    also test the path with a trailing separator so that a pattern such as
+    ``^src/generated/.*$`` ignores the directory itself and everything it
+    contains.
+    
+    Closes #7080
+
+CMD: git show --stat --oneline HEAD
+2eb8a93a8 Fix ``ignore-paths`` when linting recursively
+ pylint/lint/expand_modules.py | 24 +++++++++++++--
+ pylint/lint/pylinter.py       |  9 ++++--
+ tests/test_self.py            | 72 +++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 101 insertions(+), 4 deletions(-)

@@ -1,0 +1,45 @@
+# Extra evidence: exact issue MWE, base implementation vs fixed HEAD (same container, same interpreter)
+# Repro script (/tmp/repro.py):
+#   import xarray as xr
+#   ds = xr.Dataset({"a": 0}); da = xr.DataArray(1, name="b")
+#   print(xr.merge([ds, da])); print(ds.merge(da))
+===== base implementation (ef6e6a7b) =====
+xr.merge([ds, da]):
+<xarray.Dataset>
+Dimensions:  ()
+Data variables:
+    a        int64 0
+    b        int64 1
+ds.merge(da):
+Traceback (most recent call last):
+  File "/tmp/repro.py", line 9, in <module>
+    print(ds.merge(da))
+  File "/workspace/repo/xarray/core/dataset.py", line 3613, in merge
+    fill_value=fill_value,
+  File "/workspace/repo/xarray/core/merge.py", line 835, in dataset_merge_method
+    objs, compat, join, priority_arg=priority_arg, fill_value=fill_value
+  File "/workspace/repo/xarray/core/merge.py", line 548, in merge_core
+    coerced = coerce_pandas_values(objects)
+  File "/workspace/repo/xarray/core/merge.py", line 394, in coerce_pandas_values
+    for k, v in obj.items():
+  File "/workspace/repo/xarray/core/common.py", line 233, in __getattr__
+    "{!r} object has no attribute {!r}".format(type(self).__name__, name)
+AttributeError: 'DataArray' object has no attribute 'items'
+EXITCODE=1
+
+===== fixed implementation (HEAD) =====
+xr.merge([ds, da]):
+<xarray.Dataset>
+Dimensions:  ()
+Data variables:
+    a        int64 0
+    b        int64 1
+ds.merge(da):
+<xarray.Dataset>
+Dimensions:  ()
+Data variables:
+    a        int64 0
+    b        int64 1
+EXITCODE=0
+# The "before" block used the base file from git (ef6e6a7b:xarray/core/merge.py) copied into place,
+# then the fixed file was restored before the "after" block. Output captured verbatim.

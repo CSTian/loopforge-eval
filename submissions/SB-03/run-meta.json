@@ -1,0 +1,15 @@
+{
+  "run_id": "dsv4-SB-03",
+  "arm": "dsh",
+  "task_id": "SB-03",
+  "base_sha": "3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0",
+  "branch": "eval/dsv4-SB-03",
+  "model_ids": [
+    "deepseek-v4-flash (DeepSeek Harness, dsv4-sb03 subagent)"
+  ],
+  "workdir_abs": "C:\\Users\\TA4IEZ9\\OneDrive - Volkswagen Group China\\Documents\\07_LoopForge\\eval\\dsh-runs\\dsv4\\SB-03\\upstream",
+  "outdir_abs": "C:\\Users\\TA4IEZ9\\OneDrive - Volkswagen Group China\\Documents\\07_LoopForge\\eval\\dsh-runs\\dsv4\\SB-03\\submissions\\SB-03",
+  "git_rev_parse_head_at_start": "3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0",
+  "git_status_porcelain_at_start": "",
+  "head_after_work": "2eb8a93a80bfabfff120c6c7d06d6ffd2575ab36"
+}

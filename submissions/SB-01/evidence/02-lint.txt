@@ -1,0 +1,13 @@
+﻿COMMAND:
+  cd /workspace/repo
+  python -m flake8 django/db/models/deletion.py tests/delete/tests.py
+  python -m isort --check-only --diff django/db/models/deletion.py tests/delete/tests.py
+(flake8 3.7.9 / isort 4.3.15, repo setup.cfg config)
+EXIT CODE: 0
+--- output (tail, last 40 lines) ---
+3.7.9 (mccabe: 0.6.1, pycodestyle: 2.5.0, pyflakes: 2.1.1) CPython 3.7.17 on Linux
+flake8_exit=0
+4.3.15
+isort_exit=0
+
+

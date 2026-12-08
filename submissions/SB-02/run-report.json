@@ -1,0 +1,109 @@
+{
+  "run_id": "dsv4-SB-02",
+  "arm": "dsh",
+  "task_id": "SB-02",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": 27,
+      "total": 27
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 40.1,
+    "commits": 1,
+    "files_changed": 3,
+    "insertions": 60,
+    "deletions": 3,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "session-log"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "setup",
+        "min": 5,
+        "tokens": null
+      },
+      {
+        "name": "explore",
+        "min": 4,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 4,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 15,
+        "tokens": null
+      },
+      {
+        "name": "fix",
+        "min": 1,
+        "tokens": null
+      },
+      {
+        "name": "review",
+        "min": 2,
+        "tokens": null
+      },
+      {
+        "name": "deliver",
+        "min": 5,
+        "tokens": null
+      }
+    ],
+    "retries": 3,
+    "rework_cycles": 2,
+    "blockers": [
+      {
+        "type": "tool",
+        "desc": "black 19.10b0 crashed on ImportError click._unicodefun (new click installed); pinned click==7.1.2 and re-ran lint",
+        "min": 2
+      },
+      {
+        "type": "env",
+        "desc": "PowerShell/docker exec quoting mangled a python -c one-liner and a $? exit echo; replaced with .sh scripts copied into the container",
+        "min": 2
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.82
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Hidden acceptance tests may additionally expect Dataset.update(DataArray) to work; this fix intentionally only changes Dataset.merge (the issue scope).",
+      "Phase minutes are approximate wall-clock estimates; token counts are unmeasurable in this harness and reported as null."
+    ],
+    "notes": "Fix makes Dataset.merge(DataArray) behave exactly like xr.merge([ds, da]) by converting the DataArray with to_dataset() inside dataset_merge_method. Verified in the python:3.7 container with the mandated command (27 passed) plus dataset/dataarray modules and flake8/black."
+  }
+}

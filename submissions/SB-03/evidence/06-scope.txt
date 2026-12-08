@@ -1,0 +1,11 @@
+CMD: git diff --name-only 3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0..HEAD
+EXIT: 0
+pylint/lint/expand_modules.py
+pylint/lint/pylinter.py
+tests/test_self.py
+
+CMD: git diff --stat 3c5eca2ded3dd2b59ebaf23eb289453b5d2930f0..HEAD
+ pylint/lint/expand_modules.py | 24 +++++++++++++--
+ pylint/lint/pylinter.py       |  9 ++++--
+ tests/test_self.py            | 72 +++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 101 insertions(+), 4 deletions(-)

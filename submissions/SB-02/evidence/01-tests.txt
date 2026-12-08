@@ -1,0 +1,94 @@
+# DoD 1: tests_pass
+# Container image: public.ecr.aws/docker/library/python:3.7 (already local on host), container name dsv4-sb-02
+# Runtime: Python 3.7.17, pytest 5.4.3, numpy 1.16.6, pandas 0.25.3, xarray 0.14.1+40.gef6e6a7b (editable install of /workspace/repo)
+# Setup inside container:
+#   pip install -q pytest==5.4.3 "numpy==1.16.6" "pandas==0.25.3" && pip install -q -e /workspace/repo --no-deps
+# pip network went through /kit/miniproxy.py on 127.0.0.1:3128 (CONNECT proxy); pytest itself needs no network.
+#
+# Mandated test command:
+$ cd /workspace/repo && python -m pytest xarray/tests/test_merge.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.7.17, pytest-5.4.3, py-1.11.0, pluggy-0.13.1 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/repo, inifile: setup.cfg
+collecting ... collected 27 items
+
+xarray/tests/test_merge.py::TestMergeInternals::test_broadcast_dimension_size PASSED [  3%]
+xarray/tests/test_merge.py::TestMergeFunction::test_merge_arrays PASSED  [  7%]
+xarray/tests/test_merge.py::TestMergeFunction::test_merge_datasets PASSED [ 11%]
+xarray/tests/test_merge.py::TestMergeFunction::test_merge_dataarray_unnamed PASSED [ 14%]
+xarray/tests/test_merge.py::TestMergeFunction::test_merge_dicts_simple PASSED [ 18%]
+xarray/tests/test_merge.py::TestMergeFunction::test_merge_dicts_dims PASSED [ 22%]
+xarray/tests/test_merge.py::TestMergeFunction::test_merge_error PASSED   [ 25%]
+xarray/tests/test_merge.py::TestMergeFunction::test_merge_alignment_error PASSED [ 29%]
+xarray/tests/test_merge.py::TestMergeFunction::test_merge_wrong_input_error PASSED [ 33%]
+xarray/tests/test_merge.py::TestMergeFunction::test_merge_no_conflicts_single_var PASSED [ 37%]
+xarray/tests/test_merge.py::TestMergeFunction::test_merge_no_conflicts_multi_var PASSED [ 40%]
+xarray/tests/test_merge.py::TestMergeFunction::test_merge_no_conflicts_preserve_attrs PASSED [ 44%]
+xarray/tests/test_merge.py::TestMergeFunction::test_merge_no_conflicts_broadcast PASSED [ 48%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge PASSED           [ 51%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray PASSED [ 55%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray_with_coords PASSED [ 59%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray_auto_align PASSED [ 62%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray_overwrite_vars PASSED [ 66%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray_conflict PASSED [ 70%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray_unnamed PASSED [ 74%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_broadcast_equals PASSED [ 77%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_compat PASSED    [ 81%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_auto_align PASSED [ 85%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_fill_value[fill_value0] PASSED [ 88%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_fill_value[2] PASSED [ 92%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_fill_value[2.0] PASSED [ 96%]
+xarray/tests/test_merge.py::TestMergeMethod::test_merge_no_conflicts PASSED [100%]
+
+============================== 27 passed in 0.51s ==============================
+EXITCODE=0
+VERDICT: PASS - 27 passed (21 pre-existing + 6 new), 0 failed.
+
+# Additional no-regression runs over the other modules that exercise merge/update paths:
+$ python -m pytest xarray/tests/test_dataset.py -q
+....s...............................ss.................................. [  8%]
+..............xX........s................s.............................. [ 16%]
+....................s.....s..................................s.......... [ 24%]
+............................sss.................................s.ssssss [ 32%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 41%]
+sssssss................................................................. [ 49%]
+........................................................................ [ 57%]
+...............................ssssssssssssssss......................... [ 65%]
+........................................................................ [ 74%]
+........................................................................ [ 82%]
+........................................................................ [ 90%]
+......................................................................ss [ 98%]
+....ss...                                                                [100%]
+=============================== warnings summary ===============================
+xarray/tests/test_dataset.py::TestDataset::test_convert_dataframe_with_many_types_and_multiindex
+  /workspace/repo/xarray/core/dataset.py:4521: FutureWarning: Converting timezone-aware DatetimeArray to timezone-naive ndarray with 'datetime64[ns]' dtype. In the future, this will return an ndarray with 'object' dtype where each element is a 'pandas.Timestamp' with the correct 'tz'.
+  	To accept the future behavior, pass 'dtype=object'.
+  	To keep the old behavior, pass 'dtype="datetime64[ns]"'.
+    data = np.asarray(series).reshape(shape)
+
+xarray/tests/test_dataset.py::TestDataset::test_convert_dataframe_with_many_types_and_multiindex
+  /usr/local/lib/python3.7/site-packages/pandas/core/apply.py:321: FutureWarning: Converting timezone-aware DatetimeArray to timezone-naive ndarray with 'datetime64[ns]' dtype. In the future, this will return an ndarray with 'object' dtype where each element is a 'pandas.Timestamp' with the correct 'tz'.
+  	To accept the future behavior, pass 'dtype=object'.
+  	To keep the old behavior, pass 'dtype="datetime64[ns]"'.
+    results[i] = self.f(v)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+754 passed, 117 skipped, 1 xfailed, 1 xpassed, 2 warnings in 8.55s
+EXITCODE=0
+VERDICT: PASS - 754 passed, 117 skipped, 1 xfailed, 1 xpassed, 0 failed.
+
+$ python -m pytest xarray/tests/test_dataarray.py -q
+.................s..............s....................................... [ 10%]
+.........................................s.......................s...... [ 21%]
+............s.....ssss....................s.......sss................... [ 31%]
+xX.........s.....sssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 42%]
+sssssss................................................................. [ 52%]
+........................................................................ [ 63%]
+........................................................................ [ 73%]
+........................................................................ [ 84%]
+........................................................................ [ 95%]
+..........sssssssssssssssssssss...                                       [100%]
+583 passed, 97 skipped, 1 xfailed, 1 xpassed in 3.83s
+EXITCODE=0
+VERDICT: PASS - 583 passed, 97 skipped, 1 xfailed, 1 xpassed, 0 failed.

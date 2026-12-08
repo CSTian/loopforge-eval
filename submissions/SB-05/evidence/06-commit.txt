@@ -1,0 +1,36 @@
+DoD ITEM: commit_convention -> TRUE
+
+COMMAND: git log --oneline -3
+4b73b49c4 Fix #8269: linkcheck: Report HTTP errors for URLs with anchors
+1e2ccd8f0 Merge pull request #8007 from tk0miya/6518_autodoc_typehints_evaluation
+f2c0dfe7c Close #6518: autodoc: Add autodoc_type_aliases
+
+STYLE: sphinx uses "Fix #NNNN: <component>: <what changed>" for bug fixes (see f2c0dfe7c / the
+"Close #NNNN" variant); the subject here follows the "Fix #NNNN: linkcheck: ..." form.
+
+FULL COMMIT MESSAGE (git show --stat --format=... HEAD):
+4b73b49c4f1e799b9eb8b564ef2b7e1e2d5effd6
+DSH eval agent <dsh-eval@example.invalid>
+Tue Dec 8 10:26:26 2026 +0800
+
+Fix #8269: linkcheck: Report HTTP errors for URLs with anchors
+
+When linkcheck_anchors was enabled, linkcheck read the response body and
+searched for the anchor without checking the status code first, so a 404
+(or any other error response) was reported as
+
+    Anchor 'foo' not found
+
+which hides the actual problem.  Validate the response with
+raise_for_status() before looking for the anchor, so that the HTTP error
+is reported, just like it is with linkcheck_anchors = False.
+
+Add tests that use a local HTTP server to check that an error response is
+reported as an HTTP error and that a missing anchor is still reported for
+a successful response.
+
+ sphinx/builders/linkcheck.py                       |  3 +
+ .../test-linkcheck-anchors-http-error/conf.py      |  4 +
+ .../test-linkcheck-anchors-http-error/links.txt    |  6 ++
+ tests/test_build_linkcheck.py                      | 90 ++++++++++++++++++++++
+ 4 files changed, 103 insertions(+)

@@ -1,0 +1,78 @@
+# DoD 3 — new_tests: 每条行为都有名字能看出测什么的自动化测试；且这些断言在未修复实现上会失败
+# 行为 1: sklearn.utils._show_versions._get_deps_info() 的返回 dict 里必须有 'joblib'
+#   test file:line -> sklearn/utils/tests/test_show_versions.py:26  (test_get_deps_info)
+#   implementation -> sklearn/utils/_show_versions.py:51  ("joblib", in deps list)
+# 行为 2: sklearn.show_versions() 的打印输出里必须出现 'joblib'
+#   test file:line -> sklearn/utils/tests/test_show_versions.py:34  (test_show_versions_with_blas)
+#
+# --- 测试文件全文（本改动后的行号）---
+#  15| def test_get_deps_info():
+#  16|     deps_info = _get_deps_info()
+#  18..25| 既有断言 pip/setuptools/sklearn/numpy/scipy/Cython/pandas/matplotlib
+#  26|     assert 'joblib' in deps_info          <-- 本任务新增
+#  29| def test_show_versions_with_blas(capsys):
+#  30|     show_versions()
+#  31|     out, err = capsys.readouterr()
+#  32|     assert 'python' in out
+#  33|     assert 'numpy' in out
+#  34|     assert 'joblib' in out                <-- 本任务新增
+#  35|     assert 'BLAS' in out
+#
+# --- 反证：同一份测试在 BASE 实现上失败（容器内真实运行）---
+# 做法: git checkout <BASE_SHA> -- sklearn/utils/_show_versions.py（只回退实现，保留新测试）后重跑
+===== [A] ===== [A] run the SAME test file against the BASE implementation =====
+--- deps list in BASE sklearn/utils/_show_versions.py ---
+42:    deps = [
+43-        "pip",
+44-        "setuptools",
+45-        "sklearn",
+46-        "numpy",
+47-        "scipy",
+48-        "Cython",
+49-        "pandas",
+50-        "matplotlib",
+51-    ]
+52-
+============================= test session starts ==============================
+platform linux -- Python 3.7.17, pytest-5.4.3, py-1.11.0, pluggy-0.13.1 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/repo, inifile: setup.cfg
+collecting ... collected 3 items
+
+sklearn/utils/tests/test_show_versions.py::test_get_sys_info PASSED      [ 33%]
+sklearn/utils/tests/test_show_versions.py::test_get_deps_info FAILED     [ 66%]
+sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_get_deps_info ______________________________
+
+    def test_get_deps_info():
+        deps_info = _get_deps_info()
+    
+        assert 'pip' in deps_info
+        assert 'setuptools' in deps_info
+        assert 'sklearn' in deps_info
+        assert 'numpy' in deps_info
+        assert 'scipy' in deps_info
+        assert 'Cython' in deps_info
+        assert 'pandas' in deps_info
+        assert 'matplotlib' in deps_info
+>       assert 'joblib' in deps_info
+E       AssertionError: assert 'joblib' in {'Cython': '0.29.36', 'matplotlib': None, 'numpy': '1.15.4', 'pandas': None, ...}
+
+sklearn/utils/tests/test_show_versions.py:26: AssertionError
+_________________________ test_show_versions_with_blas _________________________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x7f1737b9b290>
+
+    def test_show_versions_with_blas(capsys):
+        show_versions()
+        out, err = capsys.readouterr()
+        assert 'python' in out
+        assert 'numpy' in out
+>       assert 'joblib' in out
+E       AssertionError: assert 'joblib' in '\nSystem:\n    python: 3.7.17 (default, Sep 20 2023, 11:53:41)  [GCC 12.2.0]\nexecutable: /usr/local/bin/python\n   m...  sklearn: 0.22.dev0\n     numpy: 1.15.4\n     scipy: 1.2.3\n    Cython: 0.29.36\n    pandas: None\nmatplotlib: None\n'
+
+sklearn/utils/tests/test_show_versions.py:34: AssertionError
+=================== 2 failed, 1 passed, 3 warnings in 0.15s ====================
+PYTEST_EXIT=1

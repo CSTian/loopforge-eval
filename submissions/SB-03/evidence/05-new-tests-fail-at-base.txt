@@ -1,0 +1,43 @@
+CMD: cd /workspace/repo && git checkout -- pylint/lint/expand_modules.py pylint/lint/pylinter.py && python -m pytest tests/test_self.py -k ignore_paths_recursive -v   [base commit 3c5eca2de, tests only]
+EXIT: 1
+--- last 40 lines of output ---
+                ) as stream:
+                    stream.write("import not_a_real_module\n")
+            with open(join(tmpdir, "module.py"), "w", encoding="utf-8") as stream:
+                stream.write("print()\n")
+            with _test_cwd():
+                os.chdir(tmpdir)
+                run = Run(
+                    [
+                        ".",
+                        "--recursive=y",
+                        "--persistent=no",
+                        "--ignore-paths=^generated/.*$",
+                    ],
+                    exit=False,
+                )
+                linted = [
+                    file_item.filepath
+                    for file_item in run.linter._iterate_file_descrs(
+                        tuple(run.linter._discover_files(["."]))
+                    )
+                ]
+>       assert not any("generated" in path for path in linted)
+E       assert not True
+E        +  where True = any(<generator object TestRunTC.test_ignore_paths_recursive_package_dir.<locals>.<genexpr> at 0x7f0e3b234250>)
+
+tests/test_self.py:1386: AssertionError
+----------------------------- Captured stdout call -----------------------------
+************* Module module
+module.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+************* Module generated
+generated/__init__.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+generated/__init__.py:1:0: E0401: Unable to import 'not_a_real_module' (import-error)
+
+-----------------------------------
+Your code has been rated at 0.00/10
+
+=========================== short test summary info ============================
+FAILED tests/test_self.py::TestRunTC::test_ignore_paths_recursive_current_dir
+FAILED tests/test_self.py::TestRunTC::test_ignore_paths_recursive_package_dir
+====================== 2 failed, 124 deselected in 0.26s =======================

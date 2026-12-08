@@ -1,0 +1,9 @@
+﻿COMMAND:
+  git diff --name-only 19fc6376ce67d01ca37a91ef2f55ef769f50513a..HEAD
+(working dir: upstream)
+EXIT CODE: 0
+--- output (tail, last 40 lines) ---
+django/db/models/deletion.py
+tests/delete/tests.py
+
+

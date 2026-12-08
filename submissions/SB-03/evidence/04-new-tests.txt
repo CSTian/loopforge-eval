@@ -1,0 +1,13 @@
+CMD: cd /workspace/repo && python -m pytest tests/test_self.py -k ignore_paths_recursive -v   [with fix]
+EXIT: 0
+--- last 40 lines of output ---
+============================= test session starts ==============================
+platform linux -- Python 3.7.17, pytest-5.4.3, py-1.11.0, pluggy-0.13.1 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/repo, inifile: setup.cfg
+collecting ... collected 126 items / 124 deselected / 2 selected
+
+tests/test_self.py::TestRunTC::test_ignore_paths_recursive_current_dir PASSED [ 50%]
+tests/test_self.py::TestRunTC::test_ignore_paths_recursive_package_dir PASSED [100%]
+
+====================== 2 passed, 124 deselected in 0.13s =======================

@@ -1,0 +1,46 @@
+﻿COMMAND:
+  cd /workspace/repo && python tests/runtests.py delete.tests -v 2
+(container: python:3.7, django installed with pip install -e /workspace/repo --no-deps)
+EXIT CODE: 0
+--- output (tail, last 40 lines) ---
+A models.DO_NOTHING relation doesn't trigger a query. ... ok
+test_inheritance_cascade_down (delete.tests.OnDeleteTests) ... ok
+test_inheritance_cascade_up (delete.tests.OnDeleteTests) ... ok
+test_o2o_setnull (delete.tests.OnDeleteTests) ... ok
+test_protect (delete.tests.OnDeleteTests) ... ok
+test_setdefault (delete.tests.OnDeleteTests) ... ok
+test_setdefault_none (delete.tests.OnDeleteTests) ... ok
+test_setnull (delete.tests.OnDeleteTests) ... ok
+test_setnull_from_child (delete.tests.OnDeleteTests) ... ok
+test_setnull_from_parent (delete.tests.OnDeleteTests) ... ok
+test_setvalue (delete.tests.OnDeleteTests) ... ok
+test_bulk (delete.tests.DeletionTests) ... ok
+test_can_defer_constraint_checks (delete.tests.DeletionTests) ... ok
+test_cannot_defer_constraint_checks (delete.tests.DeletionTests) ... skipped 'Database has feature(s) 
+can_defer_constraint_checks'
+test_delete_with_keeping_parents (delete.tests.DeletionTests) ... ok
+test_delete_with_keeping_parents_relationships (delete.tests.DeletionTests) ... ok
+test_deletion_order (delete.tests.DeletionTests) ... ok
+test_hidden_related (delete.tests.DeletionTests) ... ok
+test_instance_update (delete.tests.DeletionTests) ... ok
+test_large_delete (delete.tests.DeletionTests) ... ok
+test_large_delete_related (delete.tests.DeletionTests) ... ok
+test_m2m (delete.tests.DeletionTests) ... ok
+test_model_delete_returns_num_rows (delete.tests.DeletionTests)
+Model.delete() should return the number of deleted rows and a ... ok
+test_proxied_model_duplicate_queries (delete.tests.DeletionTests)
+#25685 - Deleting instances of a model with existing proxy ... ok
+test_queryset_delete_returns_num_rows (delete.tests.DeletionTests)
+QuerySet.delete() should return the number of deleted rows and a ... ok
+test_relational_post_delete_signals_happen_before_parent_object (delete.tests.DeletionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.412s
+
+OK (skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+

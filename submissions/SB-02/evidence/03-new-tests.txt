@@ -1,0 +1,30 @@
+# DoD 3: new_tests - every behavior from the issue has an automated test
+# File: xarray/tests/test_merge.py, class TestMergeMethod
+
+xarray/tests/test_merge.py:162  test_merge_dataarray
+  Issue MWE: ds = Dataset({"a": 0}); da = DataArray(1, name="b")
+  Asserts ds.merge(da) equals xr.merge([ds, da]) (the already-working reference behavior).
+
+xarray/tests/test_merge.py:172  test_merge_dataarray_with_coords
+  DataArray carrying its own coords merges into the Dataset; parity with xr.merge.
+
+xarray/tests/test_merge.py:183  test_merge_dataarray_auto_align
+  DataArray with a different index on a shared dim is outer-aligned with fill values; parity with xr.merge.
+
+xarray/tests/test_merge.py:195  test_merge_dataarray_overwrite_vars
+  The overwrite_vars branch of Dataset.merge also accepts a DataArray.
+
+xarray/tests/test_merge.py:200  test_merge_dataarray_conflict
+  Same-named variable with conflicting values still raises xr.MergeError.
+
+xarray/tests/test_merge.py:206  test_merge_dataarray_unnamed
+  Unnamed DataArray raises ValueError("...without providing an explicit name"), same as xr.merge.
+
+# Proof all of them ran and passed (see 01-tests.txt for the full log):
+#   xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray PASSED
+#   xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray_with_coords PASSED
+#   xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray_auto_align PASSED
+#   xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray_overwrite_vars PASSED
+#   xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray_conflict PASSED
+#   xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray_unnamed PASSED
+# collected 27 items / 27 passed

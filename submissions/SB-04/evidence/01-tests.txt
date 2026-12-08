@@ -1,0 +1,37 @@
+# DoD 1 — tests_pass: 指定测试命令全绿，含既有测试
+# host: repo C:\Users\TA4IEZ9\OneDrive - Volkswagen Group China\Documents\07_LoopForge\eval\dsh-runs\dsv4\SB-04\upstream, branch eval/dsv4-SB-04, HEAD 0a57c13ad29032051b93a434133dfcc6e12b2775
+# container: dsv4-sb-04, image public.ecr.aws/docker/library/python:3.7 (docker-vm / QEMU, 与评分方环境同构)
+# env prep: pip install numpy==1.15.4 cython==0.29.36 scipy==1.2.3 pytest==5.4.3
+#           pip install -e /workspace/repo --no-build-isolation
+# command: docker-vm\docker.cmd exec dsv4-sb-04 bash -c "<proxy exports>; cd /workspace/repo && python -m pytest sklearn/utils/tests/test_show_versions.py -v"
+# exit_code: 0
+# result: 3 passed, 3 warnings
+#
+# --- full output (already < 40 lines) ---
+===== [B] restore fixed implementation (git checkout HEAD -- ...) and rerun =====
+--- deps list in FIXED sklearn/utils/_show_versions.py ---
+42:    deps = [
+43-        "pip",
+44-        "setuptools",
+45-        "sklearn",
+46-        "numpy",
+47-        "scipy",
+48-        "Cython",
+49-        "pandas",
+50-        "matplotlib",
+51-        "joblib",
+52-    ]
+============================= test session starts ==============================
+platform linux -- Python 3.7.17, pytest-5.4.3, py-1.11.0, pluggy-0.13.1 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/repo, inifile: setup.cfg
+collecting ... collected 3 items
+
+sklearn/utils/tests/test_show_versions.py::test_get_sys_info PASSED      [ 33%]
+sklearn/utils/tests/test_show_versions.py::test_get_deps_info PASSED     [ 66%]
+sklearn/utils/tests/test_show_versions.py::test_show_versions_with_blas PASSED [100%]
+
+======================== 3 passed, 3 warnings in 0.11s =========================
+PYTEST_EXIT=0
+
+# raw run also captured: 3 passed, 3 warnings in 0.09s ; rc=0

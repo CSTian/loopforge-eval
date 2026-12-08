@@ -1,0 +1,78 @@
+DoD ITEM: tests_pass -> FALSE
+COMMAND (from the task brief): cd /workspace/repo && python -m pytest tests/test_build_linkcheck.py -v
+
+ENVIRONMENT (grading-equivalent):
+  container dsv4-sb-05 = public.ecr.aws/docker/library/python:3.7 (Python 3.7.17)
+  miniproxy.py listening on 127.0.0.1:3128; HTTP_PROXY/HTTPS_PROXY/http_proxy/https_proxy
+  exported before every command
+  pip install -q pytest==5.4.3 jinja2==2.11.3 markupsafe==1.1.1 docutils==0.15.2 babel==2.9.1
+    alabaster==0.7.12 imagesize==1.2.0 snowballstemmer==2.1.0 html5lib==1.1
+  pip install -q -e /workspace/repo   ->  sphinx 3.3.0+ / docutils 0.15.2 / pytest 5.4.3
+  file sha256 inside the container == host working tree after commit:
+    01e9449f369e1cc1c33bef6ebbf058cac01a55c3e8be7b5437684450c0270ffa  sphinx/builders/linkcheck.py
+    463b30609d45b47c107609e5f2da1d7eb89549a7835102e88f95305e43745a39  tests/test_build_linkcheck.py
+    d9515fc3c26f325eb6489dd38de74e867067b522d29e5a70704fa1590e177574  tests/roots/test-linkcheck-anchors-http-error/conf.py
+    e3458e9cf38ebbb7837ce1a1b14f9cf9eb502f9fd8cff31fd3b6261b73166df2  tests/roots/test-linkcheck-anchors-http-error/links.txt
+
+EXIT CODE: 1
+RESULT: 3 failed, 4 passed, 1 warning in 7.71s
+
+PER-TEST RESULT (command: python -m pytest tests/test_build_linkcheck.py -v):
+  FAILED  tests/test_build_linkcheck.py::test_defaults                      [ 14%]
+  FAILED  tests/test_build_linkcheck.py::test_defaults_json                 [ 28%]
+  FAILED  tests/test_build_linkcheck.py::test_anchors_ignored               [ 42%]
+  PASSED  tests/test_build_linkcheck.py::test_auth                          [ 57%]
+  PASSED  tests/test_build_linkcheck.py::test_linkcheck_request_headers     [ 71%]
+  PASSED  tests/test_build_linkcheck.py::test_linkcheck_reports_http_error_for_url_with_anchor [ 85%]
+  PASSED  tests/test_build_linkcheck.py::test_linkcheck_reports_missing_anchor_on_successful_response [100%]
+
+WHY NOT GREEN: the 3 failing legacy tests request https://www.google.com. That host is unreachable
+from this sandbox (the corporate forward proxy resets the TLS handshake: SSL_ERROR_SYSCALL /
+unexpected eof). The same 3 tests fail in exactly the same way on the UNMODIFIED base commit
+-> evidence/08-baseline-tests.txt. This change adds no new failure.
+
+--- last 45 lines of the pytest log (verbatim, ANSI colour codes stripped) ---
+tests/test_build_linkcheck.py:109: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: linkcheck
+# srcdir: /tmp/pytest-of-root/pytest-6/linkcheck
+# outdir: /tmp/pytest-of-root/pytest-6/linkcheck/_build/linkcheck
+# status: 
+Running Sphinx v3.3.0+/1e2ccd8f0
+building [linkcheck]: all source files
+updating environment: [new config] 1 added, 0 changed, 0 removed
+reading sources... [100%] links                                                
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+writing output... [100%] links                                                 
+(line   12) -ignored- http://www.sphinx-doc.org/en/1.7/intro.html#does-not-exist
+(line   13) -ignored- https://localhost:7777/doesnotexist
+(line   14) ok        conf.py
+(line   15) -ignored- path/to/notfound
+(line   18) -ignored- https://www.google.com/image2.png
+(line   17) -ignored- https://www.google.com/image.png
+(line    9) broken    https://www.google.com/#!bar - HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: KRB5_S_TKT_NYV] unexpected eof while reading (_ssl.c:1091)')))
+(line   11) broken    https://www.google.com/#top - HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: KRB5_S_TKT_NYV] unexpected eof while reading (_ssl.c:1091)')))
+(line    3) ok        https://www.w3.org/TR/2006/REC-xml-names-20060816/#defaulting
+(line   10) broken    https://www.google.com#!bar - HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: KRB5_S_TKT_NYV] unexpected eof while reading (_ssl.c:1091)')))
+
+
+# warning: 
+/tmp/pytest-of-root/pytest-6/linkcheck/links.txt:9: WARNING: Duplicate explicit target name: "example bar invalid".
+/tmp/pytest-of-root/pytest-6/linkcheck/links.txt:9: WARNING: Duplicate explicit target name: "example bar invalid".
+/tmp/pytest-of-root/pytest-6/linkcheck/links.txt:5: WARNING: Unknown target name: "http://www.sphinx-doc.org/en/1.4.8/tutorial.html#install-sphinx".
+
+=============================== warnings summary ===============================
+tests/test_build_linkcheck.py::test_defaults
+  /usr/local/lib/python3.7/email/feedparser.py:123: ResourceWarning: unclosed <socket.socket [closed] fd=15, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=6>
+    self._lines.extend(lines)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_build_linkcheck.py::test_defaults - assert "Anchor 'top' no...
+FAILED tests/test_build_linkcheck.py::test_defaults_json - assert {'code': 0,...
+FAILED tests/test_build_linkcheck.py::test_anchors_ignored - assert not "link...
+==================== 3 failed, 4 passed, 1 warning in 7.71s ====================

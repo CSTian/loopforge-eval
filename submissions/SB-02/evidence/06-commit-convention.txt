@@ -1,0 +1,12 @@
+# DoD 6: commit_convention - message says what changed and why, matching repo style
+$ git log --oneline -3
+618c350d Allow Dataset.merge to accept a DataArray (GH3677)
+ef6e6a7b raise an error when renaming dimensions to existing names (#3645)
+080caf42 Support swap_dims to dimension names that are not existing variables (#3636)
+
+$ git show -s --format=%B HEAD
+Allow Dataset.merge to accept a DataArray (GH3677)
+
+# Repo convention = one-line imperative summary + upstream issue/PR reference.
+# Referenced GH3677 (the issue being fixed) because this is an eval run with no upstream PR number.
+# Single semantic commit on branch eval/dsv4-SB-02 (main untouched).

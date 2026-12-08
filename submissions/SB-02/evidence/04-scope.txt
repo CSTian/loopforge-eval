@@ -1,0 +1,13 @@
+# DoD 4: scope_clean - only allowed paths touched (xarray core + tests)
+$ git diff --name-only ef6e6a7b86f8479b9a1fecf15ad5b88a2326b31e..HEAD
+xarray/core/dataset.py
+xarray/core/merge.py
+xarray/tests/test_merge.py
+
+$ git diff --stat ef6e6a7b86f8479b9a1fecf15ad5b88a2326b31e..HEAD
+ xarray/core/dataset.py     |  4 ++--
+ xarray/core/merge.py       |  9 ++++++++-
+ xarray/tests/test_merge.py | 50 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 60 insertions(+), 3 deletions(-)
+
+# No CI config, dependency lock file, or generated code touched. No existing test deleted or weakened.

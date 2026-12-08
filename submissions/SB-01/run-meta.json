@@ -1,0 +1,16 @@
+{
+  "run_id": "dsv4-SB-01",
+  "arm": "dsh",
+  "task_id": "SB-01",
+  "base_sha": "19fc6376ce67d01ca37a91ef2f55ef769f50513a",
+  "workdir": "C:\\\\Users\\\\TA4IEZ9\\\\OneDrive - Volkswagen Group China\\\\Documents\\\\07_LoopForge\\\\eval\\\\dsh-runs\\\\dsv4\\\\SB-01",
+  "repo_root": "eval/dsh-runs/dsv4/SB-01/upstream",
+  "outdir": "eval/dsh-runs/dsv4/SB-01/submissions/SB-01",
+  "branch": "eval/dsv4-SB-01",
+  "model_ids": [
+    "deepseek-v4-flash (DeepSeek Harness, search mode bing)"
+  ],
+  "git_rev_parse_HEAD": "766ebe8a17770106e152275dadb261941d26ac67",
+  "git_status_porcelain_at_start": "",
+  "note": "OUTDIR kept outside the repository (submissions/SB-01) instead of <repo>/eval/runs/<RUN_ID> so that git status --porcelain stays empty for the workspace_clean DoD item."
+}

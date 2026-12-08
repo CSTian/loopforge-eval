@@ -1,0 +1,29 @@
+﻿COMMAND:
+  git log --oneline 19fc6376ce67d01ca37a91ef2f55ef769f50513a..HEAD
+  git show --stat HEAD
+EXIT CODE: 0
+--- output (tail, last 40 lines) ---
+766ebe8a17 Fixed #11179 -- Clear the pk after Model.delete() fast-deletes the instance.
+--- git show --stat HEAD ---
+commit 766ebe8a17770106e152275dadb261941d26ac67
+Author:     dsv4 eval <dsv4@example.invalid>
+AuthorDate: Tue Dec 8 09:43:52 2026 +0800
+Commit:     dsv4 eval <dsv4@example.invalid>
+CommitDate: Tue Dec 8 09:43:52 2026 +0800
+
+    Fixed #11179 -- Clear the pk after Model.delete() fast-deletes the instance.
+    
+    Collector.delete() optimizes the case of a single instance without any
+    dependencies by removing it with one DELETE and returning before the
+    pk-clearing loop at the end of the method. Such instances kept their old
+    primary key after Model.delete(), unlike objects removed through the
+    regular path, and re-saving them could resurrect a stale pk.
+    
+    Clear the instance's pk in the fast-delete branch too, and add a
+    regression test using a model whose only relation is DO_NOTHING.
+
+ django/db/models/deletion.py |  1 +
+ tests/delete/tests.py        | 18 ++++++++++++++++++
+ 2 files changed, 19 insertions(+)
+
+

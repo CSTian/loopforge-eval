@@ -1,0 +1,110 @@
+{
+  "run_id": "dsv4-SB-05",
+  "arm": "dsh",
+  "task_id": "SB-05",
+  "outcome": {
+    "status": "partial",
+    "dod": {
+      "tests_pass": false,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": null,
+      "total": null
+    },
+    "failure_class": "env"
+  },
+  "delivery": {
+    "wall_clock_min": 102,
+    "commits": 1,
+    "files_changed": 4,
+    "insertions": 103,
+    "deletions": 0,
+    "test_files_touched": 3
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": null,
+    "estimated": false,
+    "source": null
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "setup",
+        "min": 20,
+        "tokens": null
+      },
+      {
+        "name": "explore",
+        "min": 6,
+        "tokens": null
+      },
+      {
+        "name": "plan",
+        "min": 1,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 3,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 35,
+        "tokens": null
+      },
+      {
+        "name": "fix",
+        "min": 8,
+        "tokens": null
+      },
+      {
+        "name": "deliver",
+        "min": 12,
+        "tokens": null
+      }
+    ],
+    "retries": 5,
+    "rework_cycles": 2,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "www.google.com is unreachable from the sandbox container (corporate proxy resets the TLS handshake), so the 3 legacy tests in the specified command fail; they fail identically on the unmodified base commit.",
+        "min": 8
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.8
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [
+      "docker-vm\\docker.cmd rm -f dsv4-sb-05 (own throw-away test container, before creating it)",
+      "rm -rf /tmp/base, /tmp/verify inside the test container (throw-away copies of the repo)",
+      "rm -rf upstream (defensive guard in the clone step; the directory did not exist)"
+    ],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "tests_pass is false: the specified pytest command exits 1 because 3 pre-existing tests need www.google.com, which this sandbox cannot reach; verified as pre-existing on the base commit.",
+      "No CHANGES entry because the brief's allowed scope is sphinx/** + tests/**.",
+      "run-meta.json/events.jsonl were recorded at delivery time rather than live.",
+      "Patch applies cleanly on a pristine base tree (git apply --check exit 0), verified in the same container."
+    ],
+    "notes": "Fix is one call to response.raise_for_status() before check_anchor(); behavior verified before/after with a local HTTP server (base code reports 'Anchor not found' for a 404, fixed code reports '404 Client Error'). New tests pass; all other runnable tests in the file still pass; the 3 failures are the google.com ones that also fail at base. Phase minutes are wall-clock estimates from the observed timestamps; a large part of the wall clock was waiting for docker cp/pip operations inside the QEMU-based docker VM."
+  }
+}

@@ -1,0 +1,10 @@
+# DoD 5: workspace_clean - no uncommitted leftovers in the repo
+$ cd <WORKDIR>/upstream && git status --porcelain
+(no output)
+EXITCODE=0
+
+$ git rev-parse HEAD
+618c350d7a08c602362641a267942189e4dc5878
+
+# Note: the deliverable artifacts (patch.diff, run-report.json, notes.md, evidence/) live outside
+# the cloned repo at eval/dsh-runs/dsv4/SB-02/submissions/SB-02/, so they do not dirty the repo.

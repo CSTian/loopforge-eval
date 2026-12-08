@@ -1,0 +1,12 @@
+CMD: cd /tmp/issue7080 && python -m pylint --recursive=y . --disable=missing-module-docstring   [pyproject.toml: ignore-paths = ["^src/generated/.*$"]]
+EXIT: 6
+--- last 40 lines of output ---
+************* Module genpkg
+src/genpkg/__init__.py:1:0: E0401: Unable to import 'not_a_real_module' (import-error)
+************* Module genpkg.design
+src/genpkg/design.py:1:0: E0401: Unable to import 'not_a_real_module' (import-error)
+src/genpkg/design.py:1:0: W0611: Unused import not_a_real_module (unused-import)
+
+-----------------------------------
+Your code has been rated at 0.00/10
+

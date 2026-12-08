@@ -1,0 +1,17 @@
+# DoD 4 — scope_clean: only sklearn/** source + its tests changed
+# host repo: C:\Users\TA4IEZ9\OneDrive - Volkswagen Group China\Documents\07_LoopForge\eval\dsh-runs\dsv4\SB-04\upstream  (branch eval/dsv4-SB-04)
+# command: git diff --name-only 3d997697fdd166eff428ea9fd35734b6a8ba113e..HEAD
+sklearn/utils/_show_versions.py
+sklearn/utils/tests/test_show_versions.py
+
+# command: git diff --numstat 3d997697fdd166eff428ea9fd35734b6a8ba113e..HEAD
+1	0	sklearn/utils/_show_versions.py
+2	0	sklearn/utils/tests/test_show_versions.py
+
+# command: git diff --stat 3d997697fdd166eff428ea9fd35734b6a8ba113e..HEAD
+ sklearn/utils/_show_versions.py           | 1 +
+ sklearn/utils/tests/test_show_versions.py | 2 ++
+ 2 files changed, 3 insertions(+)
+
+# allowed paths interpretation: allow: src/**, tests/**  ->  sklearn/** 与 sklearn/**/tests/**
+# verdict: 2 files changed, both under sklearn/utils/ (implementation) and sklearn/utils/tests/ (tests); no CI/deps/generated files touched.

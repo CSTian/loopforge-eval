@@ -1,0 +1,38 @@
+DoD-RELATED CONTROL: same test command on the UNMODIFIED base commit -> same 3 failures
+
+COMMAND:
+  cd /workspace/repo && git archive 1e2ccd8f0eca0870cf6f8fce6934e2da8eba9b72 | tar -x -C /tmp/base
+  cd /tmp/base && python -m pytest tests/test_build_linkcheck.py -v
+  (same container, same proxy env, same installed versions; pristine base tree, original test file)
+
+EXIT CODE: 1
+RESULT: 3 failed, 2 passed in 6.73s
+  (base has 5 tests; the fixed tree has 7 because this change adds 2)
+
+Output tail (verbatim):
+(line   12) -ignored- http://www.sphinx-doc.org/en/1.7/intro.html#does-not-exist
+(line   13) -ignored- https://localhost:7777/doesnotexist
+(line   14) ok        conf.py
+(line   15) -ignored- path/to/notfound
+(line   17) -ignored- https://www.google.com/image.png
+(line   18) -ignored- https://www.google.com/image2.png
+(line   10) broken    https://www.google.com#!bar - HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: KRB5_S_TKT_NYV] unexpected eof while reading (_ssl.c:1091)')))
+(line    9) broken    https://www.google.com/#!bar - HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: KRB5_S_TKT_NYV] unexpected eof while reading (_ssl.c:1091)')))
+(line   11) broken    https://www.google.com/#top - HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: KRB5_S_TKT_NYV] unexpected eof while reading (_ssl.c:1091)')))
+(line    3) ok        https://www.w3.org/TR/2006/REC-xml-names-20060816/#defaulting
+
+=========================== short test summary info ============================
+FAILED tests/test_build_linkcheck.py::test_defaults - assert "Anchor 'top' no...
+FAILED tests/test_build_linkcheck.py::test_defaults_json - assert {'code': 0,...
+FAILED tests/test_build_linkcheck.py::test_anchors_ignored - assert not "link...
+========================= 3 failed, 2 passed in 6.73s ==========================
+BASELINE_PYTEST_EXIT=1
+
+Network probe (container, via the miniproxy):
+  https://www.google.com/                         -> 000 curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL
+  https://www.google.com/image.png                -> 000 curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL
+  https://www.w3.org/                             -> 200
+  http://www.sphinx-doc.org/en/1.7/intro.html     -> 302
+
+CONCLUSION: the 3 failures are an environment limitation (www.google.com not reachable), present
+before the change; the change introduces no regression.

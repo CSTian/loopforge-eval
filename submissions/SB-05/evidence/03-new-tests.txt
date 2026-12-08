@@ -1,0 +1,45 @@
+DoD ITEM: new_tests -> TRUE
+
+NEW TESTS (name states the behaviour under test):
+  tests/test_build_linkcheck.py:219  test_linkcheck_reports_http_error_for_url_with_anchor
+  tests/test_build_linkcheck.py:240  test_linkcheck_reports_missing_anchor_on_successful_response
+
+NEW FIXTURES (new files, existing test roots untouched):
+  tests/roots/test-linkcheck-anchors-http-error/conf.py
+  tests/roots/test-linkcheck-anchors-http-error/links.txt
+
+RUN A - new tests against the FIXED code:
+  command: python -m pytest tests/test_build_linkcheck.py -v -k "http_error or missing_anchor"
+  ============================= test session starts ==============================
+  platform linux -- Python 3.7.17, pytest-5.4.3, py-1.11.0, pluggy-0.13.1 -- /usr/local/bin/python
+  cachedir: .pytest_cache
+  libraries: Sphinx-3.3.0+/1e2ccd8f0, docutils-0.15.2
+  base tempdir: /tmp/pytest-of-root/pytest-1
+  rootdir: /workspace/repo, inifile: setup.cfg
+  collecting ... collected 7 items / 5 deselected / 2 selected
+
+  tests/test_build_linkcheck.py::test_linkcheck_reports_http_error_for_url_with_anchor PASSED [ 50%]
+  tests/test_build_linkcheck.py::test_linkcheck_reports_missing_anchor_on_successful_response PASSED [100%]
+
+  ======================= 2 passed, 5 deselected in 1.16s ========================
+  PYTEST_EXIT=0
+
+RUN B - the SAME new tests against the BASE linkcheck.py (proof that the test catches the bug):
+  command: (pristine base tree + the new test file/fixtures) python -m pytest tests/test_build_linkcheck.py
+           -v -k "http_error or missing_anchor"
+  >       assert "Anchor 'anchor' not found" not in content
+  E       assert "Anchor 'anchor' not found" not in "links.txt:1... not found\n"
+  E         "Anchor 'anchor' not found" is contained here:
+  E           links.txt:1: [broken] http://127.0.0.1:34083/missing#anchor: Anchor 'anchor' not found
+  E         ?                                                              +++++++++++++++++++++++++
+  tests/test_build_linkcheck.py:234: AssertionError
+  (line    1) broken    http://127.0.0.1:34083/missing#anchor - Anchor 'anchor' not found
+  FAILED tests/test_build_linkcheck.py::test_linkcheck_reports_http_error_for_url_with_anchor
+  ================== 1 failed, 1 passed, 5 deselected in 1.33s ===================
+  VERIFY_EXIT=1
+
+  -> base behaviour = the reported bug (404 reported as "Anchor not found");
+     fixed behaviour = "404 Client Error: Not Found for url: http://127.0.0.1:<port>/missing".
+
+The tests need no external network: they start http.server.ThreadingHTTPServer on 127.0.0.1 port 0,
+write the resulting URL into the (copied) links.txt and build with the linkcheck builder.

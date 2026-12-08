@@ -1,0 +1,9 @@
+# DoD 5 — workspace_clean: git status --porcelain 为空，无未提交残留
+# host repo: C:\Users\TA4IEZ9\OneDrive - Volkswagen Group China\Documents\07_LoopForge\eval\dsh-runs\dsv4\SB-04\upstream
+# command: git status --porcelain   -> exit 0, 0 lines
+
+# note: OUTDIR (eval/runs/dsv4-SB-04 with run-meta.json/events.jsonl) lives inside the clone per task brief,
+#       and is made invisible to git via .git/info/exclude entry "/eval/runs/" (local only, not in the diff).
+# container repo (dsv4-sb-04:/workspace/repo, HEAD 0a57c13ad):
+# command: cd /workspace/repo && git status --porcelain | wc -l   ->  0
+# (see 03-new-tests.txt tail: GIT_STATUS_LINES=0)
