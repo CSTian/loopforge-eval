@@ -1,0 +1,5 @@
+$ python -m pytest lib/matplotlib/tests/test_axes.py -k hexbin -q
+# exit code: 0
+---
+........                                                                 [100%]
+8 passed, 871 deselected in 1.42s

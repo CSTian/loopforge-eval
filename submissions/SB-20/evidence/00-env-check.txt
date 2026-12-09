@@ -1,0 +1,8 @@
+$ python -c "import matplotlib, numpy, pytest, sys; ..."
+# exit code: 0
+---
+python 3.12.16
+matplotlib 3.8.0.dev1304+g47df5f4b1 /workspace/upstream-work/lib/matplotlib/__init__.py
+numpy 1.26.4
+pytest 7.4.4
+backend agg

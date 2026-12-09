@@ -1,0 +1,14 @@
+$ MPLBACKEND=Agg PYTHONPATH=lib python - <<PY ... behavior matrix ... PY
+# exit code: 0
+---
+C=None, mincnt=None -> 61 cells (all)
+mincnt=1 C=None: 3 cells
+mincnt=1 C=ones: 3 cells
+  -> equal offsets for C=None and C!=None at mincnt=1
+mincnt=2 C=None: 1 cells
+mincnt=2 C=ones: 1 cells
+  -> equal offsets for C=None and C!=None at mincnt=2
+C=ones, mincnt=None: 3 cells
+  -> default keeps only non-empty cells; reduce_C_function never saw []
+C=ones, mincnt=0 (undocumented): 61 cells
+ALL ASSERTIONS PASSED

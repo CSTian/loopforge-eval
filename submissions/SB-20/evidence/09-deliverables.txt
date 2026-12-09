@@ -1,0 +1,42 @@
+$ ls -l submissions/SB-20
+total 20
+-rw------- 1 node node 3124 Dec  9 10:56 events.jsonl
+drwxr-xr-x 1 node node  402 Dec  9 10:57 evidence
+-rw------- 1 node node 1851 Dec  9 10:56 notes.md
+-rw-r--r-- 1 node node 3941 Dec  9 10:55 patch.diff
+-rw------- 1 node node  839 Dec  9 10:56 run-meta.json
+-rw------- 1 node node 2825 Dec  9 10:57 run-report.json
+
+$ find submissions/SB-20/evidence -type f | sort
+/workspace/loopforge-eval/submissions/SB-20/evidence/00-env-check.txt
+/workspace/loopforge-eval/submissions/SB-20/evidence/01-new-test-base-fail.txt
+/workspace/loopforge-eval/submissions/SB-20/evidence/02-new-test-fixed-pass.txt
+/workspace/loopforge-eval/submissions/SB-20/evidence/03-hexbin-regression.txt
+/workspace/loopforge-eval/submissions/SB-20/evidence/04-behavior-matrix.txt
+/workspace/loopforge-eval/submissions/SB-20/evidence/05-compile.txt
+/workspace/loopforge-eval/submissions/SB-20/evidence/06-scope-and-log.txt
+/workspace/loopforge-eval/submissions/SB-20/evidence/07-doc-diff.txt
+/workspace/loopforge-eval/submissions/SB-20/evidence/08-test-location.txt
+/workspace/loopforge-eval/submissions/SB-20/evidence/09-deliverables.txt
+
+$ sha256sum submissions/SB-20/patch.diff
+b8d9275bbd8d5fecc4c691b2b227ed4436fb535f26f51f9cd974b104fa457cd2  /workspace/loopforge-eval/submissions/SB-20/patch.diff
+
+$ python -m json.tool run-report.json  (exit)
+exit=0
+$ python -m json.tool run-meta.json  (exit)
+exit=0
+$ validate every line of events.jsonl
+events_jsonl_lines=17
+exit=0
+
+$ git worktree add --detach /tmp/sb20-verify 5ca694b38d && git -C /tmp/sb20-verify apply --check patch.diff
+worktree_exit=0 apply_check_exit=0 cleanup_exit=0
+apply output:
+
+$ git -C upstream-work diff --name-only 5ca694b38d..HEAD
+lib/matplotlib/axes/_axes.py
+lib/matplotlib/tests/test_axes.py
+
+$ wc -l submissions/SB-20/notes.md
+24 /workspace/loopforge-eval/submissions/SB-20/notes.md

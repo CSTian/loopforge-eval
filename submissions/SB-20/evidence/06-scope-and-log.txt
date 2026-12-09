@@ -1,0 +1,18 @@
+$ git diff --name-only 5ca694b38d..HEAD
+lib/matplotlib/axes/_axes.py
+lib/matplotlib/tests/test_axes.py
+
+$ git diff --stat 5ca694b38d..HEAD
+ lib/matplotlib/axes/_axes.py      |  9 +++----
+ lib/matplotlib/tests/test_axes.py | 50 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 55 insertions(+), 4 deletions(-)
+
+$ git status --porcelain
+(empty above = clean workspace)
+
+$ git log --oneline -2
+47df5f4b1 Fix hexbin mincnt to keep cells with at least mincnt points
+5ca694b38 Merge pull request #26112 from rcomer/skip-tests-gallery
+
+$ git diff --check 5ca694b38d..HEAD
+exit=0
