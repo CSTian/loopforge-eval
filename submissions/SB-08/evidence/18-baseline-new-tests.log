@@ -1,0 +1,308 @@
+$ PYTHONPATH=/workspace/.deps:$PWD python3 tests/runtests.py model_fields.test_sb08_uuid_pk_default fixtures.test_sb08_uuid_pk_loaddata -v 1 --parallel 1
+Creating test database for alias 'default'...
+..EE...EEE
+======================================================================
+ERROR: test_save_explicit_pk_with_default_update_fields (model_fields.test_sb08_uuid_pk_default.SaveWithPrimaryKeyDefaultAndFieldsTests.test_save_explicit_pk_with_default_update_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/sqlite3/base.py", line 401, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: model_fields_namedprimarykeyuuidmodel.id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/.verify/base-tests/tests/model_fields/test_sb08_uuid_pk_default.py", line 65, in test_save_explicit_pk_with_default_update_fields
+    same.save(update_fields=['name'])
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 746, in save
+    self.save_base(using=using, force_insert=force_insert,
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 783, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 887, in _save_table
+    results = self._do_insert(cls._base_manager, using, fields, returning_fields, raw)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 924, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/query.py", line 1226, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/sql/compiler.py", line 1374, in execute_sql
+    cursor.execute(sql, params)
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 66, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 75, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 79, in _execute
+    with self.db.wrap_database_errors:
+  File "/workspace/.verify/base-tests/django/db/utils.py", line 90, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/sqlite3/base.py", line 401, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: model_fields_namedprimarykeyuuidmodel.id
+
+======================================================================
+ERROR: test_save_explicit_pk_with_default_updates_existing_fields (model_fields.test_sb08_uuid_pk_default.SaveWithPrimaryKeyDefaultAndFieldsTests.test_save_explicit_pk_with_default_updates_existing_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/sqlite3/base.py", line 401, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: model_fields_namedprimarykeyuuidmodel.id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/.verify/base-tests/tests/model_fields/test_sb08_uuid_pk_default.py", line 41, in test_save_explicit_pk_with_default_updates_existing_fields
+    same.save()
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 746, in save
+    self.save_base(using=using, force_insert=force_insert,
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 783, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 887, in _save_table
+    results = self._do_insert(cls._base_manager, using, fields, returning_fields, raw)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 924, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/query.py", line 1226, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/sql/compiler.py", line 1374, in execute_sql
+    cursor.execute(sql, params)
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 98, in execute
+    return super().execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 66, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 75, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 79, in _execute
+    with self.db.wrap_database_errors:
+  File "/workspace/.verify/base-tests/django/db/utils.py", line 90, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/sqlite3/base.py", line 401, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: model_fields_namedprimarykeyuuidmodel.id
+
+======================================================================
+ERROR: test_save_explicit_pk_with_default_updates_existing (model_fields.test_sb08_uuid_pk_default.SaveWithPrimaryKeyDefaultTests.test_save_explicit_pk_with_default_updates_existing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/sqlite3/base.py", line 401, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: model_fields_primarykeyuuidmodel.id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/.verify/base-tests/tests/model_fields/test_sb08_uuid_pk_default.py", line 14, in test_save_explicit_pk_with_default_updates_existing
+    same.save()
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 746, in save
+    self.save_base(using=using, force_insert=force_insert,
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 783, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 887, in _save_table
+    results = self._do_insert(cls._base_manager, using, fields, returning_fields, raw)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 924, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/query.py", line 1226, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/sql/compiler.py", line 1374, in execute_sql
+    cursor.execute(sql, params)
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 66, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 75, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 79, in _execute
+    with self.db.wrap_database_errors:
+  File "/workspace/.verify/base-tests/django/db/utils.py", line 90, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/sqlite3/base.py", line 401, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: model_fields_primarykeyuuidmodel.id
+
+======================================================================
+ERROR: test_loaddata_with_uuid_pk_twice (fixtures.test_sb08_uuid_pk_loaddata.LoadDataWithPrimaryKeyDefaultTests.test_loaddata_with_uuid_pk_twice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/sqlite3/base.py", line 401, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: fixtures_primarykeyuuidmodel.id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/.verify/base-tests/tests/fixtures/test_sb08_uuid_pk_loaddata.py", line 12, in test_loaddata_with_uuid_pk_twice
+    management.call_command('loaddata', 'sb08_uuid_pk.json', verbosity=0)
+  File "/workspace/.verify/base-tests/django/core/management/__init__.py", line 168, in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/core/management/base.py", line 369, in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/core/management/commands/loaddata.py", line 72, in handle
+    self.loaddata(fixture_labels)
+  File "/workspace/.verify/base-tests/django/core/management/commands/loaddata.py", line 114, in loaddata
+    self.load_label(fixture_label)
+  File "/workspace/.verify/base-tests/django/core/management/commands/loaddata.py", line 181, in load_label
+    obj.save(using=self.using)
+  File "/workspace/.verify/base-tests/django/core/serializers/base.py", line 223, in save
+    models.Model.save_base(self.object, using=using, raw=True, **kwargs)
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 783, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 887, in _save_table
+    results = self._do_insert(cls._base_manager, using, fields, returning_fields, raw)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 924, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/query.py", line 1226, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/sql/compiler.py", line 1374, in execute_sql
+    cursor.execute(sql, params)
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 66, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 75, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 79, in _execute
+    with self.db.wrap_database_errors:
+  File "/workspace/.verify/base-tests/django/db/utils.py", line 90, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/sqlite3/base.py", line 401, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: Problem installing fixture '/workspace/.verify/base-tests/tests/fixtures/fixtures/sb08_uuid_pk.json': Could not load fixtures.PrimaryKeyUUIDModel(pk=550e8400-e29b-41d4-a716-446655440000): UNIQUE constraint failed: fixtures_primarykeyuuidmodel.id
+
+======================================================================
+ERROR: test_loaddata_with_uuid_pk_updates_existing_fields (fixtures.test_sb08_uuid_pk_loaddata.LoadDataWithPrimaryKeyDefaultTests.test_loaddata_with_uuid_pk_updates_existing_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/sqlite3/base.py", line 401, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: fixtures_namedprimarykeyuuidmodel.id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/.verify/base-tests/tests/fixtures/test_sb08_uuid_pk_loaddata.py", line 24, in test_loaddata_with_uuid_pk_updates_existing_fields
+    management.call_command('loaddata', 'sb08_uuid_named_pk_v2.json', verbosity=0)
+  File "/workspace/.verify/base-tests/django/core/management/__init__.py", line 168, in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/core/management/base.py", line 369, in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/core/management/commands/loaddata.py", line 72, in handle
+    self.loaddata(fixture_labels)
+  File "/workspace/.verify/base-tests/django/core/management/commands/loaddata.py", line 114, in loaddata
+    self.load_label(fixture_label)
+  File "/workspace/.verify/base-tests/django/core/management/commands/loaddata.py", line 181, in load_label
+    obj.save(using=self.using)
+  File "/workspace/.verify/base-tests/django/core/serializers/base.py", line 223, in save
+    models.Model.save_base(self.object, using=using, raw=True, **kwargs)
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 783, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 887, in _save_table
+    results = self._do_insert(cls._base_manager, using, fields, returning_fields, raw)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/base.py", line 924, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/manager.py", line 82, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/query.py", line 1226, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/models/sql/compiler.py", line 1374, in execute_sql
+    cursor.execute(sql, params)
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 66, in execute
+    return self._execute_with_wrappers(sql, params, many=False, executor=self._execute)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 75, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 79, in _execute
+    with self.db.wrap_database_errors:
+  File "/workspace/.verify/base-tests/django/db/utils.py", line 90, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/workspace/.verify/base-tests/django/db/backends/utils.py", line 84, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.verify/base-tests/django/db/backends/sqlite3/base.py", line 401, in execute
+    return Database.Cursor.execute(self, query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: Problem installing fixture '/workspace/.verify/base-tests/tests/fixtures/fixtures/sb08_uuid_named_pk_v2.json': Could not load fixtures.NamedPrimaryKeyUUIDModel(pk=550e8400-e29b-41d4-a716-446655440001): UNIQUE constraint failed: fixtures_namedprimarykeyuuidmodel.id
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.016s
+
+FAILED (errors=5)
+Destroying test database for alias 'default'...
+Testing against Django installed in '/workspace/.verify/base-tests/django'
+System check identified no issues (0 silenced).
+EXIT:1

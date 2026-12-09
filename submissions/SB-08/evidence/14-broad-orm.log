@@ -1,0 +1,11 @@
+$ PYTHONPATH=/workspace/.deps:$PWD python3 tests/runtests.py model_regress save_delete_hooks model_inheritance model_inheritance_regress bulk_create force_insert_update serializers proxy_model_inheritance defer basic known_related_objects -v 1 --parallel 1
+Creating test database for alias 'default'...
+...............s............................................x..........................s...........sss..s.......s......................................................ssssssss......................sssssssssssssssssssss................................................................s...............................................................s........s.
+----------------------------------------------------------------------
+Ran 357 tests in 1.272s
+
+OK (skipped=39, expected failures=1)
+Destroying test database for alias 'default'...
+Testing against Django installed in '/workspace/.verify/base/django'
+System check identified no issues (2 silenced).
+EXIT:0

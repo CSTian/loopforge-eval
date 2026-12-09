@@ -1,0 +1,11 @@
+$ PYTHONPATH=/workspace/.deps:$PWD python3 tests/runtests.py get_or_create model_forms model_formsets custom_pk raw_query -v 1 --parallel 1
+Creating test database for alias 'default'...
+.......................................................................s............................................................................................................................................................................s.....................s.................ss...........................
+----------------------------------------------------------------------
+Ran 313 tests in 0.533s
+
+OK (skipped=5)
+Destroying test database for alias 'default'...
+Testing against Django installed in '/workspace/.verify/base/django'
+System check identified no issues (3 silenced).
+EXIT:0

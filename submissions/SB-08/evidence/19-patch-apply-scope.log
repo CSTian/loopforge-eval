@@ -1,0 +1,18 @@
+$ sha256sum submissions/SB-08/patch.diff
+6aafad3064957279ab789806931935fe0064e1f016dfdf3c7d855d785e67d933  /workspace/submissions/SB-08/patch.diff
+$ git -C /workspace/upstream-work diff --name-only 5a68f024987e6d16c2626a31bf653a2edddea579..HEAD
+django/db/models/base.py
+tests/fixtures/fixtures/sb08_uuid_named_pk_v1.json
+tests/fixtures/fixtures/sb08_uuid_named_pk_v2.json
+tests/fixtures/fixtures/sb08_uuid_pk.json
+tests/fixtures/models.py
+tests/fixtures/test_sb08_uuid_pk_loaddata.py
+tests/model_fields/models.py
+tests/model_fields/test_sb08_uuid_pk_default.py
+$ git -C /workspace/upstream-work status --porcelain
+$ git -C /workspace/upstream-work log --oneline -3
+70bfc6d72e Added regression coverage for updating fields with a default primary key.
+70cb072369 Fixed saving an explicit primary key when the field has a default.
+5a68f02498 Fixed random models_fields.test_uuid.TestQuerying failures.
+$ git -C /workspace/.verify/base-clean apply --check /workspace/submissions/SB-08/patch.diff
+apply --check: OK

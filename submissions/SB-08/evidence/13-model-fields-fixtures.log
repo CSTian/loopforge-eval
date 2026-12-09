@@ -1,0 +1,11 @@
+$ PYTHONPATH=/workspace/.deps:$PWD python3 tests/runtests.py model_fields fixtures -v 1 --parallel 1
+Creating test database for alias 'default'...
+.....................................................................s.......................................ssssssssssssssssssssssssssssssssssssssssssssss............s...........................................................................s........................................................................................................................
+----------------------------------------------------------------------
+Ran 364 tests in 0.357s
+
+OK (skipped=49)
+Destroying test database for alias 'default'...
+Testing against Django installed in '/workspace/.verify/base/django'
+System check identified no issues (0 silenced).
+EXIT:0

@@ -93,6 +93,20 @@ index e3b14a41a0..540620d592 100644
          ):
              force_insert = True
          # If possible, try an UPDATE. If that doesn't update anything, do an INSERT.
+diff --git a/tests/fixtures/fixtures/sb08_uuid_named_pk_v1.json b/tests/fixtures/fixtures/sb08_uuid_named_pk_v1.json
+new file mode 100644
+index 0000000000..f4e3e4a870
+--- /dev/null
++++ b/tests/fixtures/fixtures/sb08_uuid_named_pk_v1.json
+@@ -0,0 +1 @@
++[{"model": "fixtures.NamedPrimaryKeyUUIDModel", "pk": "550e8400-e29b-41d4-a716-446655440001", "fields": {"name": "first"}}]
+diff --git a/tests/fixtures/fixtures/sb08_uuid_named_pk_v2.json b/tests/fixtures/fixtures/sb08_uuid_named_pk_v2.json
+new file mode 100644
+index 0000000000..eba51638c1
+--- /dev/null
++++ b/tests/fixtures/fixtures/sb08_uuid_named_pk_v2.json
+@@ -0,0 +1 @@
++[{"model": "fixtures.NamedPrimaryKeyUUIDModel", "pk": "550e8400-e29b-41d4-a716-446655440001", "fields": {"name": "second"}}]
 diff --git a/tests/fixtures/fixtures/sb08_uuid_pk.json b/tests/fixtures/fixtures/sb08_uuid_pk.json
 new file mode 100644
 index 0000000000..6c734db8cc
@@ -100,18 +114,34 @@ index 0000000000..6c734db8cc
 +++ b/tests/fixtures/fixtures/sb08_uuid_pk.json
 @@ -0,0 +1 @@
 +[{"model": "fixtures.PrimaryKeyUUIDModel", "pk": "550e8400-e29b-41d4-a716-446655440000", "fields": {}}]
+diff --git a/tests/fixtures/models.py b/tests/fixtures/models.py
+index fb4fe08f17..53955c23e9 100644
+--- a/tests/fixtures/models.py
++++ b/tests/fixtures/models.py
+@@ -118,6 +118,11 @@ class PrimaryKeyUUIDModel(models.Model):
+     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
+ 
+ 
++class NamedPrimaryKeyUUIDModel(models.Model):
++    id = models.UUIDField(primary_key=True, default=uuid.uuid4)
++    name = models.CharField(max_length=100, blank=True)
++
++
+ class NaturalKeyThing(models.Model):
+     key = models.CharField(max_length=100)
+     other_thing = models.ForeignKey('NaturalKeyThing', on_delete=models.CASCADE, null=True)
 diff --git a/tests/fixtures/test_sb08_uuid_pk_loaddata.py b/tests/fixtures/test_sb08_uuid_pk_loaddata.py
 new file mode 100644
-index 0000000000..db3cf293e8
+index 0000000000..ab99aa351c
 --- /dev/null
 +++ b/tests/fixtures/test_sb08_uuid_pk_loaddata.py
-@@ -0,0 +1,17 @@
+@@ -0,0 +1,28 @@
 +import uuid
 +
 +from django.core import management
 +from django.test import TestCase
 +
-+from .models import PrimaryKeyUUIDModel
++from .models import NamedPrimaryKeyUUIDModel, PrimaryKeyUUIDModel
 +
 +
 +class LoadDataWithPrimaryKeyDefaultTests(TestCase):
@@ -123,18 +153,46 @@ index 0000000000..db3cf293e8
 +            PrimaryKeyUUIDModel.objects.get().pk,
 +            uuid.UUID('550e8400-e29b-41d4-a716-446655440000'),
 +        )
++
++    def test_loaddata_with_uuid_pk_updates_existing_fields(self):
++        management.call_command('loaddata', 'sb08_uuid_named_pk_v1.json', verbosity=0)
++        self.assertEqual(
++            NamedPrimaryKeyUUIDModel.objects.get().name, 'first',
++        )
++        management.call_command('loaddata', 'sb08_uuid_named_pk_v2.json', verbosity=0)
++        self.assertEqual(NamedPrimaryKeyUUIDModel.objects.count(), 1)
++        self.assertEqual(
++            NamedPrimaryKeyUUIDModel.objects.get().name, 'second',
++        )
+diff --git a/tests/model_fields/models.py b/tests/model_fields/models.py
+index 0fd5910339..c2d18a1b94 100644
+--- a/tests/model_fields/models.py
++++ b/tests/model_fields/models.py
+@@ -399,6 +399,11 @@ class PrimaryKeyUUIDModel(models.Model):
+     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
+ 
+ 
++class NamedPrimaryKeyUUIDModel(models.Model):
++    id = models.UUIDField(primary_key=True, default=uuid.uuid4)
++    name = models.CharField(max_length=100, blank=True)
++
++
+ class RelatedToUUIDModel(models.Model):
+     uuid_fk = models.ForeignKey('PrimaryKeyUUIDModel', models.CASCADE)
+ 
 diff --git a/tests/model_fields/test_sb08_uuid_pk_default.py b/tests/model_fields/test_sb08_uuid_pk_default.py
 new file mode 100644
-index 0000000000..e00f4afb0a
+index 0000000000..8d303152d5
 --- /dev/null
 +++ b/tests/model_fields/test_sb08_uuid_pk_default.py
-@@ -0,0 +1,32 @@
+@@ -0,0 +1,67 @@
 +import uuid
 +
-+from django.db import IntegrityError, transaction
++from django.db import IntegrityError, connection, transaction
 +from django.test import TestCase
++from django.test.utils import CaptureQueriesContext
 +
-+from .models import PrimaryKeyUUIDModel
++from .models import NamedPrimaryKeyUUIDModel, PrimaryKeyUUIDModel
 +
 +
 +class SaveWithPrimaryKeyDefaultTests(TestCase):
@@ -161,3 +219,37 @@ index 0000000000..e00f4afb0a
 +        instance = PrimaryKeyUUIDModel.objects.create()
 +        with self.assertRaises(IntegrityError), transaction.atomic():
 +            PrimaryKeyUUIDModel(pk=instance.pk).save(force_insert=True)
++
++
++class SaveWithPrimaryKeyDefaultAndFieldsTests(TestCase):
++    def test_save_explicit_pk_with_default_updates_existing_fields(self):
++        instance = NamedPrimaryKeyUUIDModel.objects.create(name='a')
++        same = NamedPrimaryKeyUUIDModel(pk=instance.pk, name='b')
++        with CaptureQueriesContext(connection) as captured_queries:
++            same.save()
++        self.assertTrue(captured_queries.captured_queries)
++        self.assertTrue(
++            captured_queries.captured_queries[0]['sql'].lstrip().upper().startswith('UPDATE'),
++            captured_queries.captured_queries[0]['sql'],
++        )
++        self.assertEqual(NamedPrimaryKeyUUIDModel.objects.count(), 1)
++        loaded = NamedPrimaryKeyUUIDModel.objects.get(pk=instance.pk)
++        self.assertEqual(loaded.name, 'b')
++        self.assertEqual(same.pk, instance.pk)
++
++    def test_save_explicit_pk_with_default_inserts_missing_fields(self):
++        pk = uuid.uuid4()
++        NamedPrimaryKeyUUIDModel(pk=pk, name='new').save()
++        loaded = NamedPrimaryKeyUUIDModel.objects.get(pk=pk)
++        self.assertEqual(loaded.name, 'new')
++
++    def test_save_default_pk_with_fields_skips_update(self):
++        with self.assertNumQueries(1):
++            NamedPrimaryKeyUUIDModel.objects.create(name='new')
++
++    def test_save_explicit_pk_with_default_update_fields(self):
++        instance = NamedPrimaryKeyUUIDModel.objects.create(name='a')
++        same = NamedPrimaryKeyUUIDModel(pk=instance.pk, name='b')
++        same.save(update_fields=['name'])
++        self.assertEqual(NamedPrimaryKeyUUIDModel.objects.count(), 1)
++        self.assertEqual(NamedPrimaryKeyUUIDModel.objects.get(pk=instance.pk).name, 'b')
