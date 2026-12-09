@@ -1,0 +1,10 @@
+# AC-3: encode modes and inverse_transform consistency
+
+$ PYTHONPATH=/workspace/upstream-work python /workspace/sb31-work/ac3_encode_inverse.py
+=== FIXED AC-3 ===
+AC-3 PASS: encode onehot/onehot-dense/ordinal + inverse round-trip
+EXIT=0
+
+Covered: ordinal/onehot/onehot-dense output shape and sparse/dense type;
+onehot* equals ordinal + OneHotEncoder; inverse_transform uses the ascending
+bin_edges_ centers; inverse_transform round-trip reproduces the same bins.

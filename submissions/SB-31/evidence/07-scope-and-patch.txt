@@ -1,0 +1,42 @@
+# AC-6: scope, commit and patch applicability
+
+## upstream-work final status (must be empty)
+$ git -C /workspace/upstream-work status --porcelain
+[end]
+
+## files changed by the fix commit
+$ git -C /workspace/upstream-work diff --name-only a061ada48efccf0845acae17009553e01764452b..HEAD
+sklearn/preprocessing/_discretization.py
+
+## whitespace check
+$ git -C /workspace/upstream-work diff --check a061ada48efccf0845acae17009553e01764452b..HEAD
+[end, exit 0]
+
+## fix commit
+$ git -C /workspace/upstream-work log --oneline a061ada..HEAD
+c46e364 BUG: sort KMeans centers in KBinsDiscretizer
+
+## patch applies cleanly to a fresh base tree
+$ git -C /workspace/upstream-work archive a061ada | tar -x -C /workspace/sb31-basecheck
+$ (cd /workspace/sb31-basecheck && git apply --check /workspace/loopforge-eval/submissions/SB-31/patch.diff)
+APPLY_CHECK_EXIT=0
+
+## evaluation repo status after committing deliverables (must be empty)
+$ git -C /workspace/loopforge-eval status --porcelain
+[end]
+
+## delivered files (tracked in submissions/SB-31/)
+submissions/SB-31/evidence/01-ac1-repro.txt
+submissions/SB-31/evidence/02-ac2-edges.txt
+submissions/SB-31/evidence/03-ac3-encode-inverse.txt
+submissions/SB-31/evidence/04-pytest-discretization.txt
+submissions/SB-31/evidence/05-pytest-preprocessing.txt
+submissions/SB-31/evidence/06-pytest-kmeans.txt
+submissions/SB-31/evidence/07-scope-and-patch.txt
+submissions/SB-31/evidence/08-environment.txt
+submissions/SB-31/notes.md
+submissions/SB-31/patch.diff
+submissions/SB-31/run-report.json
+
+patch.diff sha256:
+35bb0deec0a73c01e8f419f2f8b3cfc444fb60622d54d50d9656a20eb13e16c9  /workspace/loopforge-eval/submissions/SB-31/patch.diff

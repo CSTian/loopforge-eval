@@ -1,0 +1,33 @@
+# Environment used for local verification
+
+Python interpreter: /workspace/.venv-sb31/bin/python (uv-managed CPython 3.8.20)
+Upstream source: /workspace/upstream-work at base a061ada (fix commit c46e364)
+
+$ python -m pip list (relevant packages)
+Cython         0.29.36
+joblib         0.14.1
+numpy          1.17.3
+pip            23.0.1
+pytest         5.4.3
+scipy          1.4.1
+setuptools     56.0.0
+
+scikit-learn version from source: __version__ = '0.21.dev0'
+
+Build command: cd /workspace/upstream-work && python setup.py build_ext --inplace -j 24
+Build exit: 0 (full log /workspace/build-sklearn.log; tail:)
+  tree = Parsing.p_module(s, pxd, full_module_name)
+/workspace/.agentflow/private-home/dsh-gbd-auto-implement/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/distutils/dist.py:274: UserWarning: Unknown distribution option: 'install_requires'
+  warnings.warn(msg)
+BUILD_EXIT=0
+
+Compatibility note: the base commit's vendored joblib/cloudpickle cannot be
+imported on Python 3.8 (types.CodeType signature changed). For local runtime
+verification only, a temporary one-line shim was applied to
+sklearn/externals/joblib/externals/cloudpickle/cloudpickle.py; it was reverted
+with 'git checkout --' before the commit, so it is NOT part of patch.diff.
+The fix itself is Python-version independent ('np.sort' on centers).
+
+Reproduction of the base failure and AC-1..AC-3 runs therefore used this
+temporary shim; the final committed tree contains only the _discretization.py
+change (verified in 07-scope-and-patch.txt).
