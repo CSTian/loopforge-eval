@@ -1,0 +1,7 @@
+$ cd /workspace/upstream-work
+$ PYTHONPATH=/workspace/.agentflow/tmp/py311compat:/workspace/upstream-work/src /workspace/.agentflow/tmp/sb13-venv/bin/python -m pytest -q testing/test_capture.py
+....................................................s....s........x..... [ 57%]
+...................s..................................                   [100%]
+122 passed, 3 skipped, 1 xfailed in 4.88s
+
+exit_code=0

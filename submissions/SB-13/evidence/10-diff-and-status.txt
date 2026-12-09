@@ -1,0 +1,13 @@
+$ git -C /workspace/upstream-work rev-parse HEAD
+f681895fae21fe92dcc510956f9dffb15d8bb752
+
+$ git -C /workspace/upstream-work status --porcelain
+
+$ git -C /workspace/upstream-work diff --stat 41d211c24a6781843b174379d6d6538f5c17adb9..HEAD
+ src/_pytest/capture.py     |  3 +++
+ testing/test_capture_cr.py | 59 ++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 62 insertions(+)
+
+$ git -C /workspace/upstream-work diff --name-only 41d211c24a6781843b174379d6d6538f5c17adb9..HEAD
+src/_pytest/capture.py
+testing/test_capture_cr.py

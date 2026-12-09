@@ -1,0 +1,96 @@
+$ cd /workspace/.agentflow/tmp/upstream-base
+$ PYTHONPATH=/workspace/.agentflow/tmp/py311compat:/workspace/.agentflow/tmp/upstream-base/src /workspace/.agentflow/tmp/sb13-venv/bin/python -m pytest -q testing/test_capture_cr.py
+FFFF..F                                                                  [100%]
+=================================== FAILURES ===================================
+_____________________ test_capfd_preserves_carriage_return _____________________
+
+capfd = <_pytest.capture.CaptureFixture object at 0x7f17551c8b50>
+
+    def test_capfd_preserves_carriage_return(capfd):
+        print("Greetings from DOS", end="\r")
+        out, err = capfd.readouterr()
+>       assert out == "Greetings from DOS\r"
+E       AssertionError: assert 'Greetings from DOS\n' == 'Greetings from DOS\r'
+E         - Greetings from DOS
+E         ?                   ^
+E         + Greetings from DOS
+E         ?                   ^
+
+testing/test_capture_cr.py:11: AssertionError
+_____________________ test_capfd_preserves_mixed_newlines ______________________
+
+capfd = <_pytest.capture.CaptureFixture object at 0x7f1754fbb790>
+
+    def test_capfd_preserves_mixed_newlines(capfd):
+        os.write(1, b"a\r\nb\rc\n")
+        out, err = capfd.readouterr()
+>       assert out == "a\r\nb\rc\n"
+E       AssertionError: assert 'a\nb\nc\n' == 'a\r\nb\rc\n'
+E         - a
+E         ?  -
+E         + a
+E         - b
+E         + b
+E           c
+
+testing/test_capture_cr.py:18: AssertionError
+_____________________ test_capfd_preserves_stderr_newlines _____________________
+
+capfd = <_pytest.capture.CaptureFixture object at 0x7f1754f67490>
+
+    def test_capfd_preserves_stderr_newlines(capfd):
+        os.write(2, b"e\r\n")
+        out, err = capfd.readouterr()
+        assert out == ""
+>       assert err == "e\r\n"
+E       AssertionError: assert 'e\n' == 'e\r\n'
+E         - e
+E         ?  -
+E         + e
+
+testing/test_capture_cr.py:26: AssertionError
+_____________________ test_capfd_readouterr_clears_buffer ______________________
+
+capfd = <_pytest.capture.CaptureFixture object at 0x7f1754fc2bd0>
+
+    def test_capfd_readouterr_clears_buffer(capfd):
+        os.write(1, b"one\r\n")
+>       assert capfd.readouterr() == ("one\r\n", "")
+E       AssertionError: assert CaptureResult...ne\n', err='') == ('one\r\n', '')
+E         At index 0 diff: 'one\n' != 'one\r\n'
+E         Full diff:
+E         - ('one\r\n', '')
+E         + CaptureResult(out='one\n', err='')
+
+testing/test_capture_cr.py:31: AssertionError
+____________________ test_fdcapture_snap_preserves_newlines ____________________
+
+    def test_fdcapture_snap_preserves_newlines():
+        with tempfile.TemporaryFile() as tmpfile:
+            fd = tmpfile.fileno()
+            cap = capture.FDCapture(fd)
+            cap.start()
+            try:
+                os.write(fd, b"a\r\nb\rc\n")
+                s = cap.snap()
+            finally:
+                cap.done()
+>       assert s == "a\r\nb\rc\n"
+E       AssertionError: assert 'a\nb\nc\n' == 'a\r\nb\rc\n'
+E         - a
+E         ?  -
+E         + a
+E         - b
+E         + b
+E           c
+
+testing/test_capture_cr.py:59: AssertionError
+=========================== short test summary info ============================
+FAILED testing/test_capture_cr.py::test_capfd_preserves_carriage_return - Ass...
+FAILED testing/test_capture_cr.py::test_capfd_preserves_mixed_newlines - Asse...
+FAILED testing/test_capture_cr.py::test_capfd_preserves_stderr_newlines - Ass...
+FAILED testing/test_capture_cr.py::test_capfd_readouterr_clears_buffer - Asse...
+FAILED testing/test_capture_cr.py::test_fdcapture_snap_preserves_newlines - A...
+5 failed, 2 passed in 0.03s
+
+exit_code=1
