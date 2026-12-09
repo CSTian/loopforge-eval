@@ -1,0 +1,12 @@
+# Environment
+date: 2026-12-09T10:29:26Z
+python: Python 3.11.2
+numpy: 1.26.4
+pytest: pytest 9.2.0
+matplotlib: 0.1.0.dev1+unknown.gfa68f4628 /workspace/upstream-work/lib/matplotlib/__init__.py
+system freetype (pkg-config --modversion): 24.3.18 (Debian libtool versioning; runtime/test reports 2.12.1)
+expected test freetype: 2.6.1 (matplotlib local build); image comparisons therefore fail in this environment
+build config: MPLSETUPCFG=/workspace/mplsetup.cfg [libs] system_freetype=True system_qhull=False
+git HEAD: 1e2b23e20eda6133aadfd8e56aedebf95f9da0f8
+base: fa68f46289adf4a8a4bc7ba97ded8258ec9d079c
+git status --short: 0 lines (clean)

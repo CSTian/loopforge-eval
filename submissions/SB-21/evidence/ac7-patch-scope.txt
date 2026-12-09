@@ -1,0 +1,18 @@
+$ git diff --name-status fa68f...HEAD
+M	lib/mpl_toolkits/axes_grid1/inset_locator.py
+M	lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py
+
+$ git diff --numstat fa68f...HEAD
+2	0	lib/mpl_toolkits/axes_grid1/inset_locator.py
+19	0	lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py
+
+$ git status --short  # upstream-work, after commit
+(empty above means clean)
+
+$ git apply --check patch.diff  # in clean worktree at fa68f...
+APPLY_CHECK_EXIT=0
+
+$ git apply --stat patch.diff
+ lib/mpl_toolkits/axes_grid1/inset_locator.py       |    2 ++
+ .../axes_grid1/tests/test_axes_grid1.py            |   19 +++++++++++++++++++
+ 2 files changed, 21 insertions(+)

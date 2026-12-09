@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/workspace/loopforge-eval/submissions/SB-21/evidence/ac1_repro.py", line 11, in <module>
+    fig.savefig(buf, format="png", bbox_inches="tight")
+  File "/workspace/upstream-work/lib/matplotlib/figure.py", line 3379, in savefig
+    self.canvas.print_figure(fname, **kwargs)
+  File "/workspace/upstream-work/lib/matplotlib/backend_bases.py", line 2168, in print_figure
+    restore_bbox = _tight_bbox.adjust_bbox(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/lib/matplotlib/_tight_bbox.py", line 28, in adjust_bbox
+    ax.apply_aspect(locator(ax, None))
+                    ^^^^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/lib/mpl_toolkits/axes_grid1/inset_locator.py", line 73, in __call__
+    bbox = self.get_window_extent(renderer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/lib/matplotlib/offsetbox.py", line 398, in get_window_extent
+    renderer = self.figure._get_renderer()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute '_get_renderer'
+exit=1

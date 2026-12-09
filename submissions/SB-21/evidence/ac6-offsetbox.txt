@@ -1,0 +1,47 @@
+Matplotlib is not built with the correct FreeType version to run tests.  Rebuild without setting system_freetype=1 in mplsetup.cfg.  Expect many image comparison failures below.  Expected freetype version 2.6.1.  Found freetype version 2.12.1.  Freetype build type is not local
+.ss..................................................................... [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+....................................................F..............ssF.  [100%]
+=================================== FAILURES ===================================
+_________________ test_anchoredtext_horizontal_alignment[png] __________________
+
+args = ()
+kwds = {'extension': 'png', 'request': <FixtureRequest for <Function test_anchoredtext_horizontal_alignment[png]>>}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E           matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 5.383):
+E           	result_images/test_offsetbox/anchoredtext_align.png
+E           	result_images/test_offsetbox/anchoredtext_align-expected.png
+E           	result_images/test_offsetbox/anchoredtext_align-failed-diff.png
+
+/usr/lib/python3.11/contextlib.py:81: ImageComparisonFailure
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+_____________________________ test_paddedbox[png] ______________________________
+
+args = ()
+kwds = {'extension': 'png', 'request': <FixtureRequest for <Function test_paddedbox[png]>>}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E           matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 5.664):
+E           	result_images/test_offsetbox/paddedbox.png
+E           	result_images/test_offsetbox/paddedbox-expected.png
+E           	result_images/test_offsetbox/paddedbox-failed-diff.png
+
+/usr/lib/python3.11/contextlib.py:81: ImageComparisonFailure
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_offsetbox.py::test_anchoredtext_horizontal_alignment[png]
+FAILED lib/matplotlib/tests/test_offsetbox.py::test_paddedbox[png] - matplotl...
+2 failed, 281 passed, 4 skipped in 2.02s
+OFFSETBOX_EXIT=1

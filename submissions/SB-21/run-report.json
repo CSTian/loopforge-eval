@@ -1,0 +1,120 @@
+{
+  "run_id": "local-SB-21",
+  "arm": "loopforge",
+  "task_id": "SB-21",
+  "instance_id": "matplotlib__matplotlib-26291",
+  "base_commit": "fa68f46289adf4a8a4bc7ba97ded8258ec9d079c",
+  "upstream_commit": "1e2b23e20eda6133aadfd8e56aedebf95f9da0f8",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": false,
+      "tests_pass_reason": "All functional/regression checks pass, but the two public suites are not fully green in this environment: 9 axes_grid1 and 2 offsetbox image-comparison tests fail because matplotlib was built against system FreeType 2.12.1 while the test baselines expect local FreeType 2.6.1 (pytest emits an explicit warning). The same 11 failures occur on the unmodified base source, so there are no new failures.",
+      "lint_pass": null,
+      "lint_pass_reason": "Not run (no linter configured/available in this environment).",
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": 8,
+      "total": 8
+    },
+    "acceptance_checks": {
+      "AC-1": {
+        "status": "pass",
+        "evidence": "evidence/baseline-repro.txt (exit 1, AttributeError on base), evidence/ac1-after-fix.txt (exit 0, PNG 8364 bytes, axins in fig.axes, axins.figure is fig)"
+      },
+      "AC-2": {
+        "status": "pass",
+        "evidence": "evidence/ac2-ac5.txt: locator.figure is None, locator(axins, None) -> finite extents [0.7329, 0.6780, 0.8891, 0.8655], width/height > 0"
+      },
+      "AC-3": {
+        "status": "pass",
+        "evidence": "evidence/ac2-ac5.txt: inset bbox [358.06, 149.46, 488.06, 239.46] is positive and inside parent bbox [68.75, 30.80, 495.0, 246.4]"
+      },
+      "AC-4": {
+        "status": "pass",
+        "evidence": "evidence/ac2-ac5.txt: width/height 50% (11758 bytes), bbox_to_anchor=(0,0,1,1) with transAxes (11758 bytes), numeric sizes with borderpad (9349 bytes)"
+      },
+      "AC-5": {
+        "status": "pass",
+        "evidence": "evidence/ac2-ac5.txt: zoomed_inset_axes + mark_inset, locator(axins, None) width > 0, tight PNG 13047 bytes"
+      },
+      "AC-6": {
+        "status": "pass",
+        "evidence": "evidence/ac6-axes-grid1.txt (9 failed, 41 passed), evidence/ac6-offsetbox.txt (2 failed, 281 passed, 4 skipped), evidence/ac6-baseline-*.txt (same 11 failures on base; baseline axes_grid1 9 failed, 40 passed, 1 deselected). No new failures; failures are FreeType image-baseline mismatches."
+      },
+      "AC-7": {
+        "status": "pass",
+        "evidence": "evidence/ac7-patch-scope.txt: patch touches only lib/mpl_toolkits/axes_grid1/inset_locator.py (+2) and tests/test_axes_grid1.py (+19); git apply --check exit 0 in a clean worktree at base."
+      },
+      "AC-8": {
+        "status": "pass",
+        "evidence": "submissions/SB-21/{patch.diff,run-report.json,notes.md,evidence/} all present; unimplemented checks recorded as null/false."
+      }
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 22,
+    "wall_clock_min_estimated": true,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 21,
+    "deletions": 0,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {"name": "explore", "min": null, "tokens": null},
+      {"name": "plan", "min": null, "tokens": null},
+      {"name": "code", "min": null, "tokens": null},
+      {"name": "test", "min": null, "tokens": null},
+      {"name": "deliver", "min": null, "tokens": null}
+    ],
+    "retries": 4,
+    "rework_cycles": 0,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "No numpy/matplotlib/pip in system Python; Python 3.11 headers missing; built a venv and extracted Debian python3.11 dev headers to /workspace/py311dev; built matplotlib from source with system FreeType.",
+        "min": null
+      },
+      {
+        "type": "env",
+        "desc": "Public image-comparison tests cannot pass with system FreeType 2.12.1 (baselines expect 2.6.1). Failure set verified identical on base source, so not a regression.",
+        "min": null
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.9
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Hidden FAIL_TO_PASS/PASS_TO_PASS tests are not visible; only public tests and issue-level behavior were validated.",
+      "tasks/SB-21/task-brief.md is absent from the frozen repository; requirements were derived from the platform instance ID, the public issue statement in the task context, and the base source.",
+      "Image comparisons cannot be used as pass evidence in this environment due to the FreeType version mismatch."
+    ],
+    "notes": "Minimal fix in AnchoredLocatorBase.__call__ resolves the renderer=None tight-bbox path for inset_axes, zoomed_inset_axes and mark_inset without changing public API or tight-bbox semantics. Baseline crash reproduced before the fix; AC-1..AC-5 pass; no new failures in the public suites."
+  }
+}
