@@ -1,0 +1,18 @@
+$ PYTHONPATH=. /tmp/venv-sb23/bin/python /tmp/sb23_check.py
+/workspace/upstream-work/xarray/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+xarray 999 | numpy 1.26.4 | pandas 1.5.3
+================================================================
+PASS  MCVE 2 vars / default names: ok
+PASS  single variable: ok
+PASS  custom new_dim/variable_dim + level name: ok
+PASS  select one sample (isel/positional): ok
+PASS  mixed dimensions regression: ok
+PASS  multi-level explicit level variants: ok
+PASS  string dtype preserved: ok
+PASS  two sample dims: ok
+PASS  non-stacked coordinate ValueError: ok
+PASS  invalid level IndexError: ok
+================================================================
+10 passed, 0 failed, 10 total
+EXIT_CODE=0

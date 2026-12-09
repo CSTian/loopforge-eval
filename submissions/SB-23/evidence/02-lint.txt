@@ -1,0 +1,2 @@
+$ PYTHONPATH=. /tmp/venv-sb23/bin/python -m compileall -q xarray/core/dataarray.py xarray/tests/test_dataset.py
+EXIT_CODE=0

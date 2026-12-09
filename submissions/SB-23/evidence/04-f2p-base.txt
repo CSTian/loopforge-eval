@@ -1,0 +1,251 @@
+# F2P check: new tests against BASE source (fix temporarily stashed)
+$ PYTHONPATH=. /tmp/venv-sb23/bin/python -m pytest xarray/tests/test_dataset.py -k "single_dim" -q
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______ TestDataset.test_to_stacked_array_to_unstacked_dataset_single_dim _______
+
+self = <xarray.tests.test_dataset.TestDataset object at 0x7f7961214a10>
+
+    def test_to_stacked_array_to_unstacked_dataset_single_dim(self):
+        # regression test for GH4094: variables that only have the sample
+        # dimensions used to leave a scalar stacked coordinate behind
+        arr = xr.DataArray(np.arange(3), coords=[("x", [0, 1, 2])])
+        data = xr.Dataset({"a": arr, "b": arr})
+    
+        stacked = data.to_stacked_array("y", sample_dims=["x"])
+        assert stacked.indexes["y"].nlevels == 1
+    
+>       unstacked = stacked.to_unstacked_dataset("y")
+
+xarray/tests/test_dataset.py:3057: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+xarray/core/dataarray.py:1967: in to_unstacked_dataset
+    return Dataset(data_dict)
+xarray/core/dataset.py:543: in __init__
+    variables, coord_names, dims, indexes, _ = merge_data_and_coords(
+xarray/core/merge.py:466: in merge_data_and_coords
+    return merge_core(
+xarray/core/merge.py:597: in merge_core
+    variables, out_indexes = merge_collected(collected, prioritized, compat=compat)
+xarray/core/merge.py:228: in merge_collected
+    merged_vars[name] = unique_variable(name, variables, compat)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'y'
+variables = [<xarray.Variable ()>
+array(('a',), dtype=object), <xarray.Variable ()>
+array(('b',), dtype=object)]
+compat = 'broadcast_equals', equals = False
+
+    def unique_variable(
+        name: Hashable,
+        variables: List[Variable],
+        compat: str = "broadcast_equals",
+        equals: bool = None,
+    ) -> Variable:
+        """Return the unique variable from a list of variables or raise MergeError.
+    
+        Parameters
+        ----------
+        name : hashable
+            Name for this variable.
+        variables : list of xarray.Variable
+            List of Variable objects, all of which go by the same name in different
+            inputs.
+        compat : {'identical', 'equals', 'broadcast_equals', 'no_conflicts', 'override'}, optional
+            Type of equality check to use.
+        equals: None or bool,
+            corresponding to result of compat test
+    
+        Returns
+        -------
+        Variable to use in the result.
+    
+        Raises
+        ------
+        MergeError: if any of the variables are not equal.
+        """
+        out = variables[0]
+    
+        if len(variables) == 1 or compat == "override":
+            return out
+    
+        combine_method = None
+    
+        if compat == "minimal":
+            compat = "broadcast_equals"
+    
+        if compat == "broadcast_equals":
+            dim_lengths = broadcast_dimension_size(variables)
+            out = out.set_dims(dim_lengths)
+    
+        if compat == "no_conflicts":
+            combine_method = "fillna"
+    
+        if equals is None:
+            # first check without comparing values i.e. no computes
+            for var in variables[1:]:
+                equals = getattr(out, compat)(var, equiv=lazy_array_equiv)
+                if equals is not True:
+                    break
+    
+            if equals is None:
+                # now compare values with minimum number of computes
+                out = out.compute()
+                for var in variables[1:]:
+                    equals = getattr(out, compat)(var)
+                    if not equals:
+                        break
+    
+        if not equals:
+>           raise MergeError(
+                f"conflicting values for variable {name!r} on objects to be combined. "
+                "You can skip this check by specifying compat='override'."
+            )
+E           xarray.core.merge.MergeError: conflicting values for variable 'y' on objects to be combined. You can skip this check by specifying compat='override'.
+
+xarray/core/merge.py:142: MergeError
+_ TestDataset.test_to_stacked_array_to_unstacked_dataset_single_dim_custom_names _
+
+self = <xarray.tests.test_dataset.TestDataset object at 0x7f7961215090>
+
+    def test_to_stacked_array_to_unstacked_dataset_single_dim_custom_names(self):
+        # single data variable + custom new_dim / variable_dim
+        arr = xr.DataArray(np.arange(3), coords=[("x", [0, 1, 2])])
+        data = xr.Dataset({"a": arr, "b": arr})
+        single = xr.Dataset({"a": arr})
+    
+        assert_identical(
+            data,
+            data.to_stacked_array(
+                "features", ["x"], variable_dim="var"
+>           ).to_unstacked_dataset("features"),
+        )
+
+xarray/tests/test_dataset.py:3076: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+xarray/core/dataarray.py:1967: in to_unstacked_dataset
+    return Dataset(data_dict)
+xarray/core/dataset.py:543: in __init__
+    variables, coord_names, dims, indexes, _ = merge_data_and_coords(
+xarray/core/merge.py:466: in merge_data_and_coords
+    return merge_core(
+xarray/core/merge.py:597: in merge_core
+    variables, out_indexes = merge_collected(collected, prioritized, compat=compat)
+xarray/core/merge.py:228: in merge_collected
+    merged_vars[name] = unique_variable(name, variables, compat)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'features'
+variables = [<xarray.Variable ()>
+array(('a',), dtype=object), <xarray.Variable ()>
+array(('b',), dtype=object)]
+compat = 'broadcast_equals', equals = False
+
+    def unique_variable(
+        name: Hashable,
+        variables: List[Variable],
+        compat: str = "broadcast_equals",
+        equals: bool = None,
+    ) -> Variable:
+        """Return the unique variable from a list of variables or raise MergeError.
+    
+        Parameters
+        ----------
+        name : hashable
+            Name for this variable.
+        variables : list of xarray.Variable
+            List of Variable objects, all of which go by the same name in different
+            inputs.
+        compat : {'identical', 'equals', 'broadcast_equals', 'no_conflicts', 'override'}, optional
+            Type of equality check to use.
+        equals: None or bool,
+            corresponding to result of compat test
+    
+        Returns
+        -------
+        Variable to use in the result.
+    
+        Raises
+        ------
+        MergeError: if any of the variables are not equal.
+        """
+        out = variables[0]
+    
+        if len(variables) == 1 or compat == "override":
+            return out
+    
+        combine_method = None
+    
+        if compat == "minimal":
+            compat = "broadcast_equals"
+    
+        if compat == "broadcast_equals":
+            dim_lengths = broadcast_dimension_size(variables)
+            out = out.set_dims(dim_lengths)
+    
+        if compat == "no_conflicts":
+            combine_method = "fillna"
+    
+        if equals is None:
+            # first check without comparing values i.e. no computes
+            for var in variables[1:]:
+                equals = getattr(out, compat)(var, equiv=lazy_array_equiv)
+                if equals is not True:
+                    break
+    
+            if equals is None:
+                # now compare values with minimum number of computes
+                out = out.compute()
+                for var in variables[1:]:
+                    equals = getattr(out, compat)(var)
+                    if not equals:
+                        break
+    
+        if not equals:
+>           raise MergeError(
+                f"conflicting values for variable {name!r} on objects to be combined. "
+                "You can skip this check by specifying compat='override'."
+            )
+E           xarray.core.merge.MergeError: conflicting values for variable 'features' on objects to be combined. You can skip this check by specifying compat='override'.
+
+xarray/core/merge.py:142: MergeError
+=============================== warnings summary ===============================
+../../tmp/venv-sb23/lib/python3.11/site-packages/_pytest/config/__init__.py:1373
+  /tmp/venv-sb23/lib/python3.11/site-packages/_pytest/config/__init__.py:1373: PytestConfigWarning: Unknown config option: env
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+xarray/__init__.py:1
+  /workspace/upstream-work/xarray/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+
+xarray/core/dask_array_compat.py:16
+xarray/core/dask_array_compat.py:16
+  /workspace/upstream-work/xarray/core/dask_array_compat.py:16: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(dask_version) >= LooseVersion("2.0.0"):
+
+xarray/core/dask_array_compat.py:149
+xarray/core/dask_array_compat.py:149
+  /workspace/upstream-work/xarray/core/dask_array_compat.py:149: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(dask_version) >= LooseVersion("2.8.1"):
+
+xarray/core/dask_array_compat.py:186
+xarray/core/dask_array_compat.py:186
+  /workspace/upstream-work/xarray/core/dask_array_compat.py:186: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(dask_version) > LooseVersion("2.9.0"):
+
+xarray/core/pdcompat.py:45
+  /workspace/upstream-work/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(pd.__version__) < "0.25.0":
+
+../../tmp/venv-sb23/lib/python3.11/site-packages/setuptools/_distutils/version.py:336
+  /tmp/venv-sb23/lib/python3.11/site-packages/setuptools/_distutils/version.py:336: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED xarray/tests/test_dataset.py::TestDataset::test_to_stacked_array_to_unstacked_dataset_single_dim
+FAILED xarray/tests/test_dataset.py::TestDataset::test_to_stacked_array_to_unstacked_dataset_single_dim_custom_names
+2 failed, 889 deselected, 10 warnings in 0.87s
+EXIT_CODE=1

@@ -1,0 +1,10 @@
+# Environment / run metadata (captured during implementation)
+date_utc: 2026-12-09T07:21:02Z
+base_commit: a64cf2d5476e7bbda099b34c40b7be1880dbd39a
+upstream_work_head: b59ca54a6ecf6783889d8d0a76a9efd4bd93b64c
+upstream_work_branch: eval/SB-23
+python: Python 3.11.2
+numpy: 1.26.4
+pandas: 1.5.3
+pytest: pytest 7.4.4
+note: local source-tree env (xarray __version__ 999), not official SWE-bench harness

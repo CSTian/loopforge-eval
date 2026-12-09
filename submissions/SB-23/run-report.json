@@ -1,0 +1,90 @@
+{
+  "run_id": "local-SB-23",
+  "arm": "local",
+  "task_id": "SB-23",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": 10,
+      "total": 10
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 7.9,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 36,
+    "deletions": 1,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "setup",
+        "min": null,
+        "tokens": null
+      },
+      {
+        "name": "explore",
+        "min": null,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": null,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": null,
+        "tokens": null
+      },
+      {
+        "name": "deliver",
+        "min": null,
+        "tokens": null
+      }
+    ],
+    "retries": 0,
+    "rework_cycles": 0,
+    "blockers": []
+  },
+  "quality": {
+    "self_confidence": 0.9
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Hidden acceptance tests are not visible; verification relies on the issue MCVE, requirement ACs, design scenarios, and the visible xarray test suite.",
+      "Local environment (source-tree import, Python 3.11.2 / numpy 1.26.4 / pandas 1.5.3 / pytest 7.4.4) is not the official SWE-bench harness; official harness results were not available.",
+      "Known out-of-scope limitation retained: squeeze(drop=True) can drop a genuine non-sample dimension of length 1, independent of GH4094.",
+      "RUN_ID was not supplied by the node, so run_id=local-SB-23; deliverables use the platform-mandated submissions/SB-23 path instead of task-brief eval/runs/<RID>."
+    ],
+    "notes": "One-line fix in DataArray.to_unstacked_dataset plus two regression tests. F2P proven on base (2 failed, MergeError) and after fix (2 passed); relevant suite 773 passed. Patch re-applied cleanly to base worktree."
+  }
+}
