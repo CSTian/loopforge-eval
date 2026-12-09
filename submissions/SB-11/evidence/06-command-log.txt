@@ -1,0 +1,53 @@
+# SB-11 command log (all commands run from /workspace)
+
+## 0. Environment setup
+/app/python/bin/pip install --disable-pip-version-check --no-input \
+  --target /workspace/.deps 'asgiref>=3.4.1' 'sqlparse>=0.2.2'
+# exit 0; asgiref 3.13.0, sqlparse 0.6.1
+
+## 1. base reproduction (clean 5eb6a2b3 source)
+cd loopforge-eval/submissions/SB-11/evidence
+PYTHONPATH=/workspace/upstream-work:/workspace/.deps python3 verify_sb11.py
+# exit 1; 6/11 scenarios pass; issue scenarios fail with
+# ValueError: 'id' is not in list (django/db/models/query.py RelatedPopulator)
+
+## 2. fixed verification (source patched, commit ac25613c50)
+cd loopforge-eval/submissions/SB-11/evidence
+PYTHONPATH=/workspace/upstream-work:/workspace/.deps python3 verify_sb11.py
+# exit 0; 11/11 scenarios pass
+
+## 3. required Django test modules
+cd /workspace/upstream-work
+PYTHONPATH=/workspace/upstream-work:/workspace/.deps python3 tests/runtests.py \
+  defer defer_regress select_related select_related_regress \
+  select_related_onetoone proxy_models proxy_model_inheritance --verbosity 1
+# exit 0; Ran 126 tests; OK
+
+## 4. extended ORM regression modules
+cd /workspace/upstream-work
+PYTHONPATH=/workspace/upstream-work:/workspace/.deps python3 tests/runtests.py \
+  queries model_inheritance many_to_many one_to_one foreign_object --verbosity 1
+# exit 0; Ran 616 tests; OK (skipped=12, expected failures=2)
+
+## 5. compile check
+PYTHONPATH=/workspace/upstream-work:/workspace/.deps \
+  python3 -m py_compile upstream-work/django/db/models/sql/query.py
+# exit 0
+
+## 6. patch generation and self-check
+git -C upstream-work diff 5eb6a2b33d70b9889e1cafa12594ad6f80773d3a..HEAD \
+  > loopforge-eval/submissions/SB-11/patch.diff
+git -C upstream-work apply --reverse --check \
+  /workspace/loopforge-eval/submissions/SB-11/patch.diff
+# exit 0; patch contains 1 file, +1/-0, no test files
+
+## 7. clean-base worktree check of the delivered patch
+git -C upstream-work worktree add --detach /workspace/.verify-clean \
+  5eb6a2b33d70b9889e1cafa12594ad6f80773d3a
+cd /workspace/.verify-clean
+git apply --check /workspace/loopforge-eval/submissions/SB-11/patch.diff  # exit 0
+git apply /workspace/loopforge-eval/submissions/SB-11/patch.diff          # exit 0
+PYTHONPATH=/workspace/.verify-clean:/workspace/.deps python3 \
+  /workspace/loopforge-eval/submissions/SB-11/evidence/verify_sb11.py
+# exit 0; 11/11 scenarios passed on pristine base + patch.diff
+# evidence: 07-patch-clean-worktree.txt
