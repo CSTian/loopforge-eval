@@ -1,0 +1,31 @@
+# Behavioral smoke check: enum classes in templates after fix
+# uses tests runner settings-free Engine() like the regression test
+Choices.do_not_call_in_templates = True
+IntegerChoices.do_not_call_in_templates = True
+TextChoices.do_not_call_in_templates = True
+Suit.do_not_call_in_templates = True
+members = ['DIAMOND'] ['FRESHMAN']
+Traceback (most recent call last):
+  File "<stdin>", line 23, in <module>
+  File "/workspace/upstream-work/django/template/base.py", line 170, in render
+    return self._render(context)
+  File "/workspace/upstream-work/django/template/base.py", line 162, in _render
+    return self.nodelist.render(context)
+  File "/workspace/upstream-work/django/template/base.py", line 938, in render
+    bit = node.render_annotated(context)
+  File "/workspace/upstream-work/django/template/base.py", line 905, in render_annotated
+    return self.render(context)
+  File "/workspace/upstream-work/django/template/base.py", line 994, in render
+    return render_value_in_context(output, context)
+  File "/workspace/upstream-work/django/template/base.py", line 970, in render_value_in_context
+    value = localize(value, use_l10n=context.use_l10n)
+  File "/workspace/upstream-work/django/utils/formats.py", line 200, in localize
+    return number_format(value, use_l10n=use_l10n)
+  File "/workspace/upstream-work/django/utils/formats.py", line 172, in number_format
+    if use_l10n or (use_l10n is None and settings.USE_L10N):
+  File "/workspace/upstream-work/django/conf/__init__.py", line 77, in __getattr__
+    self._setup(name)
+  File "/workspace/upstream-work/django/conf/__init__.py", line 58, in _setup
+    raise ImproperlyConfigured(
+django.core.exceptions.ImproperlyConfigured: Requested setting USE_L10N, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
+EXIT=1

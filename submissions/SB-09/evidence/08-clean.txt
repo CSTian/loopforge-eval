@@ -1,0 +1,12 @@
+# AC-8: workspace clean (status captured in a clean tree, before this file itself was added)
+$ git -C /workspace/loopforge-eval status --porcelain
+(empty above = clean)
+
+$ git -C /workspace/upstream-work status --porcelain
+(empty above = clean)
+
+# HEADs at capture time
+loopforge-eval: a0d268ea13cb8c0a7501364a5c71859ab8fe3d5a
+upstream-work:  71d6a72d969dea0a8ce836b0266ac1a0da053ff8
+# upstream code is NOT tracked by loopforge-eval (count of tracked django/ files):
+0

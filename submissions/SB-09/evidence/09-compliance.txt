@@ -1,0 +1,10 @@
+# AC-9: compliance self-check
+- Did not search for or read the upstream fix PR for this issue.
+- Did not fetch or inspect any commit after base 4c1b401 (upstream cloned with --depth=1 of the base object only).
+- Did not read or infer hidden acceptance tests; no network access to evaluator data.
+- Upstream source code is confined to /workspace/upstream-work; only submissions/SB-09/* is written to loopforge-eval.
+- No task definition (tasks/, manifest.json, README) was modified.
+
+# upstream-work history (base + local fix commit only)
+71d6a72 Made Choices enumeration types usable in templates.
+4c1b401 Added file cleanup in FileFieldTests.test_pickle().

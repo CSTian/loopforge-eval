@@ -1,0 +1,63 @@
+# AC-6: full diff vs base (no existing tests weakened/removed)
+$ git -C /workspace/upstream-work diff 4c1b401..HEAD
+diff --git a/django/db/models/enums.py b/django/db/models/enums.py
+index f48143d..642d849 100644
+--- a/django/db/models/enums.py
++++ b/django/db/models/enums.py
+@@ -8,6 +8,8 @@ __all__ = ['Choices', 'IntegerChoices', 'TextChoices']
+ class ChoicesMeta(enum.EnumMeta):
+     """A metaclass for creating a enum choices."""
+ 
++    do_not_call_in_templates = True
++
+     def __new__(metacls, classname, bases, classdict):
+         labels = []
+         for key in classdict._member_names:
+diff --git a/tests/model_enums/test_templates.py b/tests/model_enums/test_templates.py
+new file mode 100644
+index 0000000..cb072cb
+--- /dev/null
++++ b/tests/model_enums/test_templates.py
+@@ -0,0 +1,38 @@
++from django.db import models
++from django.template import Context, Engine
++from django.test import SimpleTestCase
++
++
++class Suit(models.IntegerChoices):
++    DIAMOND = 1, 'Diamond'
++    SPADE = 2, 'Spade'
++
++
++class YearInSchool(models.TextChoices):
++    FRESHMAN = 'FR', 'Freshman'
++    SOPHOMORE = 'SO', 'Sophomore'
++
++
++class ChoicesInTemplatesTests(SimpleTestCase):
++    def test_choices_in_templates(self):
++        engine = Engine()
++        context = Context({
++            'Suit': Suit,
++            'YearInSchool': YearInSchool,
++            'year_in_school': YearInSchool.FRESHMAN,
++        })
++        tests = [
++            ('{{ Suit.DIAMOND }}', '1'),
++            ('{{ YearInSchool.FRESHMAN }}', 'FR'),
++            (
++                '{% if year_in_school == YearInSchool.FRESHMAN %}'
++                'freshman{% endif %}',
++                'freshman',
++            ),
++        ]
++        for template, expected in tests:
++            with self.subTest(template=template):
++                self.assertEqual(
++                    engine.from_string(template).render(context),
++                    expected,
++                )
+EXIT=0
+
+# lines removed by the patch (should be none; '+' only except file headers)
+NO REMOVED LINES

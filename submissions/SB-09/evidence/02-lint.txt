@@ -1,0 +1,6 @@
+# AC-DoD lint: compile changed files + whitespace check
+$ cd /workspace/upstream-work && /workspace/venv38/bin/python -m compileall -q django/db/models/enums.py tests/model_enums/test_templates.py
+EXIT=0
+
+$ git -C /workspace/upstream-work diff --check 4c1b401..HEAD
+EXIT=0
