@@ -1,0 +1,6 @@
+$ git status --porcelain
+EXIT=0
+
+$ git log --oneline a3e2897bfaf9eaac1d6649da535c4e721c89fa69..HEAD
+e63ffc1 Fix hist() ignoring range when density=True
+EXIT=0

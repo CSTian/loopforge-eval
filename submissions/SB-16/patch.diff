@@ -1,0 +1,114 @@
+diff --git a/lib/matplotlib/axes/_axes.py b/lib/matplotlib/axes/_axes.py
+index 4b73d52..bc5461a 100644
+--- a/lib/matplotlib/axes/_axes.py
++++ b/lib/matplotlib/axes/_axes.py
+@@ -6686,7 +6686,7 @@ optional.
+ 
+         density = bool(density) or bool(normed)
+         if density and not stacked:
+-            hist_kwargs = dict(density=density)
++            hist_kwargs['density'] = density
+ 
+         # List to store all the top coordinates of the histograms
+         tops = []
+diff --git a/lib/matplotlib/tests/test_axes.py b/lib/matplotlib/tests/test_axes.py
+index cff4325..498b42e 100644
+--- a/lib/matplotlib/tests/test_axes.py
++++ b/lib/matplotlib/tests/test_axes.py
+@@ -1699,6 +1699,96 @@ def test_hist_unequal_bins_density():
+     assert_allclose(mpl_heights, np_heights)
+ 
+ 
++@pytest.mark.parametrize('bins', [5, 'auto', 'sturges'])
++@pytest.mark.parametrize('bin_range', [(0, 1), (-1, 1)])
++def test_hist_density_with_range(bins, bin_range):
++    # Regression test for hist() ignoring range when density=True.
++    rng = np.random.RandomState(19680801)
++    data = rng.uniform(-0.5, 1.5, 100)
++    fig, ax = plt.subplots()
++    n, edges, _ = ax.hist(data, bins=bins, range=bin_range, density=True)
++    expected_n, expected_edges = np.histogram(
++        data, bins=bins, range=bin_range, density=True)
++
++    assert_allclose(edges, expected_edges)
++    assert_allclose(n, expected_n)
++    assert edges[0] == bin_range[0]
++    assert edges[-1] == bin_range[1]
++    assert np.all(np.diff(edges) > 0)
++    assert_allclose(np.sum(n * np.diff(edges)), 1)
++
++
++def test_hist_normed_with_range():
++    # The deprecated normed keyword must honor range just like density.
++    rng = np.random.RandomState(19680801)
++    data = rng.uniform(-0.5, 1.5, 100)
++    fig, ax = plt.subplots()
++    with pytest.warns(UserWarning):
++        n_normed, edges_normed, _ = ax.hist(
++            data, bins=5, range=(0, 1), normed=True)
++    n_density, edges_density, _ = ax.hist(
++        data, bins=5, range=(0, 1), density=True)
++
++    assert_allclose(edges_normed, edges_density)
++    assert_allclose(n_normed, n_density)
++    assert_allclose(np.sum(n_normed * np.diff(edges_normed)), 1)
++
++
++@pytest.mark.parametrize('bins', [5, 'auto'])
++def test_hist_no_density_with_range(bins):
++    rng = np.random.RandomState(19680801)
++    data = rng.uniform(-0.5, 1.5, 100)
++    fig, ax = plt.subplots()
++    n, edges, _ = ax.hist(data, bins=bins, range=(0, 1), density=False)
++    expected_n, expected_edges = np.histogram(
++        data, bins=bins, range=(0, 1), density=False)
++
++    assert_allclose(edges, expected_edges)
++    assert_allclose(n, expected_n)
++
++
++def test_hist_density_with_explicit_bins_and_range():
++    rng = np.random.RandomState(19680801)
++    data = rng.randn(100)
++    bins = [-3, -1, -0.5, 0, 1, 5]
++    fig, ax = plt.subplots()
++    n, edges, _ = ax.hist(data, bins=bins, range=(0, 1), density=True)
++    expected_n, _ = np.histogram(data, bins=bins, density=True)
++
++    assert_array_equal(edges, bins)
++    assert_allclose(n, expected_n)
++
++
++def test_hist_density_with_range_multiple_datasets():
++    rng = np.random.RandomState(19680801)
++    data = [rng.uniform(-0.5, 1.5, 40),
++            rng.uniform(-0.5, 1.5, 70)]
++    fig, ax = plt.subplots()
++    n, edges, _ = ax.hist(data, bins=5, range=(0, 1), density=True)
++
++    assert edges[0] == 0
++    assert edges[-1] == 1
++    for ni, di in zip(n, data):
++        expected_n, _ = np.histogram(di, bins=edges, density=True)
++        assert_allclose(ni, expected_n)
++        assert_allclose(np.sum(ni * np.diff(edges)), 1)
++
++
++def test_hist_density_with_range_and_weights():
++    rng = np.random.RandomState(19680801)
++    data = rng.uniform(-0.5, 1.5, 100)
++    weights = rng.uniform(0.5, 2.0, 100)
++    fig, ax = plt.subplots()
++    n, edges, _ = ax.hist(
++        data, bins=5, range=(0, 1), weights=weights, density=True)
++    expected_n, expected_edges = np.histogram(
++        data, bins=5, range=(0, 1), weights=weights, density=True)
++
++    assert_allclose(edges, expected_edges)
++    assert_allclose(n, expected_n)
++    assert_allclose(np.sum(n * np.diff(edges)), 1)
++
++
+ def test_hist_datetime_datasets():
+     data = [[datetime.datetime(2017, 1, 1), datetime.datetime(2017, 1, 1)],
+             [datetime.datetime(2017, 1, 1), datetime.datetime(2017, 1, 2)]]

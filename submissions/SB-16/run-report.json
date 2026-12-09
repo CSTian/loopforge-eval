@@ -1,0 +1,90 @@
+{
+  "run_id": "SB-16-implement-20261209",
+  "arm": "loopforge",
+  "task_id": "SB-16",
+  "outcome": {
+    "status": "partial",
+    "dod": {
+      "tests_pass": false,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": null,
+      "total": null
+    },
+    "failure_class": "env"
+  },
+  "delivery": {
+    "wall_clock_min": 26,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 91,
+    "deletions": 1,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "explore",
+        "min": 4,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 3,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 15,
+        "tokens": null
+      },
+      {
+        "name": "deliver",
+        "min": 4,
+        "tokens": null
+      }
+    ],
+    "retries": 2,
+    "rework_cycles": 1,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "容器缺少 numpy/pytest/Python 开发头；已本地安装 wheel 与 Python 3.11 头文件完成构建，但 freetype 2.12.1 与仓库期望 2.6.1 不一致，导致 9 个 image comparison 测试失败（非逻辑回归）。",
+        "min": 15
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.9
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "隐藏 FAIL_TO_PASS/PASS_TO_PASS 不可见，未在官方 harness 中运行。",
+      "本地仅用 Python 3.11 + NumPy 1.23.5 验证，未复测 Python 3.7/3.8 + NumPy 1.16/1.17 原始年代环境。",
+      "image comparison 测试因 freetype 版本不匹配失败，记录为环境失败。"
+    ],
+    "notes": "核心修复为一行字典赋值，新增 12 个参数化回归测试；新增测试 12 passed，既有非 image hist 测试 11 passed；-k hist 全量 39 passed/23 skipped/9 failed，9 个失败均为 freetype image comparison 环境差异，因此整体状态记 partial。patch.diff 已通过干净 base 的 git apply --check。"
+  }
+}

@@ -1,0 +1,5 @@
+$ git -C /workspace/.agentflow/tmp/sb16-clean rev-parse HEAD
+a3e2897bfaf9eaac1d6649da535c4e721c89fa69
+
+$ git -C /workspace/.agentflow/tmp/sb16-clean apply --check /workspace/loopforge-eval/submissions/SB-16/patch.diff
+EXIT=0

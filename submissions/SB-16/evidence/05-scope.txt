@@ -1,0 +1,11 @@
+$ git diff --name-only a3e2897bfaf9eaac1d6649da535c4e721c89fa69..HEAD
+lib/matplotlib/axes/_axes.py
+lib/matplotlib/tests/test_axes.py
+EXIT=0
+
+$ git show --stat --oneline HEAD
+e63ffc1 Fix hist() ignoring range when density=True
+ lib/matplotlib/axes/_axes.py      |  2 +-
+ lib/matplotlib/tests/test_axes.py | 90 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 91 insertions(+), 1 deletion(-)
+EXIT=0
