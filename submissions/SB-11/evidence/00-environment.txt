@@ -1,0 +1,11 @@
+# SB-11 environment and revision
+date_utc: 2026-12-09T10:51:28Z
+python: Python 3.11.2
+django_source: /workspace/upstream-work
+base_commit: 5eb6a2b33d70b9889e1cafa12594ad6f80773d3a
+fix_commit: ac25613c5044b1451a06e6133d496dfa1a1f33f3
+fix_commit_subject: Fixed QuerySet.only() crash on proxy select_related targets
+asgiref: 3.13.0
+sqlparse: 0.6.1
+django_version: 4.2.dev20261209105108
+sqlite: 3.40.1
