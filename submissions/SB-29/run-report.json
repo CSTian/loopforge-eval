@@ -1,0 +1,88 @@
+{
+  "run_id": "lf-T1-29",
+  "arm": "loopforge",
+  "task_id": "SB-29",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": 549,
+      "total": 550
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 18.0,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 28,
+    "deletions": 1,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "explore",
+        "min": 1.0,
+        "tokens": null
+      },
+      {
+        "name": "setup",
+        "min": 8.0,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 3.0,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 4.0,
+        "tokens": null
+      },
+      {
+        "name": "deliver",
+        "min": 2.0,
+        "tokens": null
+      }
+    ],
+    "retries": 2,
+    "rework_cycles": 1,
+    "blockers": []
+  },
+  "quality": {
+    "self_confidence": 0.93
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Local validation used Python 3.7.12 with numpy 1.18.5/scipy 1.4.1/Cython 0.29.21; the official SWE-bench harness remains authoritative.",
+      "The full linear_model suite has one pre-existing skip (test_bayesian_on_diabetes is broken), not a failure."
+    ],
+    "notes": "Run id/arm were not injected, so brief defaults lf-T1-29/loopforge are assumed. The source tree was built in place outside the patch; base failure was reproduced by temporarily restoring the pre-fix logistic.py and then restoring the patched file. Tests: target 1 passed, test_logistic.py 90 passed, sklearn/linear_model/tests 549 passed + 1 skipped."
+  }
+}

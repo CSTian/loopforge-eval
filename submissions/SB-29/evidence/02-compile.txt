@@ -1,0 +1,11 @@
+# V1 bytecode compilation (system Python 3.11)
+$ python3 -m compileall -q sklearn/linear_model/logistic.py sklearn/linear_model/tests/test_logistic.py
+exit=0
+
+# V1 bytecode compilation (test env Python 3.7.12)
+$ /tmp/sb29-venv/bin/python -m compileall -q sklearn/linear_model/logistic.py sklearn/linear_model/tests/test_logistic.py
+exit=0
+
+# V1b whitespace check on the task diff
+$ git diff --check dd69361a0d9c6ccde0d2353b00b86e0e7541a3e3..HEAD
+exit=0
