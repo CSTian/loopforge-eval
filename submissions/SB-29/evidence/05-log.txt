@@ -1,0 +1,1 @@
+2e6f74979 BUG: use multinomial probabilities in LogisticRegressionCV scoring

@@ -1,0 +1,29 @@
+$ python3 --version
+Python 3.11.2
+exit=0
+$ python3 -c "import numpy"
+ModuleNotFoundError: No module named 'numpy'
+exit=1
+$ python3 -c "import sklearn"
+ModuleNotFoundError: No module named 'sklearn'
+exit=1
+$ python3 -m pip --version
+/usr/bin/python3: No module named pip
+exit=1
+
+# local Python 3.7 test environment created for this node (outside repository)
+$ /tmp/sb29-venv/bin/python --version
+Python 3.7.12
+$ /tmp/sb29-venv/bin/python -c "import numpy, scipy, Cython, pytest; ..."
+3.7.12 1.18.5 1.4.1 0.29.21 4.6.11
+
+# scikit-learn source build for the test environment
+$ /tmp/sb29-venv/bin/python setup.py build_ext --inplace -j 16
+  tree = Parsing.p_module(s, pxd, full_module_name)
+build_exit=0
+build_exit=0
+
+$ gcc --version | head -1
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+$ nproc
+176

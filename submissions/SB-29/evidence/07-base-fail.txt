@@ -1,0 +1,45 @@
+# Base-behavior check: run the new regression test with the pre-fix logistic.py
+# (working tree logistic.py temporarily replaced by the dd69361a version; task commit unchanged)
+$ git show dd69361a:sklearn/linear_model/logistic.py > sklearn/linear_model/logistic.py
+$ /tmp/sb29-venv/bin/python -m pytest sklearn/linear_model/tests/test_logistic.py::test_log_reg_scoring_path_multinomial_proba -q
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_log_reg_scoring_path_multinomial_proba __________________
+
+    def test_log_reg_scoring_path_multinomial_proba():
+        # Non-regression test for #8720: with multi_class='multinomial', the
+        # estimator handed to a probabilistic scorer must use softmax
+        # probabilities, not OvR-normalized sigmoids.
+        X, y = make_classification(n_samples=90, n_features=6, n_informative=5,
+                                   n_redundant=0, n_classes=3,
+                                   n_clusters_per_class=1, random_state=0)
+        train, test = next(StratifiedKFold(n_splits=3, shuffle=True,
+                                           random_state=0).split(X, y))
+    
+        coefs, Cs, scores, n_iter = _log_reg_scoring_path(
+            X, y, train, test, fit_intercept=True, scoring='neg_log_loss',
+            solver='lbfgs', multi_class='multinomial', Cs=[1.0], max_iter=1000)
+    
+        log_reg = LogisticRegression(fit_intercept=True,
+                                     multi_class='multinomial')
+        log_reg.classes_ = np.unique(y[train])
+        log_reg.coef_ = coefs[0][:, :-1]
+        log_reg.intercept_ = coefs[0][:, -1]
+    
+        expected = -log_loss(y[test], log_reg.predict_proba(X[test]),
+                             labels=log_reg.classes_)
+>       assert_allclose(scores[0], expected, rtol=0, atol=1e-7)
+E       AssertionError: 
+E       Not equal to tolerance rtol=0, atol=1e-07
+E       
+E       Mismatched elements: 1 / 1 (100%)
+E       Max absolute difference: 0.10651394
+E       Max relative difference: 0.23563632
+E        x: array(-0.558541)
+E        y: array(-0.452027)
+
+sklearn/linear_model/tests/test_logistic.py:518: AssertionError
+1 failed, 1 warnings in 0.38 seconds
+exit=1 (expected on base; the new test catches the bug)
+
+# Working tree restored afterwards: git status --porcelain is empty (see 04-status.txt)

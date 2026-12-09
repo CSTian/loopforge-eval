@@ -1,0 +1,16 @@
+# Optional public API / structure smoke check (patched tree)
+$ PYTHONPATH=/workspace/upstream-work /tmp/sb29-venv/bin/python /tmp/sb29-api-check.py
+/workspace/upstream-work/sklearn/feature_extraction/text.py:17: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3,and in 3.9 it will stop working
+  from collections import Mapping, defaultdict
+classes_ = [0 1 2]
+scores_ keys = [0, 1, 2]
+scores_ shapes = [(3, 3), (3, 3), (3, 3)]
+coefs_paths_ shapes = [(3, 3, 7), (3, 3, 7), (3, 3, 7)]
+C_ = [0.1 0.1 0.1] Cs_ = [ 0.1  1.  10. ]
+coef_ shape = (3, 6) intercept_ shape = (3,)
+predict_proba rows sum to 1 = True
+log_loss of final model = 0.45902620703700187
+max |CV scores_ - manual multinomial scores| = 3.182008499447164e-05
+manual C_ = 0.1 sklearn C_ = 0.1
+invalid multi_class raises ValueError = multi_class should be either multinomial or ovr, got not-a-valid-option
+exit=0
