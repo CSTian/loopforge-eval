@@ -1,0 +1,18 @@
+{
+  "run_id": "loopforge-SB-20-20261209-0610",
+  "arm": "loopforge",
+  "task_id": "SB-20",
+  "base_sha": "5ca694b38d861c0e24cd8743753427dda839b90b",
+  "workdir": "/workspace/upstream-work",
+  "outdir": "/workspace/loopforge-eval/submissions/SB-20",
+  "outdir_note": "Task-brief $OUTDIR is inside upstream-work, which would break workspace cleanliness; per requirement.md sections 1.1/9 the platform submission directory is authoritative. run-meta.json and events.jsonl are archived there too.",
+  "model_ids": [
+    "deepseek-v4-flash (dsh harness)"
+  ],
+  "start_head": "5ca694b38d861c0e24cd8743753427dda839b90b",
+  "start_status_porcelain": "",
+  "current_head": "47df5f4b1fcc9cd90df23839a9f2e74a1bec9b32",
+  "current_branch": "eval/loopforge-SB-20-20261209",
+  "current_status_porcelain": "",
+  "generated_at": "2026-12-09T10:56:35Z"
+}

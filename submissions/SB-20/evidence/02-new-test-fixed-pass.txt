@@ -1,0 +1,5 @@
+$ python -m pytest lib/matplotlib/tests/test_axes.py -k test_hexbin_mincnt -q
+# exit code: 0
+---
+.                                                                        [100%]
+1 passed, 878 deselected in 0.38s

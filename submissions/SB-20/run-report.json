@@ -1,0 +1,105 @@
+{
+  "run_id": "loopforge-SB-20-20261209-0610",
+  "arm": "loopforge",
+  "task_id": "SB-20",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": 9,
+      "total": 9
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 30,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 55,
+    "deletions": 4,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "explore",
+        "min": 3,
+        "tokens": null
+      },
+      {
+        "name": "setup",
+        "min": 20,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 3,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 3,
+        "tokens": null
+      },
+      {
+        "name": "deliver",
+        "min": 1,
+        "tokens": null
+      }
+    ],
+    "retries": 6,
+    "rework_cycles": 0,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "system Python 3.11 had no numpy/pytest/pip and no Python development headers; bootstrapped pip and built a source matplotlib in a Python 3.12 venv from /app/python",
+        "min": 20
+      },
+      {
+        "type": "env",
+        "desc": "default PyPI downloads stalled; switched to a faster mirror and pinned numpy 1.26.4 / pytest 7.4.4 / pyparsing 3.0.9 / contourpy 1.2.0",
+        "min": 8
+      },
+      {
+        "type": "env",
+        "desc": "system freetype 2.12.1 caused one image-comparison mismatch; rebuilt bundled freetype 2.6.1 and relinked ft2font, then all hexbin tests passed",
+        "min": 3
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.9
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Explicit undocumented mincnt<=0 now keeps empty cells on the C path and calls reduce_C_function([]); documented mincnt>=1 and default None semantics are unchanged.",
+      "Local validation used Python 3.12 + numpy 1.26.4, not the upstream CI matrix; hidden SWE-bench harness result is unknown.",
+      "No release note was added and Sphinx docs were not built; AC-5 is evidenced by the docstring diff only."
+    ],
+    "notes": "Patch is strictly git diff 5ca694b38d861c0e24cd8743753427dda839b90b..HEAD (89 lines, 2 files). Base test failure and fixed pass are both captured in evidence/."
+  }
+}

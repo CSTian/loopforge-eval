@@ -1,0 +1,44 @@
+$ python -m pytest lib/matplotlib/tests/test_axes.py -k test_hexbin_mincnt -q
+# run against base 5ca694b38 _axes.py (pre-fix) with the new test file
+# exit code: 1
+---
+    def test_hexbin_mincnt():
+        # Issue #12926: when *C* is passed, only cells with at least *mincnt*
+        # points must be kept, consistently with the *C* is None path.
+        x = y = [0.1, 0.1, 5.1, 9.1]
+        kwargs = dict(gridsize=(5, 5), extent=(0, 10, 0, 10))
+        fig, ax = plt.subplots()
+    
+        def offsets(collection):
+            return {tuple(offset) for offset in collection.get_offsets()}
+    
+        def values(collection):
+            return {tuple(offset): value for offset, value in
+                    zip(collection.get_offsets(), collection.get_array())}
+    
+        # Determine the cells holding one and two points from the C=None path.
+        counts = ax.hexbin(x, y, **kwargs)
+        single = {tuple(o) for o, c in zip(counts.get_offsets(),
+                                           counts.get_array()) if c == 1}
+        double = {tuple(o) for o, c in zip(counts.get_offsets(),
+                                           counts.get_array()) if c == 2}
+        assert single and double
+    
+        for mincnt in (1, 2):
+            with_C = ax.hexbin(x, y, C=np.ones(len(x)), mincnt=mincnt,
+                               reduce_C_function=np.sum, **kwargs)
+            without_C = ax.hexbin(x, y, mincnt=mincnt, **kwargs)
+            # Both paths keep the same cells.
+>           assert offsets(with_C) == offsets(without_C)
+E           assert {(-1e-08, 0.0)} == {(-1e-08, 0.0...0000008, 9.0)}
+E             Extra items in the right set:
+E             (9.000000008, 9.0)
+E             (5.000000000000001, 5.0)
+E             Use -v to get more diff
+
+lib/matplotlib/tests/test_axes.py:1029: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_axes.py::test_hexbin_mincnt - assert {(-1e-0...
+1 failed, 878 deselected in 0.51s

@@ -1,0 +1,89 @@
+diff --git a/lib/matplotlib/axes/_axes.py b/lib/matplotlib/axes/_axes.py
+index 5369eadbd..ab5c60198 100644
+--- a/lib/matplotlib/axes/_axes.py
++++ b/lib/matplotlib/axes/_axes.py
+@@ -4848,8 +4848,9 @@ default: :rc:`scatter.edgecolors`
+             Use a linear or log10 scale on the vertical axis.
+ 
+         mincnt : int > 0, default: *None*
+-            If not *None*, only display cells with more than *mincnt*
+-            number of points in the cell.
++            If not *None*, only display cells with at least *mincnt*
++            number of points in the cell. If *C* is not *None*, cells
++            with no data are not displayed by default.
+ 
+         marginals : bool, default: *False*
+             If marginals is *True*, plot the marginal density as
+@@ -5012,9 +5013,9 @@ default: :rc:`scatter.edgecolors`
+                 else:
+                     Cs_at_i2[i2[i]].append(C[i])
+             if mincnt is None:
+-                mincnt = 0
++                mincnt = 1
+             accum = np.array(
+-                [reduce_C_function(acc) if len(acc) > mincnt else np.nan
++                [reduce_C_function(acc) if len(acc) >= mincnt else np.nan
+                  for Cs_at_i in [Cs_at_i1, Cs_at_i2]
+                  for acc in Cs_at_i[1:]],  # [1:] drops out-of-range points.
+                 float)
+diff --git a/lib/matplotlib/tests/test_axes.py b/lib/matplotlib/tests/test_axes.py
+index 065d17f95..de996cc63 100644
+--- a/lib/matplotlib/tests/test_axes.py
++++ b/lib/matplotlib/tests/test_axes.py
+@@ -999,6 +999,56 @@ def test_hexbin_log_clim():
+     assert h.get_clim() == (2, 100)
+ 
+ 
++def test_hexbin_mincnt():
++    # Issue #12926: when *C* is passed, only cells with at least *mincnt*
++    # points must be kept, consistently with the *C* is None path.
++    x = y = [0.1, 0.1, 5.1, 9.1]
++    kwargs = dict(gridsize=(5, 5), extent=(0, 10, 0, 10))
++    fig, ax = plt.subplots()
++
++    def offsets(collection):
++        return {tuple(offset) for offset in collection.get_offsets()}
++
++    def values(collection):
++        return {tuple(offset): value for offset, value in
++                zip(collection.get_offsets(), collection.get_array())}
++
++    # Determine the cells holding one and two points from the C=None path.
++    counts = ax.hexbin(x, y, **kwargs)
++    single = {tuple(o) for o, c in zip(counts.get_offsets(),
++                                       counts.get_array()) if c == 1}
++    double = {tuple(o) for o, c in zip(counts.get_offsets(),
++                                       counts.get_array()) if c == 2}
++    assert single and double
++
++    for mincnt in (1, 2):
++        with_C = ax.hexbin(x, y, C=np.ones(len(x)), mincnt=mincnt,
++                           reduce_C_function=np.sum, **kwargs)
++        without_C = ax.hexbin(x, y, mincnt=mincnt, **kwargs)
++        # Both paths keep the same cells.
++        assert offsets(with_C) == offsets(without_C)
++        if mincnt == 1:
++            # Cells with a single point are kept, with the reduced value.
++            assert single <= offsets(with_C)
++            assert all(values(with_C)[o] == 1 for o in single)
++        else:
++            # Single-point cells are dropped, two-point cells are kept.
++            assert single.isdisjoint(offsets(with_C))
++            assert double <= offsets(with_C)
++
++    # The default (mincnt=None) keeps only non-empty cells and must not call
++    # reduce_C_function with an empty array.
++    def reduce_nonempty(vals):
++        assert len(vals) > 0
++        return np.sum(vals)
++
++    default = ax.hexbin(x, y, C=np.ones(len(x)),
++                        reduce_C_function=reduce_nonempty, **kwargs)
++    nonempty = {tuple(o) for o, c in zip(counts.get_offsets(),
++                                         counts.get_array()) if c > 0}
++    assert offsets(default) == nonempty
++
++
+ def test_inverted_limits():
+     # Test gh:1553
+     # Calling invert_xaxis prior to plotting should not disable autoscaling
