@@ -1,0 +1,4 @@
+$ cd /workspace/upstream-work && /tmp/django-venv/bin/python -m compileall -q django/db/models/sql/compiler.py django/db/models/sql/query.py tests/queries/test_qs_combinators.py
+
+(no output)
+compileall_exit=0

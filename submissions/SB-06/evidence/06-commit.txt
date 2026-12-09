@@ -1,0 +1,9 @@
+$ cd /workspace/upstream-work && git log --oneline -2
+f9cc27a142 Fixed composed queries ignoring the latest values() columns
+a7038adbd0 Fixed typos in signals and custom management commands docs.
+
+$ git show --stat --oneline --summary HEAD
+f9cc27a142 Fixed composed queries ignoring the latest values() columns
+ django/db/models/sql/compiler.py     |  4 ++
+ tests/queries/test_qs_combinators.py | 98 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 102 insertions(+)
