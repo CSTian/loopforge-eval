@@ -1,0 +1,4 @@
+Matplotlib is not built with the correct FreeType version to run tests.  Rebuild without setting system_freetype=1 in mplsetup.cfg.  Expect many image comparison failures below.  Expected freetype version 2.6.1.  Found freetype version 2.12.1.  Freetype build type is not local
+.                                                                        [100%]
+1 passed in 0.25s
+exit=0

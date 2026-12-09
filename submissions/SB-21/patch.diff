@@ -1,0 +1,47 @@
+diff --git a/lib/mpl_toolkits/axes_grid1/inset_locator.py b/lib/mpl_toolkits/axes_grid1/inset_locator.py
+index 9d35051..3a32f2b 100644
+--- a/lib/mpl_toolkits/axes_grid1/inset_locator.py
++++ b/lib/mpl_toolkits/axes_grid1/inset_locator.py
+@@ -70,6 +70,8 @@ class AnchoredLocatorBase(AnchoredOffsetbox):
+ 
+     def __call__(self, ax, renderer):
+         self.axes = ax
++        if renderer is None:
++            renderer = ax.figure._get_renderer()
+         bbox = self.get_window_extent(renderer)
+         px, py = self.get_offset(bbox.width, bbox.height, 0, 0, renderer)
+         bbox_canvas = Bbox.from_bounds(px, py, bbox.width, bbox.height)
+diff --git a/lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py b/lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py
+index b615747..379c473 100644
+--- a/lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py
++++ b/lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py
+@@ -1,3 +1,4 @@
++import io
+ from itertools import product
+ import platform
+ 
+@@ -247,6 +248,24 @@ def test_inset_axes_complete():
+                          bbox_transform=ax.transAxes)
+ 
+ 
++def test_inset_axes_tight_bbox():
++    # Regression test for the tight-bbox save path: _tight_bbox.adjust_bbox
++    # calls axes locators with renderer=None, which must not make the inset
++    # locator rely on its own (unset) figure attribute.
++    fig, ax = plt.subplots()
++    axins = inset_axes(ax, width=1., height=1.)
++
++    bbox = axins.get_axes_locator()(axins, None)
++    assert np.all(np.isfinite(bbox.extents))
++
++    with io.BytesIO() as buf:
++        fig.savefig(buf, format="png", bbox_inches="tight")
++        assert buf.getbuffer().nbytes > 0
++
++    assert axins in fig.axes
++    assert axins.figure is fig
++
++
+ @image_comparison(['fill_facecolor.png'], remove_text=True, style='mpl20')
+ def test_fill_facecolor():
+     fig, ax = plt.subplots(1, 5)

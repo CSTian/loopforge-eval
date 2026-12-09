@@ -1,0 +1,2 @@
+AC1 PASS: png bytes = 8364
+exit=0

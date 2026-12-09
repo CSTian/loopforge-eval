@@ -1,0 +1,211 @@
+Matplotlib is not built with the correct FreeType version to run tests.  Rebuild without setting system_freetype=1 in mplsetup.cfg.  Expect many image comparison failures below.  Expected freetype version 2.6.1.  Found freetype version 2.12.1.  Freetype build type is not local
+.F..FF...FFF.FF.............F.....................                       [100%]
+=================================== FAILURES ===================================
+____________________ test_twin_axes_empty_and_removed[png] _____________________
+
+args = ()
+kwds = {'extension': 'png', 'request': <FixtureRequest for <Function test_twin_axes_empty_and_removed[png]>>}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E           matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 4.413):
+E           	result_images/test_axes_grid1/twin_axes_empty_and_removed.png
+E           	result_images/test_axes_grid1/twin_axes_empty_and_removed-expected.png
+E           	result_images/test_axes_grid1/twin_axes_empty_and_removed-failed-diff.png
+
+/usr/lib/python3.11/contextlib.py:81: ImageComparisonFailure
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+___________________________ test_inset_locator[png] ____________________________
+
+args = ()
+kwds = {'extension': 'png', 'request': <FixtureRequest for <Function test_inset_locator[png]>>}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E           matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 0.095):
+E           	result_images/test_axes_grid1/inset_locator.png
+E           	result_images/test_axes_grid1/inset_locator-expected.png
+E           	result_images/test_axes_grid1/inset_locator-failed-diff.png
+
+/usr/lib/python3.11/contextlib.py:81: ImageComparisonFailure
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+_____________________________ test_inset_axes[png] _____________________________
+
+args = ()
+kwds = {'extension': 'png', 'request': <FixtureRequest for <Function test_inset_axes[png]>>}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E           matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 0.095):
+E           	result_images/test_axes_grid1/inset_axes.png
+E           	result_images/test_axes_grid1/inset_axes-expected.png
+E           	result_images/test_axes_grid1/inset_axes-failed-diff.png
+
+/usr/lib/python3.11/contextlib.py:81: ImageComparisonFailure
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+_____________________ test_zooming_with_inverted_axes[png] _____________________
+
+args = ()
+kwds = {'extension': 'png', 'request': <FixtureRequest for <Function test_zooming_with_inverted_axes[png]>>}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E           matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 8.028):
+E           	result_images/test_axes_grid1/zoomed_axes.png
+E           	result_images/test_axes_grid1/zoomed_axes-expected.png
+E           	result_images/test_axes_grid1/zoomed_axes-failed-diff.png
+
+/usr/lib/python3.11/contextlib.py:81: ImageComparisonFailure
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+_____________________ test_anchored_direction_arrows[png] ______________________
+
+args = ()
+kwds = {'extension': 'png', 'request': <FixtureRequest for <Function test_anchored_direction_arrows[png]>>}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E           matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 2.648):
+E           	result_images/test_axes_grid1/anchored_direction_arrows.png
+E           	result_images/test_axes_grid1/anchored_direction_arrows-expected.png
+E           	result_images/test_axes_grid1/anchored_direction_arrows-failed-diff.png
+
+/usr/lib/python3.11/contextlib.py:81: ImageComparisonFailure
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+________________ test_anchored_direction_arrows_many_args[png] _________________
+
+args = ()
+kwds = {'extension': 'png', 'request': <FixtureRequest for <Function test_anchored_direction_arrows_many_args[png]>>}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E           matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 2.648):
+E           	result_images/test_axes_grid1/anchored_direction_arrows_many_args.png
+E           	result_images/test_axes_grid1/anchored_direction_arrows_many_args-expected.png
+E           	result_images/test_axes_grid1/anchored_direction_arrows_many_args-failed-diff.png
+
+/usr/lib/python3.11/contextlib.py:81: ImageComparisonFailure
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+________________ test_image_grid_each_left_label_mode_all[png] _________________
+
+args = ()
+kwds = {'extension': 'png', 'request': <FixtureRequest for <Function test_image_grid_each_left_label_mode_all[png]>>}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E           matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 12.361):
+E           	result_images/test_axes_grid1/image_grid_each_left_label_mode_all.png
+E           	result_images/test_axes_grid1/image_grid_each_left_label_mode_all-expected.png
+E           	result_images/test_axes_grid1/image_grid_each_left_label_mode_all-failed-diff.png
+
+/usr/lib/python3.11/contextlib.py:81: ImageComparisonFailure
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+______________________ test_image_grid_single_bottom[png] ______________________
+
+args = ()
+kwds = {'extension': 'png', 'request': <FixtureRequest for <Function test_image_grid_single_bottom[png]>>}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+
+/usr/lib/python3.11/contextlib.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/matplotlib/testing/compare.py:466: in compare_images
+    rms = calculate_rms(expected_image, actual_image)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+expected_image = array([[[255, 255, 255],
+        [255, 255, 255],
+        [255, 255, 255],
+        ...,
+        [255, 255, 255],
+     ...[255, 255, 255],
+        ...,
+        [255, 255, 255],
+        [255, 255, 255],
+        [255, 255, 255]]], dtype=int16)
+actual_image = array([[[255, 255, 255],
+        [255, 255, 255],
+        [255, 255, 255],
+        ...,
+        [255, 255, 255],
+     ...[255, 255, 255],
+        ...,
+        [255, 255, 255],
+        [255, 255, 255],
+        [255, 255, 255]]], dtype=int16)
+
+    def calculate_rms(expected_image, actual_image):
+        """
+        Calculate the per-pixel errors, then compute the root mean square error.
+        """
+        if expected_image.shape != actual_image.shape:
+>           raise ImageComparisonFailure(
+                f"Image sizes do not match expected size: {expected_image.shape} "
+                f"actual size {actual_image.shape}")
+E           matplotlib.testing.exceptions.ImageComparisonFailure: Image sizes do not match expected size: (166, 288, 3) actual size (165, 288, 3)
+
+lib/matplotlib/testing/compare.py:363: ImageComparisonFailure
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+__________________________ test_anchored_artists[png] __________________________
+
+args = ()
+kwds = {'extension': 'png', 'request': <FixtureRequest for <Function test_anchored_artists[png]>>}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E           matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 1.175):
+E           	result_images/test_axes_grid1/anchored_artists.png
+E           	result_images/test_axes_grid1/anchored_artists-expected.png
+E           	result_images/test_axes_grid1/anchored_artists-failed-diff.png
+
+/usr/lib/python3.11/contextlib.py:81: ImageComparisonFailure
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+=========================== short test summary info ============================
+FAILED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_twin_axes_empty_and_removed[png]
+FAILED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_inset_locator[png]
+FAILED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_inset_axes[png]
+FAILED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_zooming_with_inverted_axes[png]
+FAILED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_anchored_direction_arrows[png]
+FAILED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_anchored_direction_arrows_many_args[png]
+FAILED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_image_grid_each_left_label_mode_all[png]
+FAILED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_image_grid_single_bottom[png]
+FAILED lib/mpl_toolkits/axes_grid1/tests/test_axes_grid1.py::test_anchored_artists[png]
+9 failed, 41 passed in 4.85s
+AXES_GRID1_EXIT=1
