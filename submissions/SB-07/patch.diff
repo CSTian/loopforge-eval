@@ -1,0 +1,72 @@
+diff --git a/django/forms/fields.py b/django/forms/fields.py
+index 03cd8af..36ec634 100644
+--- a/django/forms/fields.py
++++ b/django/forms/fields.py
+@@ -199,6 +199,7 @@ class Field:
+         result = copy.copy(self)
+         memo[id(self)] = result
+         result.widget = copy.deepcopy(self.widget, memo)
++        result.error_messages = self.error_messages.copy()
+         result.validators = self.validators[:]
+         return result
+ 
+diff --git a/tests/forms_tests/tests/test_forms.py b/tests/forms_tests/tests/test_forms.py
+index 45f5405..162bc51 100644
+--- a/tests/forms_tests/tests/test_forms.py
++++ b/tests/forms_tests/tests/test_forms.py
+@@ -2912,6 +2912,55 @@ Good luck picking a username that doesn&#x27;t already exist.</p>
+         self.assertIsNot(field2.fields, field.fields)
+         self.assertIsNot(field2.fields[0].choices, field.fields[0].choices)
+ 
++    def test_field_deep_copy_error_messages(self):
++        field = CharField(error_messages={'required': 'Custom required.'})
++        field2 = copy.deepcopy(field)
++        self.assertIsNot(field2.error_messages, field.error_messages)
++        self.assertEqual(field2.error_messages, field.error_messages)
++
++        field2.error_messages['required'] = 'Changed.'
++        self.assertEqual(field.error_messages['required'], 'Custom required.')
++        del field2.error_messages['required']
++        self.assertIn('required', field.error_messages)
++
++        # Multiple copies are independent from each other and from the original.
++        copy_a = copy.deepcopy(field)
++        copy_b = copy.deepcopy(field)
++        self.assertIsNot(copy_a.error_messages, copy_b.error_messages)
++        copy_a.error_messages.update({'invalid': 'a-only'})
++        self.assertNotIn('invalid', copy_b.error_messages)
++        self.assertNotIn('invalid', field.error_messages)
++
++    def test_field_deep_copy_error_messages_subclasses(self):
++        fields = [
++            ChoiceField(choices=[('a', 'A'), ('b', 'B')]),
++            MultiValueField(fields=[CharField(), IntegerField()]),
++        ]
++        for field in fields:
++            with self.subTest(field=type(field).__name__):
++                field2 = copy.deepcopy(field)
++                self.assertIsNot(field2.error_messages, field.error_messages)
++                field2.error_messages['required'] = 'Changed.'
++                self.assertNotEqual(field.error_messages['required'], 'Changed.')
++
++        # Subfields of MultiValueField are copied independently.
++        field = MultiValueField(fields=[CharField(), IntegerField()])
++        field2 = copy.deepcopy(field)
++        self.assertIsNot(field2.fields[0], field.fields[0])
++        self.assertIsNot(field2.fields[0].error_messages, field.fields[0].error_messages)
++
++    def test_form_instances_do_not_share_field_error_messages(self):
++        class ProfileForm(Form):
++            name = CharField()
++
++        form1 = ProfileForm()
++        form2 = ProfileForm()
++        form1.fields['name'].error_messages['required'] = 'Form 1 required.'
++        self.assertNotEqual(
++            form2.fields['name'].error_messages['required'],
++            'Form 1 required.',
++        )
++
+     def test_multivalue_initial_data(self):
+         """
+         #23674 -- invalid initial data should not break form.changed_data()

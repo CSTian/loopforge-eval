@@ -1,0 +1,14 @@
+$ git rev-parse HEAD
+7c02e592e0a01ac0f68397ce44c0d009da3ff1d1
+$ git diff --stat 06909fe084f87a65459a83bd69d7cdbe4fce9a7c..HEAD
+ django/forms/fields.py                |  1 +
+ tests/forms_tests/tests/test_forms.py | 49 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 50 insertions(+)
+$ git diff --name-only 06909fe084f87a65459a83bd69d7cdbe4fce9a7c..HEAD
+django/forms/fields.py
+tests/forms_tests/tests/test_forms.py
+$ git status --porcelain
+status_lines=0
+$ git log --oneline -2
+7c02e59 Fixed #31304 -- Copied Field.error_messages in Field.__deepcopy__.
+06909fe Fixed #28273 -- Doc'd fast nullable column creation with defaults.
