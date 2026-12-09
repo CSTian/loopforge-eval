@@ -1,0 +1,14 @@
+{"ts":"2026-12-09T10:28:54Z","phase":"setup","type":"decision","note":"node-level summary: upstream-work already cloned at a5e6a101869e027e7930e694f8b1cfb082603453; loopforge-eval on feature/requirement-12-20261209-0611"}
+{"ts":"2026-12-09T10:29:30Z","phase":"explore","type":"tool","tool":"read","target":"tasks/SB-12/task-brief.md (via origin main FETCH_HEAD) + sympy/polys/polytools.py + sympy/core/expr.py + sympy/core/decorators.py","exit":0}
+{"ts":"2026-12-09T10:30:14Z","phase":"test","type":"cmd","cmd":"python3 acceptance.py (baseline)","exit":1,"note":"x*Poly(x) is an unevaluated Mul, as expected"}
+{"ts":"2026-12-09T10:30:30Z","phase":"code","type":"edit","files":["sympy/polys/polytools.py","sympy/polys/tests/test_polytools.py"],"note":"added Poly._op_priority = 10.001 and test_Poly_reverse_arithmetic_priority"}
+{"ts":"2026-12-09T10:30:40Z","phase":"test","type":"cmd","cmd":"python3 acceptance.py","exit":0,"note":"all acceptance assertions passed"}
+{"ts":"2026-12-09T10:30:50Z","phase":"test","type":"cmd","cmd":"python3 bin/test sympy/polys/tests/test_polytools.py","exit":0,"note":"139 passed, 2 expected fail, 1 xpass"}
+{"ts":"2026-12-09T10:31:00Z","phase":"test","type":"cmd","cmd":"python3 bin/test sympy/core/tests/test_priority.py && python3 bin/test sympy/core/tests/test_arit.py","exit":0,"note":"7 passed; 78 passed, 3 expected fail"}
+{"ts":"2026-12-09T10:31:20Z","phase":"test","type":"cmd","cmd":"python3 bin/test sympy/polys/tests","exit":1,"note":"767 passed, 3 pre-existing py3.11 random.sample(set) exceptions in test_modulargcd.py"}
+{"ts":"2026-12-09T10:31:40Z","phase":"test","type":"retry","reason":"initial acceptance run failed on import because script path replaced cwd on sys.path; rerun with PYTHONPATH=."}
+{"ts":"2026-12-09T10:31:50Z","phase":"test","type":"cmd","cmd":"python3 bin/test test_polytools.py on base worktree + new test","exit":1,"note":"control: new test fails on baseline at x*Poly(x)"}
+{"ts":"2026-12-09T10:32:00Z","phase":"deliver","type":"cmd","cmd":"git commit -m 'Fix reversed arithmetic dispatch for Poly'","exit":0,"note":"3e58b9c, 2 files, +38/-0"}
+{"ts":"2026-12-09T10:32:10Z","phase":"deliver","type":"cmd","cmd":"git diff a5e6a10186..HEAD > submissions/SB-12/patch.diff; git apply --check on base worktree","exit":0}
+{"ts":"2026-12-09T10:32:20Z","phase":"deliver","type":"retry","reason":"temporary worktree removal failed once because cwd was inside the worktree; re-ran with absolute -C path"}
+{"ts":"2026-12-09T10:36:00Z","phase":"done","type":"end","outcome":"delivered"}

@@ -1,0 +1,20 @@
+# AC-1 / baseline reproduction before fix
+# command: (cd upstream-work && PYTHONPATH=.:../.scratch/pycompat:../.scratch/deps/mpmath-1.1.0 python3 /workspace/.scratch/sb12/acceptance.py)
+# base: a5e6a101869e027e7930e694f8b1cfb082603453
+# expected: exit 1, x*Poly(x) is an unevaluated Mul
+# Baseline reproduction (before fix)
+## Date: 2026-12-09T10:30:14Z
+## git rev-parse HEAD
+a5e6a101869e027e7930e694f8b1cfb082603453
+## git status --porcelain (before)
+## command
+PYTHONPATH=.:../.scratch/pycompat:../.scratch/deps/mpmath-1.1.0 python3 /workspace/.scratch/sb12/acceptance.py
+## output
+/workspace/upstream-work/sympy/external/importtools.py:5: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+  from distutils.version import StrictVersion
+Traceback (most recent call last):
+  File "/workspace/.scratch/sb12/acceptance.py", line 6, in <module>
+    assert x * Poly(x) == Poly(x**2, x, domain='ZZ'), (x*Poly(x), Poly(x**2, x, domain='ZZ'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (x*Poly(x, x, domain='ZZ'), Poly(x**2, x, domain='ZZ'))
+## exit=1
