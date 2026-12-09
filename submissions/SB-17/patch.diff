@@ -1,0 +1,89 @@
+diff --git a/lib/mpl_toolkits/mplot3d/axes3d.py b/lib/mpl_toolkits/mplot3d/axes3d.py
+index 9db44b7..5479bc1 100644
+--- a/lib/mpl_toolkits/mplot3d/axes3d.py
++++ b/lib/mpl_toolkits/mplot3d/axes3d.py
+@@ -387,6 +387,8 @@ class Axes3D(Axes):
+ 
+     @martist.allow_rasterization
+     def draw(self, renderer):
++        if not self.get_visible():
++            return
+         self._unstale_viewLim()
+ 
+         # draw the background patch
+diff --git a/lib/mpl_toolkits/tests/test_mplot3d.py b/lib/mpl_toolkits/tests/test_mplot3d.py
+index 966eb50..48edb89 100644
+--- a/lib/mpl_toolkits/tests/test_mplot3d.py
++++ b/lib/mpl_toolkits/tests/test_mplot3d.py
+@@ -1,5 +1,6 @@
+ import functools
+ import itertools
++from unittest import mock
+ 
+ import pytest
+ 
+@@ -1736,3 +1737,64 @@ def test_view_init_vertical_axis(
+         tickdir_expected = tickdirs_expected[i]
+         tickdir_actual = axis._get_tickdir()
+         np.testing.assert_array_equal(tickdir_expected, tickdir_actual)
++
++
++def test_axes3d_set_visible_false_skips_draw(monkeypatch):
++    # An invisible 3D axes must not issue any drawing command, not even for
++    # the background patch, the panes or the axes themselves.
++    fig = plt.figure()
++    ax = fig.add_subplot(projection="3d")
++    collection = ax.scatter(1, 1, 1)
++    ax.set_visible(False)
++
++    spies = []
++    for obj, name in [(ax.patch, "draw"), (collection, "draw")]:
++        spy = mock.Mock()
++        monkeypatch.setattr(obj, name, spy)
++        spies.append(spy)
++    for axis in ax._axis_map.values():
++        for name in ("draw", "draw_pane"):
++            spy = mock.Mock()
++            monkeypatch.setattr(axis, name, spy)
++            spies.append(spy)
++
++    renderer = mock.Mock(_raster_depth=0, _rasterizing=False)
++    ax.draw(renderer)
++
++    for spy in spies:
++        spy.assert_not_called()
++
++
++@check_figures_equal(extensions=["png"])
++def test_axes3d_set_visible_false_image(fig_test, fig_ref):
++    # The invisible axes must leave no trace (background, panes, axes),
++    # while its visible sibling is still drawn at the same position.
++    ax_hidden = fig_test.add_subplot(1, 2, 1, projection="3d")
++    ax_hidden.scatter(1, 1, 1)
++    ax_hidden.set_visible(False)
++    ax_visible = fig_test.add_subplot(1, 2, 2, projection="3d")
++    ax_visible.scatter(1, 1, 1, c="r")
++
++    # The hidden axes still occupies its subplot slot; the reference figure
++    # only contains the visible sibling at the same position.
++    ax_ref = fig_ref.add_subplot(1, 2, 2, projection="3d")
++    ax_ref.scatter(1, 1, 1, c="r")
++
++
++def test_axes3d_set_visible_toggle_renders_again():
++    # Hiding an axes must change the rendered output, and showing it again
++    # must restore exactly the original image (no permanent state damage).
++    fig, ax = plt.subplots(subplot_kw={"projection": "3d"})
++    ax.scatter(1, 1, 1)
++
++    def draw():
++        fig.canvas.draw()
++        return np.asarray(fig.canvas.buffer_rgba()).copy()
++
++    visible = draw()
++    ax.set_visible(False)
++    hidden = draw()
++    assert not np.array_equal(hidden, visible)
++    ax.set_visible(True)
++    restored = draw()
++    np.testing.assert_array_equal(restored, visible)
