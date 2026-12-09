@@ -1,0 +1,56 @@
+# AC-2: regression tests added (existing tests untouched)
+
+## $ grep -n "def test_clone_estimator_types\|def test_get_params_with_estimator_type" sklearn/tests/test_base.py
+138:def test_clone_estimator_types():
+162:def test_get_params_with_estimator_type():
+exit=0
+
+## $ git diff --unified=3 bfc4a566423e036fbdc9fb02765fd893e4860c85..HEAD -- sklearn/tests/test_base.py
+diff --git a/sklearn/tests/test_base.py b/sklearn/tests/test_base.py
+index ebcb389..03d2a19 100644
+--- a/sklearn/tests/test_base.py
++++ b/sklearn/tests/test_base.py
+@@ -135,6 +135,39 @@ def test_clone_buggy():
+     assert_raises(RuntimeError, clone, est)
+ 
+ 
++def test_clone_estimator_types():
++    # Check that a parameter that is a class (a type object) is not treated
++    # as an estimator instance. Non-regression test for #12521.
++    from sklearn.preprocessing import StandardScaler
++
++    est = StandardScaler(with_mean=StandardScaler)
++    cloned = clone(est)
++
++    assert cloned is not est
++    assert isinstance(cloned, StandardScaler)
++    assert cloned.with_mean is StandardScaler
++    assert est.with_mean is StandardScaler
++
++    # class-valued parameters must also survive container cloning
++    for container in ([est], (est,), {est}):
++        cloned_container = clone(container)
++        cloned_est = list(cloned_container)[0]
++        assert cloned_est is not est
++        assert cloned_est.with_mean is StandardScaler
++
++    # a top-level class is still not an estimator
++    assert_raises(TypeError, clone, StandardScaler)
++
++
++def test_get_params_with_estimator_type():
++    # get_params(deep=True) must not try to expand a class-valued parameter.
++    from sklearn.preprocessing import StandardScaler
++
++    params = T(a=StandardScaler).get_params(deep=True)
++    assert params['a'] is StandardScaler
++    assert 'a__with_mean' not in params
++
++
+ def test_clone_empty_array():
+     # Regression test for cloning estimators with empty arrays
+     clf = MyEstimator(empty=np.array([]))
+exit=0
+
+## removed/rewritten existing test lines (should be empty):
+(end)

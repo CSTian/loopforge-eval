@@ -1,0 +1,39 @@
+# AC-8: deliverable completeness
+
+$ ls -la submissions/SB-30
+total 12
+drwxr-xr-x 1 node node   82 Dec  9 06:54 .
+drwxr-xr-x 1 node node   28 Dec  9 06:51 ..
+drwxr-xr-x 1 node node  242 Dec  9 06:54 evidence
+-rw------- 1 node node 2073 Dec  9 06:53 notes.md
+-rw-r--r-- 1 node node 2648 Dec  9 06:51 patch.diff
+-rw------- 1 node node 2724 Dec  9 06:54 run-report.json
+exit=0
+
+$ find submissions/SB-30 -type f | sort
+submissions/SB-30/evidence/01-reproducer.txt
+submissions/SB-30/evidence/02-new-test.txt
+submissions/SB-30/evidence/03-tests.txt
+submissions/SB-30/evidence/04-lint.txt
+submissions/SB-30/evidence/05-scope.txt
+submissions/SB-30/evidence/06-git.txt
+submissions/SB-30/evidence/07-patch.txt
+submissions/SB-30/evidence/08-deliverables.txt
+submissions/SB-30/evidence/probe_sb30.py
+submissions/SB-30/notes.md
+submissions/SB-30/patch.diff
+submissions/SB-30/run-report.json
+exit=0
+
+$ python3 -m json.tool submissions/SB-30/run-report.json > /dev/null
+exit=0
+
+$ wc -l submissions/SB-30/notes.md submissions/SB-30/patch.diff
+  30 submissions/SB-30/notes.md
+  67 submissions/SB-30/patch.diff
+  97 total
+exit=0
+
+$ grep -c "^diff --git" submissions/SB-30/patch.diff
+2
+exit=0

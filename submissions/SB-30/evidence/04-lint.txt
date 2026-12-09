@@ -1,0 +1,14 @@
+# AC-4: static checks
+
+$ python3 -m py_compile sklearn/base.py sklearn/tests/test_base.py
+exit=0
+
+$ python3 -m flake8 --version
+/usr/bin/python3: No module named flake8
+exit=1
+
+$ awk length>79 (repo style is 79 columns)
+exit=0
+
+## trailing-whitespace / tabs in changed files
+none

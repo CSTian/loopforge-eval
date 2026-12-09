@@ -1,0 +1,78 @@
+# AC-1: issue reproducer (official path) + isolated logic probe
+
+## 1a. Official reproducer on the fixed working tree
+$ cd upstream-work && python3 - <<PY
+from sklearn.preprocessing import StandardScaler
+from sklearn.base import clone
+est = clone(StandardScaler(with_mean=StandardScaler))
+print("reproducer ok:", est)
+PY
+Traceback (most recent call last):
+  File "/workspace/upstream-work/sklearn/__check_build/__init__.py", line 44, in <module>
+    from ._check_build import check_build  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'sklearn.__check_build._check_build'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/workspace/upstream-work/sklearn/__init__.py", line 63, in <module>
+    from . import __check_build
+  File "/workspace/upstream-work/sklearn/__check_build/__init__.py", line 46, in <module>
+    raise_build_error(e)
+  File "/workspace/upstream-work/sklearn/__check_build/__init__.py", line 31, in raise_build_error
+    raise ImportError("""%s
+ImportError: No module named 'sklearn.__check_build._check_build'
+___________________________________________________________________________
+Contents of /workspace/upstream-work/sklearn/__check_build:
+__init__.py               _check_build.pyx          setup.py
+__pycache__
+___________________________________________________________________________
+It seems that scikit-learn has not been built correctly.
+
+If you have installed scikit-learn from source, please do not forget
+to build the package before using it: run `python setup.py install` or
+`make` in the source directory.
+
+If you have used an installer, please check that it is suited for your
+Python version, your operating system and your platform.
+exit=1
+
+NOTE: the real package cannot be imported in this container because the
+0.21.dev0 C extensions are not built for Python 3.11 (and numpy/scipy are
+not installed). This is an environment limitation, not a fix failure.
+
+## 1b. Isolated logic probe (real base.py source, stub deps)
+$ python3 /tmp/probe_sb30.py
+dependency mode: stub numpy/scipy
+
+== base (/tmp/probe_base_sb30.py) ==
+  [FAIL] clone(Scaler(with_mean=Scaler))            TypeError: BaseEstimator.get_params() missing 1 required positional argument: 'self'
+  [FAIL] container recursion                        TypeError: BaseEstimator.get_params() missing 1 required positional argument: 'self'
+  [PASS] top-level class safe=True                  TypeError (non-estimator semantics)
+  [FAIL] top-level class safe=False                 TypeError: BaseEstimator.get_params() missing 1 required positional argument: 'self'
+  [PASS] non-estimator object                       TypeError unchanged
+  [PASS] buggy estimator                            RuntimeError unchanged
+  [FAIL] get_params(deep=True) with class           TypeError: BaseEstimator.get_params() missing 1 required positional argument: 'self'
+  [PASS] get_params(deep=True) nested estimator     normal nested expansion preserved (a__d)
+  [PASS] repr with class param                      repr works
+  --> baseline reproducer status: FAIL (TypeError: BaseEstimator.get_params() missing 1 required positional argument: 'self')
+
+== fixed (/workspace/upstream-work/sklearn/base.py) ==
+  [PASS] clone(Scaler(with_mean=Scaler))            cloned.ok, with_mean is Scaler
+  [PASS] container recursion                        list/tuple/set preserved class param
+  [PASS] top-level class safe=True                  TypeError (non-estimator semantics)
+  [PASS] top-level class safe=False                 deepcopy returns the same class
+  [PASS] non-estimator object                       TypeError unchanged
+  [PASS] buggy estimator                            RuntimeError unchanged
+  [PASS] get_params(deep=True) with class           class param not expanded
+  [PASS] get_params(deep=True) nested estimator     normal nested expansion preserved (a__d)
+  [PASS] repr with class param                      repr works
+
+RESULT: PASS (baseline reproduces the bug; fixed version passes all checks)
+exit=0
+
+The probe loads the REAL sklearn/base.py text from base commit and from
+the fixed working tree under a synthetic package namespace, then checks
+clone()/get_params() behavior. It is NOT the official pytest suite.

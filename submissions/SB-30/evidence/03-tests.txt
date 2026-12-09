@@ -1,0 +1,13 @@
+# AC-3: official target tests
+
+$ python3 -m pytest --version
+/usr/bin/python3: No module named pytest
+exit=1
+
+$ python3 -m pytest sklearn/tests/test_base.py -q
+/usr/bin/python3: No module named pytest
+exit=1
+
+RESULT: tests_pass = null (not measured). pytest is not installed and the
+0.21.dev0 package cannot be imported on Python 3.11 without built C
+extensions. Recorded as an environment blocker; no fabricated pass.
