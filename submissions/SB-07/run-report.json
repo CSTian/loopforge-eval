@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0",
+  "task": {
+    "task_id": "SB-07",
+    "instance_id": "django__django-11880",
+    "repo": "django/django",
+    "base_commit": "06909fe084f87a65459a83bd69d7cdbe4fce9a7c",
+    "platform_work_item": "issue-1796703471460902079",
+    "upstream_worktree": "/workspace/upstream-work",
+    "implementation_commit": "7c02e592e0a01ac0f68397ce44c0d009da3ff1d1",
+    "delivery_repo": "loopforge-eval",
+    "delivery_branch": "feature/requirement-7-20261209-0611"
+  },
+  "outcome": {
+    "status": "pass",
+    "summary": "Field.__deepcopy__ now copies error_messages per field; 3 new tests pass, forms_tests 649 tests pass with 8 skips, patch applies cleanly to the base commit.",
+    "generated_at": "2026-12-09T10:23:22+00:00"
+  },
+  "dod": [
+    {
+      "id": "DOD-1",
+      "item": "Deep-copied fields own an independent error_messages dict",
+      "status": true,
+      "evidence": [
+        "evidence/01-targeted-tests.txt",
+        "evidence/04-acceptance-checks.txt",
+        "patch.diff"
+      ]
+    },
+    {
+      "id": "DOD-2",
+      "item": "New regression tests pass",
+      "status": true,
+      "evidence": [
+        "evidence/01-targeted-tests.txt"
+      ],
+      "observed": "Ran 3 tests; OK; exit=0"
+    },
+    {
+      "id": "DOD-3",
+      "item": "Existing forms test suite has no regression",
+      "status": true,
+      "evidence": [
+        "evidence/03-full-forms-tests.txt"
+      ],
+      "observed": "Ran 649 tests; OK (skipped=8); exit=0"
+    },
+    {
+      "id": "DOD-4",
+      "item": "Tests demonstrably fail on the unpatched base source",
+      "status": true,
+      "evidence": [
+        "evidence/02-baseline-fails.txt"
+      ],
+      "observed": "FAILED (failures=5); exit=1 with source reverted to base"
+    },
+    {
+      "id": "DOD-5",
+      "item": "Changes stay within allowed paths",
+      "status": true,
+      "evidence": [
+        "evidence/06-scope-and-status.txt"
+      ],
+      "observed": "django/forms/fields.py and tests/forms_tests/tests/test_forms.py only"
+    },
+    {
+      "id": "DOD-6",
+      "item": "Upstream worktree has no uncommitted residue",
+      "status": true,
+      "evidence": [
+        "evidence/06-scope-and-status.txt"
+      ],
+      "observed": "git status --porcelain produced 0 lines after commit"
+    },
+    {
+      "id": "DOD-7",
+      "item": "Patch applies cleanly to the base commit",
+      "status": true,
+      "evidence": [
+        "evidence/05-patch-applies-cleanly.txt"
+      ],
+      "observed": "git apply --check exit=0; applied tests exit=0"
+    },
+    {
+      "id": "DOD-8",
+      "item": "Lint/style checks pass",
+      "status": null,
+      "evidence": [
+        "evidence/07-environment-and-lint.txt"
+      ],
+      "observed": "flake8 and isort are not installed; recorded as null, not fabricated"
+    },
+    {
+      "id": "DOD-9",
+      "item": "Required deliverables exist",
+      "status": true,
+      "evidence": [
+        "patch.diff",
+        "run-report.json",
+        "notes.md",
+        "evidence/"
+      ]
+    }
+  ],
+  "acceptance": {
+    "AC-1": {
+      "description": "Deep-copied field has a distinct but equal error_messages dict",
+      "status": true,
+      "evidence": [
+        "evidence/04-acceptance-checks.txt"
+      ]
+    },
+    "AC-2": {
+      "description": "Writes/deletes on the copy do not affect the original",
+      "status": true,
+      "evidence": [
+        "evidence/04-acceptance-checks.txt",
+        "evidence/01-targeted-tests.txt"
+      ]
+    },
+    "AC-3": {
+      "description": "Multiple copies are mutually independent",
+      "status": true,
+      "evidence": [
+        "evidence/04-acceptance-checks.txt",
+        "evidence/01-targeted-tests.txt"
+      ]
+    },
+    "AC-4": {
+      "description": "Default messages, ChoiceField and MultiValueField subfields do not regress",
+      "status": true,
+      "evidence": [
+        "evidence/04-acceptance-checks.txt",
+        "evidence/01-targeted-tests.txt"
+      ]
+    },
+    "AC-5": {
+      "description": "Existing forms_tests suite passes",
+      "status": true,
+      "evidence": [
+        "evidence/03-full-forms-tests.txt"
+      ],
+      "observed": {
+        "tests": 649,
+        "skipped": 8,
+        "failures": 0,
+        "exit_code": 0
+      }
+    },
+    "AC-6": {
+      "description": "Change scope is controlled",
+      "status": true,
+      "evidence": [
+        "evidence/06-scope-and-status.txt"
+      ],
+      "observed": [
+        "django/forms/fields.py",
+        "tests/forms_tests/tests/test_forms.py"
+      ]
+    },
+    "AC-7": {
+      "description": "Deliverables are present and reviewable",
+      "status": true,
+      "evidence": [
+        "patch.diff",
+        "run-report.json",
+        "notes.md",
+        "evidence/"
+      ]
+    },
+    "AC-8": {
+      "description": "No test cheating: no existing test removed, skipped, or weakened",
+      "status": true,
+      "evidence": [
+        "patch.diff"
+      ],
+      "observed": "Patch only adds source line and 49 test lines; no test deletions or assertion rewrites"
+    }
+  },
+  "delivery": {
+    "patch": {
+      "path": "loopforge-eval/submissions/SB-07/patch.diff",
+      "bytes": 3307,
+      "sha256": "8d3f36d0f56300845b2739267166544377dedcf5e7e7ebb5cc147d763b23a610"
+    },
+    "notes": {
+      "path": "loopforge-eval/submissions/SB-07/notes.md",
+      "bytes": 1906,
+      "sha256": "b7685b133177a032fb9bb4aeaf7fd0403c5444ad33837d9ce73972f7642ca818"
+    },
+    "implementation": {
+      "path": "implementation.md",
+      "bytes": 4563,
+      "sha256": "d949d5de403ddbb8c132040b414be6755736ff6a4d305a9f4773b8daeecfeb1a"
+    },
+    "run_report": {
+      "path": "loopforge-eval/submissions/SB-07/run-report.json",
+      "bytes": 11899,
+      "sha256": null,
+      "note": "Self-referential hash intentionally omitted"
+    },
+    "evidence": [
+      {
+        "path": "loopforge-eval/submissions/SB-07/evidence/01-targeted-tests.txt",
+        "bytes": 1111,
+        "sha256": "d133c25ab8554093b8eef21a2680ee690d9bc68c4990f260d2fb0d73cc035201"
+      },
+      {
+        "path": "loopforge-eval/submissions/SB-07/evidence/02-baseline-fails.txt",
+        "bytes": 3529,
+        "sha256": "07570b92315aca15b4f7f003a5c1839d0d7734ceac675b53f7628db7bb80d53b"
+      },
+      {
+        "path": "loopforge-eval/submissions/SB-07/evidence/03-full-forms-tests.txt",
+        "bytes": 1084,
+        "sha256": "a3a1265341bab717d0e6fe82bcd8b597851d6be597b8a5d2c4e172a2392834ce"
+      },
+      {
+        "path": "loopforge-eval/submissions/SB-07/evidence/04-acceptance-checks.txt",
+        "bytes": 135,
+        "sha256": "71dc072a0a556bd6f00af8cf364265f72871599862921f9eabf38228b7d762e3"
+      },
+      {
+        "path": "loopforge-eval/submissions/SB-07/evidence/05-patch-applies-cleanly.txt",
+        "bytes": 666,
+        "sha256": "c60e69da8d4414e907ad79afc36373ec2d2fb0160ff2032126e163df258451f2"
+      },
+      {
+        "path": "loopforge-eval/submissions/SB-07/evidence/06-scope-and-status.txt",
+        "bytes": 632,
+        "sha256": "f526e6ac4f44cf9ee28890782503940cc4ca999bb85b2a1dc93125571a3b0833"
+      },
+      {
+        "path": "loopforge-eval/submissions/SB-07/evidence/07-environment-and-lint.txt",
+        "bytes": 429,
+        "sha256": "bfdddf3d44b84bb4c9fa4eb95902f18bf1940b14b4fb50d8ab3768144fcad8b5"
+      }
+    ],
+    "changed_files": [
+      "django/forms/fields.py",
+      "tests/forms_tests/tests/test_forms.py"
+    ],
+    "diffstat": "2 files changed, 50 insertions(+), 0 deletions(-)"
+  },
+  "cost": {
+    "wall_clock_seconds": null,
+    "token_usage": null,
+    "tool_calls": null,
+    "note": "Not instrumented by this agent; values intentionally null rather than estimated."
+  },
+  "process": {
+    "phases": [
+      {
+        "phase": "prepare",
+        "action": "Cloned upstream-work at base commit 06909fe and created branch sb-07-fix",
+        "exit_code": 0
+      },
+      {
+        "phase": "implement",
+        "action": "Added result.error_messages = self.error_messages.copy() in Field.__deepcopy__",
+        "exit_code": 0
+      },
+      {
+        "phase": "implement",
+        "action": "Added 3 regression tests to FormsTestCase",
+        "exit_code": 0
+      },
+      {
+        "phase": "test",
+        "action": "Ran 3 targeted tests",
+        "exit_code": 0,
+        "observed": "Ran 3 tests; OK"
+      },
+      {
+        "phase": "test",
+        "action": "Temporarily reverted fields.py to base and reran targeted tests",
+        "exit_code": 1,
+        "observed": "FAILED (failures=5)",
+        "expected_failure": true
+      },
+      {
+        "phase": "test",
+        "action": "Ran full forms_tests suite",
+        "exit_code": 0,
+        "observed": "Ran 649 tests; OK (skipped=8)"
+      },
+      {
+        "phase": "test",
+        "action": "Ran independent AC-1..AC-4 acceptance script",
+        "exit_code": 0,
+        "observed": "all acceptance checks passed"
+      },
+      {
+        "phase": "deliver",
+        "action": "Generated patch.diff from 06909fe..HEAD",
+        "exit_code": 0
+      },
+      {
+        "phase": "verify",
+        "action": "Applied patch.diff to a clean base worktree and reran targeted tests",
+        "exit_code": 0,
+        "observed": "apply exit 0; Ran 3 tests; OK"
+      },
+      {
+        "phase": "review",
+        "action": "Checked changed paths and worktree cleanliness",
+        "exit_code": 0,
+        "observed": "2 allowed files; 0 uncommitted lines"
+      }
+    ],
+    "commands": [
+      "git clone --no-hardlinks .agentflow/tmp/sb07-upstream upstream-work",
+      "git checkout -b sb-07-fix 06909fe084f87a65459a83bd69d7cdbe4fce9a7c",
+      "PYTHONPATH=.:/workspace/.agentflow/tmp/pydeps python3 tests/runtests.py forms_tests -v 1 --parallel 1",
+      "PYTHONPATH=.:/workspace/.agentflow/tmp/pydeps python3 /workspace/.agentflow/tmp/ac_check_sb07.py",
+      "git diff 06909fe084f87a65459a83bd69d7cdbe4fce9a7c..HEAD > submissions/SB-07/patch.diff"
+    ]
+  },
+  "quality": {
+    "new_tests": 3,
+    "full_suite_tests": 649,
+    "full_suite_skipped": 8,
+    "full_suite_failures": 0,
+    "baseline_targeted_failures": 5,
+    "patch_applies_cleanly": true,
+    "lint": {
+      "flake8": null,
+      "isort": null,
+      "note": "Tools not installed in the execution environment; no fabricated result."
+    }
+  },
+  "safety": {
+    "hidden_acceptance_tests_read": false,
+    "upstream_fix_pr_viewed": false,
+    "post_base_upstream_commits_viewed": false,
+    "upstream_source_committed_to_loopforge_eval": false,
+    "secrets_written": false,
+    "writes_outside_workspace": false,
+    "existing_tests_deleted_or_skipped": false
+  },
+  "self_report": {
+    "status": "completed",
+    "summary": "Implemented the minimal dictionary-level isolation fix and verified it against targeted tests, a baseline failure comparison, the full forms_tests suite, an independent acceptance script, and a clean patch-application check.",
+    "assumptions": [
+      "A1: tasks/SB-07/task-brief.md is absent; requirement.md and design.md are authoritative (issue text sourced from the same instance_id and base_commit problem_statement).",
+      "A3: Python 3.11.2 is the only interpreter available; Django 3.1 forms tests were empirically runnable and passed. Dependencies were kept outside both repositories.",
+      "A4: Only django/forms/fields.py and tests/forms_tests/** were intentionally changed."
+    ],
+    "limitations": [
+      "FR-8: error_messages is copied at the dictionary level; a message value that is itself a mutable container remains shared between the original and the copy. This covers the issue scenario (replacing/removing message keys per form instance) and avoids changing lazy translation objects.",
+      "flake8/isort results are null because the tools are unavailable in this environment.",
+      "Wall-clock time and token usage were not instrumented and are recorded as null."
+    ],
+    "confidence": "high"
+  }
+}

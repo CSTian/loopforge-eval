@@ -1,0 +1,44 @@
+# Source file django/forms/fields.py temporarily reverted to base commit 06909fe; new tests retained.
+$ git checkout 06909fe084f87a65459a83bd69d7cdbe4fce9a7c -- django/forms/fields.py
+$ PYTHONPATH=.:/workspace/.agentflow/tmp/pydeps python3 tests/runtests.py forms_tests.tests.test_forms.FormsTestCase.test_field_deep_copy_error_messages forms_tests.tests.test_forms.FormsTestCase.test_field_deep_copy_error_messages_subclasses forms_tests.tests.test_forms.FormsTestCase.test_form_instances_do_not_share_field_error_messages -v 2
+======================================================================
+FAIL: test_field_deep_copy_error_messages_subclasses (forms_tests.tests.test_forms.FormsTestCase.test_field_deep_copy_error_messages_subclasses) (field='ChoiceField')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/upstream-work/tests/forms_tests/tests/test_forms.py", line 2942, in test_field_deep_copy_error_messages_subclasses
+    self.assertIsNot(field2.error_messages, field.error_messages)
+AssertionError: unexpectedly identical: {'required': 'This field is required.', 'invalid_choice': 'Select a valid choice. %(value)s is not one of the available choices.'}
+
+======================================================================
+FAIL: test_field_deep_copy_error_messages_subclasses (forms_tests.tests.test_forms.FormsTestCase.test_field_deep_copy_error_messages_subclasses) (field='MultiValueField')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/upstream-work/tests/forms_tests/tests/test_forms.py", line 2942, in test_field_deep_copy_error_messages_subclasses
+    self.assertIsNot(field2.error_messages, field.error_messages)
+AssertionError: unexpectedly identical: {'required': 'This field is required.', 'invalid': 'Enter a list of values.', 'incomplete': 'Enter a complete value.'}
+
+======================================================================
+FAIL: test_field_deep_copy_error_messages_subclasses (forms_tests.tests.test_forms.FormsTestCase.test_field_deep_copy_error_messages_subclasses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/upstream-work/tests/forms_tests/tests/test_forms.py", line 2950, in test_field_deep_copy_error_messages_subclasses
+    self.assertIsNot(field2.fields[0].error_messages, field.fields[0].error_messages)
+AssertionError: unexpectedly identical: {'required': 'This field is required.', 'incomplete': 'Enter a complete value.'}
+
+======================================================================
+FAIL: test_form_instances_do_not_share_field_error_messages (forms_tests.tests.test_forms.FormsTestCase.test_form_instances_do_not_share_field_error_messages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/upstream-work/tests/forms_tests/tests/test_forms.py", line 2959, in test_form_instances_do_not_share_field_error_messages
+    self.assertNotEqual(
+AssertionError: 'Form 1 required.' == 'Form 1 required.'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=5)
+Testing against Django installed in '/workspace/upstream-work/django' with up to 176 processes
+Importing application forms_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+exit=1

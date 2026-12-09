@@ -1,0 +1,3 @@
+$ PYTHONPATH=.:/workspace/.agentflow/tmp/pydeps python3 /workspace/.agentflow/tmp/ac_check_sb07.py
+all acceptance checks passed
+exit=0

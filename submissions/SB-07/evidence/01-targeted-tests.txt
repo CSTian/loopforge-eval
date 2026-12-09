@@ -1,0 +1,14 @@
+$ PYTHONPATH=.:/workspace/.agentflow/tmp/pydeps python3 tests/runtests.py forms_tests.tests.test_forms.FormsTestCase.test_field_deep_copy_error_messages forms_tests.tests.test_forms.FormsTestCase.test_field_deep_copy_error_messages_subclasses forms_tests.tests.test_forms.FormsTestCase.test_form_instances_do_not_share_field_error_messages -v 2
+test_field_deep_copy_error_messages (forms_tests.tests.test_forms.FormsTestCase.test_field_deep_copy_error_messages) ... ok
+test_field_deep_copy_error_messages_subclasses (forms_tests.tests.test_forms.FormsTestCase.test_field_deep_copy_error_messages_subclasses) ... ok
+test_form_instances_do_not_share_field_error_messages (forms_tests.tests.test_forms.FormsTestCase.test_form_instances_do_not_share_field_error_messages) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+Testing against Django installed in '/workspace/upstream-work/django' with up to 176 processes
+Importing application forms_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+exit=0
