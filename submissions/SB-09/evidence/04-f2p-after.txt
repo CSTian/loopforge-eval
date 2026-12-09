@@ -1,0 +1,15 @@
+# AC-4 (after fix): upstream-work HEAD 71d6a72 (base + fix + regression test)
+# upstream-work HEAD: 71d6a72d969dea0a8ce836b0266ac1a0da053ff8
+# upstream-work status: ''
+$ PYTHONPATH=/workspace/upstream-work /workspace/venv38/bin/python runtests.py model_enums.test_templates -v 2
+test_choices_in_templates (model_enums.test_templates.ChoicesInTemplatesTests) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+Testing against Django installed in '/workspace/upstream-work/django' with up to 176 processes
+Importing application model_enums
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+EXIT=0

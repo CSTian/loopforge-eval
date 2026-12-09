@@ -1,0 +1,12 @@
+# AC-1: patch applies cleanly on base 4c1b401
+$ git -C /workspace/verify-base apply --check submissions/SB-09/patch.diff
+EXIT=0
+
+$ git -C /workspace/verify-base apply --stat submissions/SB-09/patch.diff
+ django/db/models/enums.py           |    2 ++
+ tests/model_enums/test_templates.py |   38 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+EXIT=0
+
+# base HEAD
+4c1b401e8250f9f520b3c7dc369554477ce8b15a

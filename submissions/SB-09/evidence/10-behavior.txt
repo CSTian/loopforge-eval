@@ -1,0 +1,12 @@
+# Behavioral smoke check: enum classes in templates after fix
+# (attempt 2: settings.configure() added; attempt 1 failed with settings not configured, kept in 10-behavior-attempt1-failed.txt)
+Choices.do_not_call_in_templates = True
+IntegerChoices.do_not_call_in_templates = True
+TextChoices.do_not_call_in_templates = True
+Suit.do_not_call_in_templates = True
+members = ['DIAMOND'] ['FRESHMAN']
+'{{ Suit.DIAMOND }}' -> '1'
+'{{ YearInSchool.FRESHMAN }}' -> 'FR'
+'{% if year_in_school == YearInSchool.FRESHMAN %}YES{% else %}NO{% endif %}' -> 'YES'
+'{% if year_in_school == YearInSchool.SOPHOMORE %}YES{% else %}NO{% endif %}' -> 'NO'
+EXIT=0

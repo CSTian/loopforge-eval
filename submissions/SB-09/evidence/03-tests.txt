@@ -1,0 +1,44 @@
+# T1 baseline: clean base 4c1b401, no changes
+# verify-base HEAD: 4c1b401e8250f9f520b3c7dc369554477ce8b15a
+# verify-base status: ''
+$ PYTHONPATH=/workspace/verify-base /workspace/venv38/bin/python runtests.py model_enums -v 1
+Testing against Django installed in '/workspace/verify-base/django' with up to 176 processes
+System check identified no issues (0 silenced).
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.173s
+
+OK
+EXIT=0
+# T4: model_enums after fix (17 existing + 1 new = 18)
+$ PYTHONPATH=/workspace/upstream-work /workspace/venv38/bin/python runtests.py model_enums -v 1
+Testing against Django installed in '/workspace/upstream-work/django' with up to 176 processes
+System check identified no issues (0 silenced).
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 0.230s
+
+OK
+EXIT=0
+
+# T5: template_tests.test_callables (existing callable semantics)
+$ PYTHONPATH=/workspace/upstream-work /workspace/venv38/bin/python runtests.py template_tests.test_callables -v 1
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+Testing against Django installed in '/workspace/upstream-work/django' with up to 176 processes
+System check identified no issues (0 silenced).
+EXIT=0
+
+# T6: full template_tests suite
+$ PYTHONPATH=/workspace/upstream-work /workspace/venv38/bin/python runtests.py template_tests -v 1
+Testing against Django installed in '/workspace/upstream-work/django' with up to 176 processes
+System check identified no issues (0 silenced).
+..................................................................................................................................................................................................................................................................................................................................ss......................................................................................................................................................s...................................................................................................................................................s...............s............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 1387 tests in 3.620s
+
+OK (skipped=5)
+EXIT=0

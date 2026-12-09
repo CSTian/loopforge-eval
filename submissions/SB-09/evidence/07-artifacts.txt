@@ -1,0 +1,23 @@
+# AC-7: deliverables present, JSON parses
+$ find submissions/SB-09 -type f | sort
+submissions/SB-09/evidence/01-patch-apply.txt
+submissions/SB-09/evidence/02-lint.txt
+submissions/SB-09/evidence/03-tests.txt
+submissions/SB-09/evidence/04-f2p-after.txt
+submissions/SB-09/evidence/04-f2p-before.txt
+submissions/SB-09/evidence/05-diff-names.txt
+submissions/SB-09/evidence/06-diff-review.txt
+submissions/SB-09/evidence/07-artifacts.txt
+submissions/SB-09/evidence/08-clean.txt
+submissions/SB-09/evidence/09-compliance.txt
+submissions/SB-09/evidence/10-behavior-attempt1-failed.txt
+submissions/SB-09/evidence/10-behavior.txt
+submissions/SB-09/notes.md
+submissions/SB-09/patch.diff
+submissions/SB-09/run-report.json
+
+$ python3 -m json.tool submissions/SB-09/run-report.json > /dev/null
+EXIT=0
+
+# patch.diff non-empty line count
+57 submissions/SB-09/patch.diff

@@ -1,0 +1,75 @@
+{
+  "run_id": null,
+  "arm": null,
+  "task_id": "SB-09",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": { "passed": null, "total": null },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 3,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 40,
+    "deletions": 0,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      { "name": "setup", "min": null, "tokens": null },
+      { "name": "explore", "min": null, "tokens": null },
+      { "name": "code", "min": null, "tokens": null },
+      { "name": "test", "min": null, "tokens": null },
+      { "name": "deliver", "min": null, "tokens": null }
+    ],
+    "retries": 2,
+    "rework_cycles": 0,
+    "blockers": [
+      {
+        "type": "contract",
+        "desc": "tasks/SB-09/task-brief.md is absent on the loopforge branch; the authoritative brief was read from origin/main (cccbadb3a1a3a7f3cd91570b50c022cfd7016a0d) without modifying task definitions.",
+        "min": null
+      },
+      {
+        "type": "env",
+        "desc": "System Python 3.11 is incompatible with Django 3.1 ChoicesMeta (unexpected 'boundary' kwarg); verification used the prepared CPython 3.8.20 venv at /workspace/venv38.",
+        "min": null
+      }
+    ]
+  },
+  "quality": { "self_confidence": 0.9 },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Hidden FAIL_TO_PASS tests are not available locally; acceptance is left null for the external SWE-bench harness.",
+      "The local regression test file is new and independent, so it should not conflict with any gold test patch touching tests/model_enums/tests.py.",
+      "Only targeted suites (model_enums, template_tests) were executed; the full Django suite was not run within the time budget."
+    ],
+    "notes": "Model: deepseek-v4-flash (DeepSeek Harness). run_id/arm were not provided by the platform, recorded as null. Phase-level durations and token counts were not instrumented; delivery.wall_clock_min is the measured implement-node wall clock. Two non-zero commands occurred during verification and were recovered: git commands failed because GIT_CONFIG_COUNT was injected without GIT_CONFIG_KEY_0 (cleared before rerun), and a smoke script failed on unconfigured settings (fixed with settings.configure(); failed output kept in evidence). Production fix is 1 attribute line in ChoicesMeta plus a new regression test module."
+  }
+}

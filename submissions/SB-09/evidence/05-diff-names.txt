@@ -1,0 +1,15 @@
+# AC-5: changed files and stats vs base
+$ git -C /workspace/upstream-work diff --name-only 4c1b401..HEAD
+django/db/models/enums.py
+tests/model_enums/test_templates.py
+EXIT=0
+
+$ git -C /workspace/upstream-work diff --stat 4c1b401..HEAD
+ django/db/models/enums.py           |  2 ++
+ tests/model_enums/test_templates.py | 38 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+EXIT=0
+
+# commits base..HEAD
+71d6a72 Made Choices enumeration types usable in templates.
+EXIT=0
