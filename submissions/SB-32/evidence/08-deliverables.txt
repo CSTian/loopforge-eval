@@ -1,0 +1,27 @@
+$ ls -la /workspace/loopforge-eval/submissions/SB-32
+total 16
+drwxr-xr-x 1 node node   82 Dec  9 08:47 .
+drwxr-xr-x 1 node node   28 Dec  9 08:40 ..
+drwxr-xr-x 1 node node  282 Dec  9 08:45 evidence
+-rw------- 1 node node 2097 Dec  9 08:47 notes.md
+-rw-r--r-- 1 node node 6571 Dec  9 08:44 patch.diff
+-rw------- 1 node node 2350 Dec  9 08:47 run-report.json
+
+$ ls -la /workspace/loopforge-eval/submissions/SB-32/evidence
+total 36
+drwxr-xr-x 1 node node  282 Dec  9 08:45 .
+drwxr-xr-x 1 node node   82 Dec  9 08:47 ..
+-rw-r--r-- 1 node node 2675 Dec  9 08:45 01-red-before-fix.txt
+-rw-r--r-- 1 node node 1786 Dec  9 08:45 02-green-after-fix.txt
+-rw-r--r-- 1 node node 3717 Dec  9 08:45 03-no-alias.txt
+-rw-r--r-- 1 node node 7287 Dec  9 08:45 04-regression.txt
+-rw-r--r-- 1 node node  385 Dec  9 08:45 05-compile-lint.txt
+-rw-r--r-- 1 node node  634 Dec  9 08:45 06-scope.txt
+-rw-r--r-- 1 node node  217 Dec  9 08:45 07-workspace.txt
+-rw-r--r-- 1 node node  421 Dec  9 08:51 08-deliverables.txt
+
+$ sha256sum /workspace/loopforge-eval/submissions/SB-32/patch.diff
+8352d87779d8929d14a06173b48bd6e565c84253b66d6cf71e2b293adc20d19f  /workspace/loopforge-eval/submissions/SB-32/patch.diff
+
+$ cd /tmp/sphinx-base && git apply --check /workspace/loopforge-eval/submissions/SB-32/patch.diff
+exit code: 0

@@ -1,0 +1,7 @@
+$ cd /workspace/upstream-work
+$ python3 -m compileall -q sphinx/ext/autodoc sphinx/util/inspect.py tests/test_ext_autodoc_type_aliases.py tests/roots/test-ext-autodoc/target/type_aliases.py
+exit code: 0
+
+$ PYTHONPATH=/tmp/py311deps python3 -m flake8 sphinx/ext/autodoc/typehints.py sphinx/util/inspect.py tests/test_ext_autodoc_type_aliases.py
+exit code: 0
+(flake8 produced no output)

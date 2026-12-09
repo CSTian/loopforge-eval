@@ -1,0 +1,157 @@
+diff --git a/sphinx/ext/autodoc/typehints.py b/sphinx/ext/autodoc/typehints.py
+index 70cbc3ba1..e6451b52c 100644
+--- a/sphinx/ext/autodoc/typehints.py
++++ b/sphinx/ext/autodoc/typehints.py
+@@ -27,7 +27,7 @@ def record_typehints(app: Sphinx, objtype: str, name: str, obj: Any,
+         if callable(obj):
+             annotations = app.env.temp_data.setdefault('annotations', {})
+             annotation = annotations.setdefault(name, OrderedDict())
+-            sig = inspect.signature(obj)
++            sig = inspect.signature(obj, type_aliases=app.config.autodoc_type_aliases)
+             for param in sig.parameters.values():
+                 if param.annotation is not param.empty:
+                     annotation[param.name] = typing.stringify(param.annotation)
+diff --git a/sphinx/util/inspect.py b/sphinx/util/inspect.py
+index c7375aa57..566639ead 100644
+--- a/sphinx/util/inspect.py
++++ b/sphinx/util/inspect.py
+@@ -505,7 +505,28 @@ def signature(subject: Callable, bound_method: bool = False, follow_wrapped: boo
+ 
+     try:
+         # Resolve annotations using ``get_type_hints()`` and type_aliases.
+-        annotations = typing.get_type_hints(subject, None, type_aliases)
++        try:
++            annotations = typing.get_type_hints(subject, None, type_aliases)
++        except Exception:
++            # ``get_type_hints()`` does not support some kind of objects like partial,
++            # ForwardRef and so on.  Keep the raw annotations so that the configured
++            # type aliases can still be applied below (Python 3.11+ re-evaluates alias
++            # strings and may fail with NameError).
++            annotations = {}
++            if type_aliases:
++                raw_annotations = safe_getattr(subject, '__annotations__', {})
++                if isinstance(raw_annotations, dict):
++                    annotations = raw_annotations
++
++        if type_aliases:
++            # Keep the configured alias text instead of an unresolved raw string.
++            # When the resolved values are ForwardRef objects (e.g. Python <= 3.10)
++            # this is a no-op.
++            annotations = {
++                name: type_aliases[value]
++                if isinstance(value, str) and value in type_aliases else value
++                for name, value in annotations.items()
++            }
+         for i, param in enumerate(parameters):
+             if param.name in annotations:
+                 parameters[i] = param.replace(annotation=annotations[param.name])
+diff --git a/tests/roots/test-ext-autodoc/target/type_aliases.py b/tests/roots/test-ext-autodoc/target/type_aliases.py
+new file mode 100644
+index 000000000..0c87d699e
+--- /dev/null
++++ b/tests/roots/test-ext-autodoc/target/type_aliases.py
+@@ -0,0 +1,23 @@
++from __future__ import annotations
++
++from typing import Any, Dict
++
++myint = int
++JSONObject = Dict[str, Any]
++
++
++def sum_alias(x: myint, y: myint) -> myint:
++    """docstring"""
++    return x + y
++
++
++def sphinx_doc(data: JSONObject) -> JSONObject:
++    """Does it work.
++
++    Args:
++        data: Does it args.
++
++    Returns:
++        Does it work in return.
++    """
++    return {}
+diff --git a/tests/test_ext_autodoc_type_aliases.py b/tests/test_ext_autodoc_type_aliases.py
+new file mode 100644
+index 000000000..6ccff730f
+--- /dev/null
++++ b/tests/test_ext_autodoc_type_aliases.py
+@@ -0,0 +1,75 @@
++"""
++    test_ext_autodoc_type_aliases
++    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++    Test ``autodoc_type_aliases`` with ``autodoc_typehints = 'description'``.
++
++    :copyright: Copyright 2007-2020 by the Sphinx team, see AUTHORS.
++    :license: BSD, see LICENSE for details.
++"""
++
++import sys
++
++import pytest
++from docutils import nodes
++
++from sphinx import addnodes
++from sphinx.testing import restructuredtext
++
++
++def collect_fields(doctree):
++    """Return {field_name: field_body_text} for all field nodes."""
++    fields = {}
++    for field in doctree.traverse(nodes.field):
++        fields[field[0].astext()] = field[1].astext()
++    return fields
++
++
++@pytest.mark.skipif(sys.version_info < (3, 7), reason='python 3.7+ is required.')
++@pytest.mark.sphinx('text', testroot='ext-autodoc',
++                    confoverrides={'autodoc_typehints': 'description',
++                                   'autodoc_type_aliases': {'myint': 'myint'}})
++def test_autodoc_type_aliases_with_description(app):
++    doctree = restructuredtext.parse(
++        app, '.. autofunction:: target.type_aliases.sum_alias')
++    fields = collect_fields(doctree)
++    assert 'x (myint)' in fields['Parameters']
++    assert 'y (myint)' in fields['Parameters']
++    assert fields['Return type'].strip() == 'myint'
++
++
++@pytest.mark.skipif(sys.version_info < (3, 7), reason='python 3.7+ is required.')
++@pytest.mark.sphinx('text', testroot='ext-autodoc',
++                    confoverrides={'autodoc_typehints': 'description',
++                                   'autodoc_type_aliases': {
++                                       'JSONObject': 'types.JSONObject'}})
++def test_autodoc_type_aliases_with_description_for_issue_8459(app):
++    doctree = restructuredtext.parse(
++        app, '.. autofunction:: target.type_aliases.sphinx_doc')
++    fields = collect_fields(doctree)
++    assert 'data (types.JSONObject)' in fields['Parameters']
++    assert fields['Return type'].strip() == 'types.JSONObject'
++    assert 'Dict[str, Any]' not in ''.join(fields.values())
++
++
++@pytest.mark.skipif(sys.version_info < (3, 7), reason='python 3.7+ is required.')
++@pytest.mark.sphinx('text', testroot='ext-autodoc',
++                    confoverrides={'autodoc_type_aliases': {
++                        'JSONObject': 'types.JSONObject'}})
++def test_autodoc_type_aliases_with_signature(app):
++    doctree = restructuredtext.parse(
++        app, '.. autofunction:: target.type_aliases.sphinx_doc')
++    signatures = [node.astext() for node in doctree.traverse(addnodes.desc_signature)]
++    assert 'target.type_aliases.sphinx_doc(data: types.JSONObject) ' \
++           '-> types.JSONObject' in signatures
++
++
++@pytest.mark.skipif(sys.version_info < (3, 7), reason='python 3.7+ is required.')
++@pytest.mark.sphinx('text', testroot='ext-autodoc',
++                    confoverrides={'autodoc_typehints': 'description'})
++def test_autodoc_type_aliases_with_description_without_aliases(app):
++    doctree = restructuredtext.parse(
++        app, '.. autofunction:: target.type_aliases.sphinx_doc')
++    fields = collect_fields(doctree)
++    assert 'data (Dict[str, Any])' in fields['Parameters']
++    assert fields['Return type'].strip() == 'Dict[str, Any]'

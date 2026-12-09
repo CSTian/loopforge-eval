@@ -1,0 +1,6 @@
+$ cd /workspace/upstream-work
+$ git status --porcelain
+(empty above means clean)
+
+$ git log --oneline 68aa4fb29e7dfe521749e1e14f750d7afabb3481..HEAD
+b4e1d3f79 Fix #8459: apply autodoc_type_aliases in description mode
