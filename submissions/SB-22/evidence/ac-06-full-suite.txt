@@ -1,0 +1,58 @@
+# AC-06: full test suite, patched vs base
+
+## Patched HEAD (4963122)
+$ cd upstream-work
+$ PYTHONPATH=. ../.agentflow/tmp/venv/bin/python -m pytest tests -q
+
+Result: exit_code=1
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[http_proxy-http]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[https_proxy-https]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[all_proxy-http]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[all_proxy-https]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[HTTP_PROXY-http]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[HTTPS_PROXY-https]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[ALL_PROXY-http]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[ALL_PROXY-https]
+FAILED tests/test_requests.py::TestPreparingURLs::test_redirecting_to_bad_url[http://localhost:-1-InvalidURL]
+ERROR tests/test_requests.py::TestRequests::test_https_warnings - ValueError:...
+ERROR tests/test_requests.py::TestRequests::test_https_warnings - ValueError:...
+9 failed, 543 passed, 12 skipped, 1 xfailed, 1 error in 101.16s (0:01:41)
+
+## Base 39d0fdd (clean separate worktree, same venv)
+$ cd .agentflow/tmp/upstream-base
+$ PYTHONPATH=. /workspace/.agentflow/tmp/venv/bin/python -m pytest tests -q
+
+Result: exit_code=1
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[http_proxy-http]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[https_proxy-https]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[all_proxy-http]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[all_proxy-https]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[HTTP_PROXY-http]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[HTTPS_PROXY-https]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[ALL_PROXY-http]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[ALL_PROXY-https]
+FAILED tests/test_requests.py::TestPreparingURLs::test_redirecting_to_bad_url[http://localhost:-1-InvalidURL]
+ERROR tests/test_requests.py::TestRequests::test_https_warnings - ValueError:...
+ERROR tests/test_requests.py::TestRequests::test_https_warnings - ValueError:...
+9 failed, 535 passed, 12 skipped, 1 xfailed, 1 error in 101.14s (0:01:41)
+
+## Comparison
+Failure set (9 FAILED + 1 ERROR) is identical on base and patched:
+- tests/test_lowlevel.py::test_use_proxy_from_environment[*] (8 cases): container
+  has HTTP(S)_PROXY/ALL_PROXY set to socks5://, and PySocks is not installed ->
+  requests.exceptions.InvalidSchema: Missing dependencies for SOCKS support.
+- tests/test_requests.py::TestPreparingURLs::test_redirecting_to_bad_url
+  [http://localhost:-1-InvalidURL]: the httpbin version in this environment
+  parses port -1 via urllib.parse and returns 500 before requests can see the
+  redirect; fails identically on base.
+- tests/test_requests.py::TestRequests::test_https_warnings (ERROR at setup):
+  cryptography X509Extension raises "general_names must be a non-empty list"
+  with this cryptography/trustme combination; fails identically on base.
+
+Delta in passing tests: base 535 passed -> patched 543 passed (+8), which is
+exactly the 8 new parametrized test cases added in tests/test_requests.py
+(2 added to test_preparing_bad_url, 5 leading-dot variants, 1 trailing-dot).
+No new failures attributable to the fix; full-suite exit code remains 1 only
+because of the pre-existing environment failures above.
+
+Raw logs: ac-06-full-suite-patched.log, ac-06-full-suite-base.log

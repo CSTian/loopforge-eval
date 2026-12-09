@@ -1,0 +1,10 @@
+$ cd upstream-work
+$ PYTHONPATH=. ../.agentflow/tmp/venv/bin/python -m pytest tests/test_requests.py -k "preparing and not redirecting_to_bad_url" -q
+[2026-12-09 09:28:59,342] WARNING in core: flasgger is not installed; serving the static landing page at / and skipping the Swagger UI and /spec.json.
+...................................                                      [100%]
+35 passed, 261 deselected in 0.56s
+exit_code=0
+
+Note: the only excluded preparing test is test_redirecting_to_bad_url, which
+fails identically on base due to the httpbin version in this environment
+(see ac-06-full-suite.txt), not due to this change.

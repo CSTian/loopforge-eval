@@ -1,0 +1,9 @@
+$ cd upstream-work
+$ PYTHONPATH=. ../.agentflow/tmp/venv/bin/python -m pytest tests/test_requests.py -k "preparing_bad_url or leading_dot or trailing_dot or invalid_url" -q
+[2026-12-09 09:25:59,617] WARNING in core: flasgger is not installed; serving the static landing page at / and skipping the Swagger UI and /spec.json.
+..................                                                       [100%]
+18 passed, 278 deselected in 0.05s
+exit_code=0
+
+$ PYTHONPATH=. ../.agentflow/tmp/venv/bin/python -m compileall -q requests
+exit_code=0

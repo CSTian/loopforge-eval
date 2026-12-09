@@ -1,0 +1,5 @@
+$ cd upstream-work
+$ PYTHONPATH=. <venv-python> - <<"PY"  # assert requests.get raises InvalidURL
+...
+OK InvalidURL: URL has an invalid label.
+exit_code=0
