@@ -1,0 +1,29 @@
+$ python3 -m pytest tests/checkers/unittest_similar.py -q
+......................                                                   [100%]
+=============================== warnings summary ===============================
+../.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/node_classes.py:90
+  /workspace/.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/node_classes.py:90: DeprecationWarning: The 'astroid.node_classes' module is deprecated and will be replaced by 'astroid.nodes' in astroid 3.0.0
+    warnings.warn(
+
+../.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/scoped_nodes.py:26
+  /workspace/.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/scoped_nodes.py:26: DeprecationWarning: The 'astroid.scoped_nodes' module is deprecated and will be replaced by 'astroid.nodes' in astroid 3.0.0
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+22 passed, 2 warnings in 0.03s
+EXIT:0
+
+$ python3 -m pytest tests/test_self.py -q -k "duplicate or similar or min_similarity or jobs or generate_rcfile"
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+../.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/node_classes.py:90
+  /workspace/.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/node_classes.py:90: DeprecationWarning: The 'astroid.node_classes' module is deprecated and will be replaced by 'astroid.nodes' in astroid 3.0.0
+    warnings.warn(
+
+../.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/scoped_nodes.py:26
+  /workspace/.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/scoped_nodes.py:26: DeprecationWarning: The 'astroid.scoped_nodes' module is deprecated and will be replaced by 'astroid.nodes' in astroid 3.0.0
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+7 passed, 98 deselected, 2 warnings in 0.43s
+EXIT:0

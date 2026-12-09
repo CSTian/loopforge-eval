@@ -1,0 +1,28 @@
+$ PYTHONPATH=. python3 - <<PY (in-process Run: --generate-rcfile / --long-help)
+=== generate-rcfile (exit=0) ===
+ignore-signatures=no
+
+# Minimum lines number of a similarity. Set to 0 to disable the check.
+min-similarity-lines=4
+
+---
+
+# Minimum lines number of a similarity. Set to 0 to disable the check.
+min-similarity-lines=4
+
+
+---
+=== long-help (exit=0) ===
+
+  Similarities:
+    --min-similarity-lines=<int>
+                        Minimum lines number of a similarity. Set to 0 to
+                        disable the check. [current: 4]
+---
+  Similarities:
+    --min-similarity-lines=<int>
+                        Minimum lines number of a similarity. Set to 0 to
+                        disable the check. [current: 4]
+    --ignore-comments=<y or n>
+---
+EXIT:0

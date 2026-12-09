@@ -1,0 +1,9 @@
+$ git log --oneline 40cc2ffd..HEAD
+dbd8ada Make min-similarity-lines=0 disable duplicate-code check
+
+$ git show --stat --oneline HEAD
+dbd8ada Make min-similarity-lines=0 disable duplicate-code check
+ pylint/checkers/similar.py         | 12 ++++++++--
+ tests/checkers/unittest_similar.py | 49 ++++++++++++++++++++++++++++++++++++++
+ tests/test_self.py                 | 42 ++++++++++++++++++++++++++++++++
+ 3 files changed, 101 insertions(+), 2 deletions(-)

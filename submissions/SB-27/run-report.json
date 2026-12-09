@@ -1,0 +1,95 @@
+{
+  "run_id": "requirement-27-20261209-0610",
+  "arm": "loopforge",
+  "task_id": "SB-27",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": null,
+      "total": null
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 17,
+    "commits": 1,
+    "files_changed": 3,
+    "insertions": 101,
+    "deletions": 2,
+    "test_files_touched": 2
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "explore",
+        "min": null,
+        "tokens": null
+      },
+      {
+        "name": "setup",
+        "min": null,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": null,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": null,
+        "tokens": null
+      },
+      {
+        "name": "deliver",
+        "min": null,
+        "tokens": null
+      }
+    ],
+    "retries": 1,
+    "rework_cycles": 0,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "System Python had no pip/pytest/astroid. Bootstrapped pip from a downloaded wheel and installed test deps into user site; wrapt upgraded to 1.16.0 because astroid 2.7.3's wrapt 1.12.1 pin fails on Python 3.11. Local test environment only; not part of the patch.",
+        "min": null
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.9
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Hidden acceptance tests (FAIL_TO_PASS/PASS_TO_PASS) were not available and were not run.",
+      "Only tests/checkers/unittest_similar.py and the relevant tests/test_self.py subset were executed; the full pylint test suite was not run.",
+      "A standalone `python -m pylint` invocation has module-path import problems in this uninstalled Python 3.11/astroid 2.7.3 checkout, so CLI/help evidence uses the same in-process Run() path as the test suite."
+    ],
+    "notes": "Values are backed by commands captured in evidence/. Process phases are node-level summaries with min/tokens left null because they were not measured per phase."
+  }
+}

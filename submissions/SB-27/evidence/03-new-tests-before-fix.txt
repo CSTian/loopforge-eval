@@ -1,0 +1,110 @@
+$ python3 -m pytest tests/checkers/unittest_similar.py -q -k "min_similarity_lines"
+.FF.F                                                                    [100%]
+=================================== FAILURES ===================================
+__________ test_min_similarity_lines_zero_short_circuits_computation ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f60732b0e10>
+
+    def test_min_similarity_lines_zero_short_circuits_computation(monkeypatch) -> None:
+        sim = similar.Similar(min_lines=0)
+        for path in (SIMILAR1, SIMILAR2):
+            with open(path, encoding="utf-8") as stream:
+                sim.append_stream(path, stream)
+    
+        def fail(*args, **kwargs):
+            raise AssertionError(
+                "similarity computation must be skipped when min_lines == 0"
+            )
+    
+        monkeypatch.setattr(similar, "hash_lineset", fail)
+>       assert sim._compute_sims() == []
+
+tests/checkers/unittest_similar.py:528: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pylint/checkers/similar.py:399: in _compute_sims
+    for commonality in self._iter_sims():
+pylint/checkers/similar.py:536: in _iter_sims
+    yield from self._find_common(lineset, lineset2)
+pylint/checkers/similar.py:478: in _find_common
+    hash_to_index_1, index_to_lines_1 = hash_lineset(lineset1, self.min_lines)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<pylint.checkers.similar.LineSet object at 0x7f60732b21d0>, 0)
+kwargs = {}
+
+    def fail(*args, **kwargs):
+>       raise AssertionError(
+            "similarity computation must be skipped when min_lines == 0"
+        )
+E       AssertionError: similarity computation must be skipped when min_lines == 0
+
+tests/checkers/unittest_similar.py:523: AssertionError
+________________ test_min_similarity_lines_zero_with_empty_file ________________
+
+tmp_path = PosixPath('/workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-0/test_min_similarity_lines_zero0')
+
+    def test_min_similarity_lines_zero_with_empty_file(tmp_path) -> None:
+        empty = tmp_path / "empty.py"
+        empty.write_text("", encoding="utf-8")
+        output = StringIO()
+        with redirect_stdout(output), pytest.raises(SystemExit) as ex:
+>           similar.Run(["--duplicates=0", str(empty)])
+
+tests/checkers/unittest_similar.py:536: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pylint/checkers/similar.py:928: in Run
+    sim.run()
+pylint/checkers/similar.py:393: in run
+    self._display_sims(self._compute_sims())
+pylint/checkers/similar.py:438: in _display_sims
+    report = self._get_similarity_report(similarities)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <pylint.checkers.similar.Similar object at 0x7f60733e8050>
+similarities = []
+
+    def _get_similarity_report(
+        self, similarities: List[Tuple[int, Set[LinesChunkLimits_T]]]
+    ) -> str:
+        """Create a report from similarities"""
+        report: str = ""
+        duplicated_line_number: int = 0
+        for number, couples in similarities:
+            report += f"\n{number} similar lines in {len(couples)} files\n"
+            couples_l = sorted(couples)
+            line_set = start_line = end_line = None
+            for line_set, start_line, end_line in couples_l:
+                report += f"=={line_set.name}:[{start_line}:{end_line}]\n"
+            if line_set:
+                for line in line_set._real_lines[start_line:end_line]:
+                    report += f"   {line.rstrip()}\n" if line.rstrip() else "\n"
+            duplicated_line_number += number * (len(couples_l) - 1)
+        total_line_number: int = sum(len(lineset) for lineset in self.linesets)
+>       report += f"TOTAL lines={total_line_number} duplicates={duplicated_line_number} percent={duplicated_line_number * 100.0 / total_line_number:.2f}\n"
+E       ZeroDivisionError: float division by zero
+
+pylint/checkers/similar.py:458: ZeroDivisionError
+____________ test_min_similarity_lines_help_mentions_zero_disables _____________
+
+    def test_min_similarity_lines_help_mentions_zero_disables() -> None:
+        help_text = dict(similar.SimilarChecker.options)["min-similarity-lines"]["help"]
+>       assert "0" in help_text
+E       AssertionError: assert '0' in 'Minimum lines number of a similarity.'
+
+tests/checkers/unittest_similar.py:552: AssertionError
+=============================== warnings summary ===============================
+../.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/node_classes.py:90
+  /workspace/.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/node_classes.py:90: DeprecationWarning: The 'astroid.node_classes' module is deprecated and will be replaced by 'astroid.nodes' in astroid 3.0.0
+    warnings.warn(
+
+../.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/scoped_nodes.py:26
+  /workspace/.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/scoped_nodes.py:26: DeprecationWarning: The 'astroid.scoped_nodes' module is deprecated and will be replaced by 'astroid.nodes' in astroid 3.0.0
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=========================== short test summary info ============================
+FAILED tests/checkers/unittest_similar.py::test_min_similarity_lines_zero_short_circuits_computation
+FAILED tests/checkers/unittest_similar.py::test_min_similarity_lines_zero_with_empty_file
+FAILED tests/checkers/unittest_similar.py::test_min_similarity_lines_help_mentions_zero_disables
+3 failed, 2 passed, 17 deselected, 2 warnings in 0.07s
+EXIT:1
