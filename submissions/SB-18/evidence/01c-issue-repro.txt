@@ -1,0 +1,18 @@
+$ MPLBACKEND=Agg python3 - <<'PY'
+# Exact scale/bins/data-size shape from the issue reproduction, with get_ylim assertions.
+import numpy as np
+import matplotlib.pyplot as plt
+rng = np.random.RandomState(0)
+data = rng.randn(100000) * 1.2
+fig, ax = plt.subplots(1, 2, figsize=(20, 10))
+n_bar, _, _ = ax[0].hist(data, bins=100, density=True, histtype="bar")
+n_step, _, _ = ax[1].hist(data, bins=100, density=True, histtype="step")
+print("step dataLim.y1", ax[1].dataLim.y1, "n_step.max", n_step.max())
+print("step ylim", ax[1].get_ylim(), "bar ylim", ax[0].get_ylim())
+assert ax[1].dataLim.y1 >= n_step.max()
+assert np.allclose(ax[1].get_ylim(), ax[0].get_ylim())
+print("ISSUE_REPRO_OK")
+PY
+step dataLim.y1 0.3365813177178774 n_step.max 0.3365813177178774
+step ylim (0.0, 0.3534103836037713) bar ylim (0.0, 0.3534103836037713)
+ISSUE_REPRO_OK

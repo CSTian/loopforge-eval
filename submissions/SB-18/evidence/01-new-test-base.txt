@@ -1,0 +1,51 @@
+$ git show 493d608e39d32a67173c23a7bbc47d6bfedcef61:lib/matplotlib/axes/_base.py > lib/matplotlib/axes/_base.py
+$ MPLBACKEND=Agg python3 -m pytest lib/matplotlib/tests/test_axes_hist_autoscale.py -q
+# run on base source (fix reverted); test file kept in place
+        assert ax_bar.dataLim.y1 >= n_bar.max()
+>       assert ax_step.dataLim.y1 >= n_step.max()
+E       assert 0.00928165203924594 >= 0.45347499963173016
+E        +  where 0.00928165203924594 = Bbox([[-3.740100637951779, 0.0], [3.8016602149671153, 0.00928165203924594]]).y1
+E        +    where Bbox([[-3.740100637951779, 0.0], [3.8016602149671153, 0.00928165203924594]]) = <AxesSubplot: >.dataLim
+E        +  and   0.45347499963173016 = <built-in method max of numpy.ndarray object at 0x7f4b710648d0>()
+E        +    where <built-in method max of numpy.ndarray object at 0x7f4b710648d0> = array([0.00132595, 0.        , 0.        , 0.        , 0.00132595,\n       0.        , 0.        , 0.        , 0.003977...95, 0.00132595, 0.00132595, 0.0026519 , 0.        ,\n       0.00132595, 0.        , 0.        , 0.        , 0.00132595]).max
+
+lib/matplotlib/tests/test_axes_hist_autoscale.py:25: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+____________________ test_hist_step_density_autoscale[100] _____________________
+
+scale = 100
+
+    @pytest.mark.parametrize("scale", [1, 100])
+    def test_hist_step_density_autoscale(scale):
+        # Regression test for #24177: autoscaling a step histogram must use the
+        # complete path, not a simplified one that can drop density peaks.
+        rng = np.random.RandomState(0)
+        data = rng.randn(10000) * scale
+        fig, (ax_bar, ax_step) = plt.subplots(1, 2)
+        with mpl.rc_context({"path.simplify": True,
+                             "path.simplify_threshold": 1.0}):
+            n_bar, _, _ = ax_bar.hist(data, bins=100, density=True,
+                                      histtype="bar")
+            n_step, _, _ = ax_step.hist(data, bins=100, density=True,
+                                        histtype="step")
+        # dataLim is where the bug shows up; get_ylim() is the user-visible
+        # consequence (both must cover the true density maximum).
+        assert ax_bar.dataLim.y1 >= n_bar.max()
+>       assert ax_step.dataLim.y1 >= n_step.max()
+E       assert 1.3259502913208582e-05 >= 0.004534749996317301
+E        +  where 1.3259502913208582e-05 = Bbox([[-374.01006379517787, 0.0], [380.16602149671155, 1.3259502913208582e-05]]).y1
+E        +    where Bbox([[-374.01006379517787, 0.0], [380.16602149671155, 1.3259502913208582e-05]]) = <AxesSubplot: >.dataLim
+E        +  and   0.004534749996317301 = <built-in method max of numpy.ndarray object at 0x7f4b70f881b0>()
+E        +    where <built-in method max of numpy.ndarray object at 0x7f4b70f881b0> = array([1.32595029e-05, 0.00000000e+00, 0.00000000e+00, 0.00000000e+00,\n       1.32595029e-05, 0.00000000e+00, 0.000000...2.65190058e-05, 0.00000000e+00, 1.32595029e-05,\n       0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 1.32595029e-05]).max
+
+lib/matplotlib/tests/test_axes_hist_autoscale.py:25: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_axes_hist_autoscale.py::test_hist_step_density_autoscale[1]
+FAILED lib/matplotlib/tests/test_axes_hist_autoscale.py::test_hist_step_density_autoscale[100]
+2 failed in 0.33s
+
+$ grep -n "def test_hist_step_density_autoscale" lib/matplotlib/tests/test_axes_hist_autoscale.py
+10:def test_hist_step_density_autoscale(scale):

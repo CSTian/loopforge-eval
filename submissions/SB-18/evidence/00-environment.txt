@@ -1,0 +1,9 @@
+$ python3 -V
+Python 3.11.2
+$ PYTHONPATH=/workspace/upstream-work/lib:/tmp/sb18/sysroot/usr/lib/python3/dist-packages python3 -c "..."
+matplotlib 3.7.0.dev0 /workspace/upstream-work/lib/matplotlib/__init__.py
+numpy 1.24.2
+pytest 7.2.1
+freetype 2.6.1 local
+$ git rev-parse HEAD
+10063ad00076c532d5410de3be9f54a2ad39c68f

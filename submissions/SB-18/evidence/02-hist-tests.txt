@@ -1,0 +1,3 @@
+$ MPLBACKEND=Agg python3 -m pytest lib/matplotlib/tests/test_axes.py lib/matplotlib/tests/test_axes_hist_autoscale.py -k "hist" -q
+.ss...................ss.ss..ss.ss...ss.ss.ss.ss..........ss......s..... [100%]
+51 passed, 21 skipped, 762 deselected in 3.18s

@@ -1,0 +1,9 @@
+$ git log --oneline -2
+10063ad Fix autoscaling of step histograms with simplified paths
+493d608 Merge pull request #24144 from anntzer/ctrlps
+
+$ git show --stat --oneline HEAD
+10063ad Fix autoscaling of step histograms with simplified paths
+ lib/matplotlib/axes/_base.py                     |  6 +++++-
+ lib/matplotlib/tests/test_axes_hist_autoscale.py | 26 ++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+), 1 deletion(-)

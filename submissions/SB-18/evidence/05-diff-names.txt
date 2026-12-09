@@ -1,0 +1,8 @@
+$ git diff --name-only 493d608e39d32a67173c23a7bbc47d6bfedcef61..HEAD
+lib/matplotlib/axes/_base.py
+lib/matplotlib/tests/test_axes_hist_autoscale.py
+
+$ git diff --stat 493d608e39d32a67173c23a7bbc47d6bfedcef61..HEAD
+ lib/matplotlib/axes/_base.py                     |  6 +++++-
+ lib/matplotlib/tests/test_axes_hist_autoscale.py | 26 ++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+), 1 deletion(-)
