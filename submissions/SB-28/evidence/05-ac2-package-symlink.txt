@@ -1,0 +1,13 @@
+# 05-ac2-package-symlink
+# Command: cd /tmp/sb28-verify/pkg && PYTHONPATH=... pytest -v pkg
+
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-6.2.0.dev0, py-1.11.0, pluggy-0.13.1 -- /tmp/pytest-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/sb28-verify/pkg
+collecting ... collected 2 items
+
+pkg/link/test_mod.py::test_ok PASSED                                     [ 50%]
+pkg/real/test_mod.py::test_ok PASSED                                     [100%]
+
+============================== 2 passed in 0.01s ===============================

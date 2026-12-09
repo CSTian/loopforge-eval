@@ -1,0 +1,18 @@
+# New regression test file run against unpatched base copy /tmp/pytest-base
+# Command: cd /tmp/pytest-base && PYTHONPATH=/tmp/sb28-shim:src /tmp/pytest-venv/bin/python -m pytest testing/test_symlink_dir_collection.py -q
+# Expected: test_collect_symlink_dir[True/False] fail (link dir skipped); ignore tests pass.
+
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+________________________ test_collect_symlink_dir[True] ________________________
+
+use_pkg = True
+testdir = <Testdir local('/workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-4/test_collect_symlink_dir0')>
+
+    @pytest.mark.parametrize("use_pkg", (True, False))
+...
+============================== 1 passed in 0.00s ===============================
+=========================== short test summary info ============================
+FAILED testing/test_symlink_dir_collection.py::test_collect_symlink_dir[True]
+FAILED testing/test_symlink_dir_collection.py::test_collect_symlink_dir[False]
+2 failed, 2 passed in 0.09s

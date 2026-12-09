@@ -1,0 +1,83 @@
+diff --git a/changelog/7981.bugfix.rst b/changelog/7981.bugfix.rst
+new file mode 100644
+index 0000000..f8d60ed
+--- /dev/null
++++ b/changelog/7981.bugfix.rst
+@@ -0,0 +1 @@
++Fixed collection of symlinked directories, which were not collected since pytest 6.1.0.
+diff --git a/src/_pytest/pathlib.py b/src/_pytest/pathlib.py
+index f0bdb14..b96cba0 100644
+--- a/src/_pytest/pathlib.py
++++ b/src/_pytest/pathlib.py
+@@ -558,7 +558,7 @@ def visit(
+     entries = sorted(os.scandir(path), key=lambda entry: entry.name)
+     yield from entries
+     for entry in entries:
+-        if entry.is_dir(follow_symlinks=False) and recurse(entry):
++        if entry.is_dir() and recurse(entry):
+             yield from visit(entry.path, recurse)
+ 
+ 
+diff --git a/testing/test_symlink_dir_collection.py b/testing/test_symlink_dir_collection.py
+new file mode 100644
+index 0000000..7c246cb
+--- /dev/null
++++ b/testing/test_symlink_dir_collection.py
+@@ -0,0 +1,57 @@
++"""Regression tests for collection of symlinked directories (#7981)."""
++import pytest
++
++from _pytest.pathlib import symlink_or_skip
++
++
++@pytest.mark.parametrize("use_pkg", (True, False))
++def test_collect_symlink_dir(use_pkg, testdir):
++    """Symlinked directories are followed and collected."""
++    sub = testdir.mkdir("sub")
++    if use_pkg:
++        sub.ensure("__init__.py")
++    sub.join("test_file.py").write("def test_file(): pass")
++    symlink_or_skip(sub, testdir.tmpdir.join("symlink"))
++
++    result = testdir.runpytest("-v")
++
++    result.stdout.fnmatch_lines(
++        [
++            "sub/test_file.py::test_file PASSED*",
++            "symlink/test_file.py::test_file PASSED*",
++            "*2 passed in*",
++        ]
++    )
++    assert result.ret == 0
++
++
++def test_collect_symlink_dir_ignored(testdir):
++    """Ignored symlinked directories are not collected."""
++    sub = testdir.mkdir("sub")
++    sub.join("test_file.py").write("def test_file(): pass")
++    testdir.makeconftest("collect_ignore = ['symlink']")
++    symlink_or_skip(sub, testdir.tmpdir.join("symlink"))
++
++    result = testdir.runpytest("-v")
++
++    result.stdout.fnmatch_lines(
++        ["sub/test_file.py::test_file PASSED*", "*1 passed in*"]
++    )
++    assert "symlink/test_file.py" not in result.stdout.str()
++    assert result.ret == 0
++
++
++def test_collect_symlink_dir_norecursedirs(testdir):
++    """norecursedirs applies to symlinked directories."""
++    sub = testdir.mkdir("sub")
++    sub.join("test_file.py").write("def test_file(): pass")
++    testdir.makeini("[pytest]\nnorecursedirs = symlink\n")
++    symlink_or_skip(sub, testdir.tmpdir.join("symlink"))
++
++    result = testdir.runpytest("-v")
++
++    result.stdout.fnmatch_lines(
++        ["sub/test_file.py::test_file PASSED*", "*1 passed in*"]
++    )
++    assert "symlink/test_file.py" not in result.stdout.str()
++    assert result.ret == 0

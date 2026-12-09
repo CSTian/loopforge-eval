@@ -1,0 +1,12 @@
+# Environment limitations (recorded, not part of the patch)
+
+- Host Python is 3.11.2; pytest 6.2.dev assertion rewriter needs an AST
+  compatibility shim on Python 3.11. A local-only sitecustomize.py under
+  /tmp/sb28-shim normalized AST locations; it is NOT in patch.diff.
+- /tmp/pytest-venv contains pytest runtime deps but not pytest itself;
+  running via PYTHONPATH=src works in-process. Subprocess-based tests
+  ("python -m pytest") fail with "No module named pytest".
+- setuptools 84 in the venv no longer provides pkg_resources, so tests
+  calling monkeypatch.syspath_prepend fail with ModuleNotFoundError.
+- These 24 failures occur identically on the unpatched base copy; no new
+  failures are introduced by the fix (see evidence 11/12).

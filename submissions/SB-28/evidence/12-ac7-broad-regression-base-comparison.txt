@@ -1,0 +1,45 @@
+# AC-7 broad regression on unpatched base copy /tmp/pytest-base (same command/environment)
+
+            "-o",
+            "junit_logging=all",
+        )
+    
+        # ensure stdout/stderr were 'live printed'
+>       result.stdout.fnmatch_lines(["*@this is stdout@*"])
+E       Failed: remains unmatched: '*@this is stdout@*'
+
+/tmp/pytest-base/testing/acceptance_test.py:1265: Failed
+----------------------------- Captured stdout call -----------------------------
+running: /tmp/pytest-venv/bin/python -mpytest --basetemp=/workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-3/test_tee_stdio_captures_and_live_prints0/runpytest-0 /workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-3/test_tee_stdio_captures_and_live_prints0/test_tee_stdio_captures_and_live_prints.py --capture=tee-sys --junitxml=output.xml -o junit_logging=all
+     in: /workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-3/test_tee_stdio_captures_and_live_prints0
+----------------------------- Captured stderr call -----------------------------
+/tmp/pytest-venv/bin/python: No module named pytest
+=========================== short test summary info ============================
+FAILED testing/test_conftest.py::test_conftest_global_import - assert <ExitCo...
+FAILED testing/acceptance_test.py::TestGeneralUsage::test_config_preparse_plugin_option
+FAILED testing/acceptance_test.py::TestGeneralUsage::test_early_load_setuptools_name[True]
+FAILED testing/acceptance_test.py::TestGeneralUsage::test_early_load_setuptools_name[False]
+FAILED testing/acceptance_test.py::TestInvocationVariants::test_earlyinit - a...
+FAILED testing/acceptance_test.py::TestInvocationVariants::test_pydoc - asser...
+FAILED testing/acceptance_test.py::TestInvocationVariants::test_import_star_py_dot_test
+FAILED testing/acceptance_test.py::TestInvocationVariants::test_import_star_pytest
+FAILED testing/acceptance_test.py::TestInvocationVariants::test_double_pytestcmdline
+FAILED testing/acceptance_test.py::TestInvocationVariants::test_python_minus_m_invocation_ok
+FAILED testing/acceptance_test.py::TestInvocationVariants::test_python_pytest_package
+FAILED testing/acceptance_test.py::TestInvocationVariants::test_pyargs_importerror
+FAILED testing/acceptance_test.py::TestInvocationVariants::test_pyargs_only_imported_once
+FAILED testing/acceptance_test.py::TestInvocationVariants::test_cmdline_python_package
+FAILED testing/acceptance_test.py::TestInvocationVariants::test_cmdline_python_namespace_package
+FAILED testing/acceptance_test.py::TestInvocationVariants::test_cmdline_python_package_symlink
+FAILED testing/acceptance_test.py::test_zipimport_hook - assert <ExitCode.TES...
+FAILED testing/acceptance_test.py::test_deferred_hook_checking - ModuleNotFou...
+FAILED testing/acceptance_test.py::test_no_brokenpipeerror_message - Assertio...
+FAILED testing/test_collection.py::test_collect_pyargs_with_testpaths - Faile...
+FAILED testing/acceptance_test.py::test_fixture_values_leak - Failed: remains...
+FAILED testing/acceptance_test.py::test_frame_leak_on_failing_test - Failed: ...
+FAILED testing/acceptance_test.py::test_pdb_can_be_rewritten - Failed: remain...
+FAILED testing/acceptance_test.py::test_tee_stdio_captures_and_live_prints - ...
+24 failed, 186 passed, 1 skipped, 2 xfailed in 5.10s
+
+# Failure-set diff (base vs fixed):
+FAILURE_SETS_IDENTICAL
