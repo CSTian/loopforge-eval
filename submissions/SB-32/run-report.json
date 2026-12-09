@@ -1,0 +1,68 @@
+{
+  "run_id": "SB-32",
+  "arm": "auto-implement",
+  "task_id": "SB-32",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": false,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": { "passed": 9, "total": 10 },
+    "failure_class": "env"
+  },
+  "delivery": {
+    "wall_clock_min": null,
+    "commits": 1,
+    "files_changed": 4,
+    "insertions": 121,
+    "deletions": 2,
+    "test_files_touched": 2
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      { "name": "explore", "min": null, "tokens": null },
+      { "name": "code", "min": null, "tokens": null },
+      { "name": "test", "min": null, "tokens": null },
+      { "name": "deliver", "min": null, "tokens": null }
+    ],
+    "retries": 1,
+    "rework_cycles": 0,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "Local interpreter is Python 3.11 with no pip/py3.8; test deps installed under /tmp. Four existing autodoc tests fail identically on the unmodified base due to Python 3.11 typing differences, so the full suite cannot be green locally.",
+        "min": null
+      }
+    ]
+  },
+  "quality": { "self_confidence": 0.9 },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Official SWE-bench verification runs on Python 3.8, which was not available locally. The one-line core fix is version-independent; the inspect.py fallback only activates when get_type_hints() raises and type_aliases is non-empty, and is a no-op on Python <= 3.10.",
+      "Full autodoc regression has 4 pre-existing Python 3.11 failures; baseline comparison is stored in evidence/04-regression.txt."
+    ],
+    "notes": "Core fix: pass autodoc_type_aliases in record_typehints(). Added tests cover parameter/return aliases, the issue's types.JSONObject case, signature-mode consistency, and the no-alias path. New tests are red on base and green after the fix; patch applies cleanly to base 68aa4fb."
+  }
+}

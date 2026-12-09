@@ -1,0 +1,124 @@
+## Fixed tree: core autodoc files
+$ cd /workspace/upstream-work
+$ PYTHONPATH=/tmp/py311deps:/workspace/upstream-work PYTHONDONTWRITEBYTECODE=1 \
+  python3 -m pytest tests/test_ext_autodoc.py tests/test_ext_autodoc_configs.py -q
+exit code: 1
+--- output (tail 40) ---
+# warning: 
+
+=============================== warnings summary ===============================
+../../tmp/py311deps/docutils/utils/code_analyzer.py:12
+  /tmp/py311deps/docutils/utils/code_analyzer.py:12: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import DistributionNotFound as ResourceError
+
+sphinx/util/docutils.py:15
+  /workspace/upstream-work/sphinx/util/docutils.py:15: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+    from distutils.version import LooseVersion
+
+sphinx/util/rst.py:55
+  /workspace/upstream-work/sphinx/util/rst.py:55: DeprecationWarning: 'environmentfilter' is renamed to 'pass_environment', the old name will be removed in Jinja 3.1.
+    @environmentfilter
+
+tests/test_ext_autodoc.py::test_parse_name
+  /workspace/upstream-work/sphinx/util/images.py:12: DeprecationWarning: 'imghdr' is deprecated and slated for removal in Python 3.13
+    import imghdr
+
+tests/test_ext_autodoc.py::test_parse_name
+  /workspace/upstream-work/sphinx/jinja2glue.py:105: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    @contextfunction
+
+tests/test_ext_autodoc.py: 65 warnings
+tests/test_ext_autodoc_configs.py: 14 warnings
+  /workspace/upstream-work/sphinx/jinja2glue.py:184: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['debug'] = contextfunction(pformat)
+
+tests/test_ext_autodoc.py: 65 warnings
+tests/test_ext_autodoc_configs.py: 14 warnings
+  /workspace/upstream-work/sphinx/jinja2glue.py:186: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['accesskey'] = contextfunction(accesskey)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ext_autodoc.py::test_autodoc_special_members - AssertionErr...
+FAILED tests/test_ext_autodoc.py::test_enum_class - AssertionError: assert ['...
+FAILED tests/test_ext_autodoc.py::test_coroutine - AssertionError: assert [''...
+FAILED tests/test_ext_autodoc_configs.py::test_autodoc_typehints_signature - ...
+4 failed, 79 passed, 1 skipped, 163 warnings in 2.52s
+
+## Fixed tree: all tests/test_ext_autodoc*.py
+$ PYTHONPATH=/tmp/py311deps:/workspace/upstream-work PYTHONDONTWRITEBYTECODE=1 \
+  python3 -m pytest tests/test_ext_autodoc*.py -q
+exit code: 1
+--- output (tail 40) ---
+  /workspace/upstream-work/sphinx/util/rst.py:55: DeprecationWarning: 'environmentfilter' is renamed to 'pass_environment', the old name will be removed in Jinja 3.1.
+    @environmentfilter
+
+tests/test_ext_autodoc.py::test_parse_name
+  /workspace/upstream-work/sphinx/util/images.py:12: DeprecationWarning: 'imghdr' is deprecated and slated for removal in Python 3.13
+    import imghdr
+
+tests/test_ext_autodoc.py::test_parse_name
+  /workspace/upstream-work/sphinx/jinja2glue.py:105: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    @contextfunction
+
+tests/test_ext_autodoc.py: 65 warnings
+tests/test_ext_autodoc_autoattribute.py: 4 warnings
+tests/test_ext_autodoc_autoclass.py: 3 warnings
+tests/test_ext_autodoc_autodata.py: 4 warnings
+tests/test_ext_autodoc_autofunction.py: 10 warnings
+tests/test_ext_autodoc_configs.py: 14 warnings
+tests/test_ext_autodoc_events.py: 5 warnings
+tests/test_ext_autodoc_private_members.py: 3 warnings
+  /workspace/upstream-work/sphinx/jinja2glue.py:184: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['debug'] = contextfunction(pformat)
+
+tests/test_ext_autodoc.py: 65 warnings
+tests/test_ext_autodoc_autoattribute.py: 4 warnings
+tests/test_ext_autodoc_autoclass.py: 3 warnings
+tests/test_ext_autodoc_autodata.py: 4 warnings
+tests/test_ext_autodoc_autofunction.py: 10 warnings
+tests/test_ext_autodoc_configs.py: 14 warnings
+tests/test_ext_autodoc_events.py: 5 warnings
+tests/test_ext_autodoc_private_members.py: 3 warnings
+  /workspace/upstream-work/sphinx/jinja2glue.py:186: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['accesskey'] = contextfunction(accesskey)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ext_autodoc.py::test_autodoc_special_members - AssertionErr...
+FAILED tests/test_ext_autodoc.py::test_enum_class - AssertionError: assert ['...
+FAILED tests/test_ext_autodoc.py::test_coroutine - AssertionError: assert [''...
+FAILED tests/test_ext_autodoc_configs.py::test_autodoc_typehints_signature - ...
+4 failed, 118 passed, 1 skipped, 221 warnings in 3.01s
+
+## Baseline comparison: same commands on unmodified base + same new tests
+$ cd /tmp/sphinx-base
+$ PYTHONPATH=/tmp/py311deps:/tmp/sphinx-base PYTHONDONTWRITEBYTECODE=1 \
+  python3 -m pytest tests/test_ext_autodoc*.py -q
+exit code: 1
+--- output (tail 20) ---
+tests/test_ext_autodoc_autoattribute.py: 4 warnings
+tests/test_ext_autodoc_autoclass.py: 3 warnings
+tests/test_ext_autodoc_autodata.py: 4 warnings
+tests/test_ext_autodoc_autofunction.py: 10 warnings
+tests/test_ext_autodoc_configs.py: 14 warnings
+tests/test_ext_autodoc_events.py: 5 warnings
+tests/test_ext_autodoc_private_members.py: 3 warnings
+  /tmp/sphinx-base/sphinx/jinja2glue.py:186: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['accesskey'] = contextfunction(accesskey)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ext_autodoc.py::test_autodoc_special_members - AssertionErr...
+FAILED tests/test_ext_autodoc.py::test_enum_class - AssertionError: assert ['...
+FAILED tests/test_ext_autodoc.py::test_coroutine - AssertionError: assert [''...
+FAILED tests/test_ext_autodoc_configs.py::test_autodoc_typehints_signature - ...
+FAILED tests/test_ext_autodoc_type_aliases.py::test_autodoc_type_aliases_with_description
+FAILED tests/test_ext_autodoc_type_aliases.py::test_autodoc_type_aliases_with_description_for_issue_8459
+FAILED tests/test_ext_autodoc_type_aliases.py::test_autodoc_type_aliases_with_signature
+7 failed, 115 passed, 1 skipped, 221 warnings in 2.96s
+
+NOTE: the same 4 failures (test_autodoc_special_members, test_enum_class,
+test_coroutine, test_autodoc_typehints_signature) occur on the unmodified base.
+They are pre-existing Python 3.11 incompatibilities (e.g. Optional[Any] is
+resolved as Any by 3.11 typing), not regressions from this patch.

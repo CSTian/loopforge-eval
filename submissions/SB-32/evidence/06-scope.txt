@@ -1,0 +1,13 @@
+$ cd /workspace/upstream-work
+$ git diff --name-only 68aa4fb29e7dfe521749e1e14f750d7afabb3481..HEAD
+sphinx/ext/autodoc/typehints.py
+sphinx/util/inspect.py
+tests/roots/test-ext-autodoc/target/type_aliases.py
+tests/test_ext_autodoc_type_aliases.py
+
+$ git diff --stat 68aa4fb29e7dfe521749e1e14f750d7afabb3481..HEAD
+ sphinx/ext/autodoc/typehints.py                    |  2 +-
+ sphinx/util/inspect.py                             | 23 ++++++-
+ .../roots/test-ext-autodoc/target/type_aliases.py  | 23 +++++++
+ tests/test_ext_autodoc_type_aliases.py             | 75 ++++++++++++++++++++++
+ 4 files changed, 121 insertions(+), 2 deletions(-)
