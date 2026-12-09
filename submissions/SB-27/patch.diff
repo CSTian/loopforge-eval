@@ -1,0 +1,147 @@
+diff --git a/pylint/checkers/similar.py b/pylint/checkers/similar.py
+index c65b1c8..60bc4b2 100644
+--- a/pylint/checkers/similar.py
++++ b/pylint/checkers/similar.py
+@@ -394,6 +394,9 @@ class Similar:
+ 
+     def _compute_sims(self) -> List[Tuple[int, Set[LinesChunkLimits_T]]]:
+         """compute similarities in appended files"""
++        # A minimum of 0 lines means the duplicate-code check is disabled.
++        if self.min_lines == 0:
++            return []
+         no_duplicates: Dict[int, List[Set[LinesChunkLimits_T]]] = defaultdict(list)
+ 
+         for commonality in self._iter_sims():
+@@ -455,7 +458,12 @@ class Similar:
+                     report += f"   {line.rstrip()}\n" if line.rstrip() else "\n"
+             duplicated_line_number += number * (len(couples_l) - 1)
+         total_line_number: int = sum(len(lineset) for lineset in self.linesets)
+-        report += f"TOTAL lines={total_line_number} duplicates={duplicated_line_number} percent={duplicated_line_number * 100.0 / total_line_number:.2f}\n"
++        percent_duplicated = (
++            duplicated_line_number * 100.0 / total_line_number
++            if total_line_number
++            else 0.0
++        )
++        report += f"TOTAL lines={total_line_number} duplicates={duplicated_line_number} percent={percent_duplicated:.2f}\n"
+         return report
+ 
+     def _find_common(
+@@ -739,7 +747,7 @@ class SimilarChecker(BaseChecker, Similar, MapReduceMixin):
+                 "default": DEFAULT_MIN_SIMILARITY_LINE,
+                 "type": "int",
+                 "metavar": "<int>",
+-                "help": "Minimum lines number of a similarity.",
++                "help": "Minimum lines number of a similarity. Set to 0 to disable the check.",
+             },
+         ),
+         (
+diff --git a/tests/checkers/unittest_similar.py b/tests/checkers/unittest_similar.py
+index 4ddf202..b5cff12 100644
+--- a/tests/checkers/unittest_similar.py
++++ b/tests/checkers/unittest_similar.py
+@@ -502,3 +502,52 @@ def test_get_map_data() -> None:
+         # There doesn't seem to be a faster way of doing this, yet.
+         lines = (linespec.text for linespec in lineset_obj.stripped_lines)
+         assert tuple(expected_lines) == tuple(lines)
++
++
++def test_min_similarity_lines_zero_disables_duplicate_code() -> None:
++    output = StringIO()
++    with redirect_stdout(output), pytest.raises(SystemExit) as ex:
++        similar.Run(["--duplicates=0", SIMILAR1, SIMILAR2])
++    assert ex.value.code == 0
++    assert "similar lines" not in output.getvalue()
++    assert "TOTAL lines=62 duplicates=0 percent=0.00" in output.getvalue()
++
++
++def test_min_similarity_lines_zero_short_circuits_computation(monkeypatch) -> None:
++    sim = similar.Similar(min_lines=0)
++    for path in (SIMILAR1, SIMILAR2):
++        with open(path, encoding="utf-8") as stream:
++            sim.append_stream(path, stream)
++
++    def fail(*args, **kwargs):
++        raise AssertionError(
++            "similarity computation must be skipped when min_lines == 0"
++        )
++
++    monkeypatch.setattr(similar, "hash_lineset", fail)
++    assert sim._compute_sims() == []
++
++
++def test_min_similarity_lines_zero_with_empty_file(tmp_path) -> None:
++    empty = tmp_path / "empty.py"
++    empty.write_text("", encoding="utf-8")
++    output = StringIO()
++    with redirect_stdout(output), pytest.raises(SystemExit) as ex:
++        similar.Run(["--duplicates=0", str(empty)])
++    assert ex.value.code == 0
++    assert "TOTAL lines=0 duplicates=0 percent=0.00" in output.getvalue()
++
++
++def test_min_similarity_lines_positive_still_reports_duplicate_code() -> None:
++    output = StringIO()
++    with redirect_stdout(output), pytest.raises(SystemExit) as ex:
++        similar.Run(["--duplicates=4", SIMILAR1, SIMILAR2])
++    assert ex.value.code == 0
++    assert "similar lines in 2 files" in output.getvalue()
++    assert "duplicates=0" not in output.getvalue()
++
++
++def test_min_similarity_lines_help_mentions_zero_disables() -> None:
++    help_text = dict(similar.SimilarChecker.options)["min-similarity-lines"]["help"]
++    assert "0" in help_text
++    assert "disable" in help_text
+diff --git a/tests/test_self.py b/tests/test_self.py
+index 9c04441..8070b50 100644
+--- a/tests/test_self.py
++++ b/tests/test_self.py
+@@ -1112,6 +1112,48 @@ class TestRunTC:
+             expected_output=expected_output,
+         )
+ 
++    def test_duplicate_code_disabled_by_min_similarity_lines_zero(self) -> None:
++        path = join(HERE, "regrtest_data", "duplicate_data_raw_strings")
++        for extra in (
++            ["--min-similarity-lines=0"],
++            ["--min-similarity-lines=0", "--jobs=2"],
++        ):
++            out = StringIO()
++            self._runtest(
++                [path, "--disable=all", "--enable=duplicate-code"] + extra,
++                code=0,
++                out=out,
++            )
++            assert "Similar lines in 2 files" not in out.getvalue()
++
++    def test_duplicate_code_disabled_by_rcfile_min_similarity_lines_zero(
++        self, tmpdir: LocalPath
++    ) -> None:
++        rcfile = tmpdir / "pylintrc"
++        rcfile.write("[SIMILARITIES]\nmin-similarity-lines=0\n")
++        path = join(HERE, "regrtest_data", "duplicate_data_raw_strings")
++        for extra in ([], ["--jobs=2"]):
++            out = StringIO()
++            self._runtest(
++                [path, f"--rcfile={rcfile}", "--disable=all", "--enable=duplicate-code"]
++                + extra,
++                code=0,
++                out=out,
++            )
++            assert "Similar lines in 2 files" not in out.getvalue()
++
++    def test_duplicate_code_positive_min_similarity_lines_still_reports(self) -> None:
++        path = join(HERE, "regrtest_data", "duplicate_data_raw_strings")
++        self._test_output(
++            [
++                path,
++                "--disable=all",
++                "--enable=duplicate-code",
++                "--min-similarity-lines=4",
++            ],
++            expected_output="Similar lines in 2 files",
++        )
++
+     def test_regression_parallel_mode_without_filepath(self) -> None:
+         # Test that parallel mode properly passes filepath
+         # https://github.com/PyCQA/pylint/issues/3564

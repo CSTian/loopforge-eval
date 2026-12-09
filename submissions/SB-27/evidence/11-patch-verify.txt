@@ -1,0 +1,18 @@
+$ git worktree add --detach /tmp/sb27-verify 40cc2ffd7887959157aaf469e09585ec2be7f528
+$ git -C /tmp/sb27-verify apply /workspace/loopforge-eval/submissions/SB-27/patch.diff
+$ python3 -m pytest tests/checkers/unittest_similar.py -q
+apply EXIT:0
+......................                                                   [100%]
+=============================== warnings summary ===============================
+../../workspace/.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/node_classes.py:90
+  /workspace/.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/node_classes.py:90: DeprecationWarning: The 'astroid.node_classes' module is deprecated and will be replaced by 'astroid.nodes' in astroid 3.0.0
+    warnings.warn(
+
+../../workspace/.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/scoped_nodes.py:26
+  /workspace/.agentflow/private-home/dsh-gbd-auto-implement/.local/lib/python3.11/site-packages/astroid/scoped_nodes.py:26: DeprecationWarning: The 'astroid.scoped_nodes' module is deprecated and will be replaced by 'astroid.nodes' in astroid 3.0.0
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+22 passed, 2 warnings in 0.04s
+pytest EXIT:0
+worktree remove EXIT:0

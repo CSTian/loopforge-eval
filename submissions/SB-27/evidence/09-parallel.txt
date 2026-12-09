@@ -1,0 +1,10 @@
+$ PYTHONPATH=. python3 /tmp/manual_sb27_parallel.py
+args=['--min-similarity-lines=0']
+  exit=0 similar_lines=False traceback=False
+args=['--min-similarity-lines=0', '--jobs=2']
+  exit=0 similar_lines=False traceback=False
+args=['--min-similarity-lines=4']
+  exit=8 similar_lines=True traceback=False
+args=['--min-similarity-lines=4', '--jobs=2']
+  exit=8 similar_lines=True traceback=False
+EXIT:0

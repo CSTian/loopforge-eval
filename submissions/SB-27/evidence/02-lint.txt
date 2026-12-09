@@ -1,0 +1,2 @@
+$ python3 -m compileall -q pylint/checkers/similar.py tests/checkers/unittest_similar.py tests/test_self.py
+EXIT:0

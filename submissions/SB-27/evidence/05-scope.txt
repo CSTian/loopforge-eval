@@ -1,0 +1,5 @@
+$ git diff --name-only 40cc2ffd..HEAD
+pylint/checkers/similar.py
+tests/checkers/unittest_similar.py
+tests/test_self.py
+EXIT:0

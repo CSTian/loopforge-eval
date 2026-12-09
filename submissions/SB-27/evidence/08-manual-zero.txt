@@ -1,0 +1,22 @@
+$ PYTHONPATH=. python3 /tmp/manual_sb27.py
+=== similar.Run --duplicates=0 (non-empty) ===
+exit: 0
+TOTAL lines=62 duplicates=0 percent=0.00
+=== similar.Run --duplicates=0 (empty file) ===
+exit: 0
+TOTAL lines=0 duplicates=0 percent=0.00
+=== similar.Run --duplicates=4 (positive control) ===
+exit: 0
+5 similar lines in 2 files
+=== pylint ['--min-similarity-lines=0'] ===
+exit: 0
+has Similar lines: False
+has traceback: False
+=== pylint ['--min-similarity-lines=0', '--jobs=2'] ===
+exit: 0
+has Similar lines: False
+has traceback: False
+=== pylint --min-similarity-lines=4 (positive control) ===
+exit: 8
+has Similar lines: True
+EXIT:0
