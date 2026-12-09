@@ -1,0 +1,11 @@
+Testing against Django installed in '/workspace/upstream-work/django' with up to 176 processes
+Importing application staticfiles_tests
+Found 1 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_import_loop (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_import_loop) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.020s
+
+OK

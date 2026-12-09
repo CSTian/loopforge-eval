@@ -1,0 +1,10 @@
+Creating test database for alias 'default'...
+Testing against Django installed in '/workspace/upstream-work/django'
+Found 157 test(s).
+System check identified no issues (0 silenced).
+.............................................................................................................................................................
+----------------------------------------------------------------------
+Ran 157 tests in 1.642s
+
+OK
+Destroying test database for alias 'default'...

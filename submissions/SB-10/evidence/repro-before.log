@@ -1,0 +1,37 @@
+Testing against Django installed in '/workspace/upstream-work/django' with up to 176 processes
+Importing application staticfiles_tests
+Found 1 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_zero_passes_collectstatic (staticfiles_tests.test_sb10_probe.TestZeroPassProbe.test_zero_passes_collectstatic) ... ERROR
+
+======================================================================
+ERROR: test_zero_passes_collectstatic (staticfiles_tests.test_sb10_probe.TestZeroPassProbe.test_zero_passes_collectstatic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/upstream-work/tests/staticfiles_tests/cases.py", line 73, in setUp
+    self.run_collectstatic()
+  File "/workspace/upstream-work/tests/staticfiles_tests/cases.py", line 85, in run_collectstatic
+    call_command('collectstatic', interactive=False, verbosity=verbosity,
+  File "/workspace/upstream-work/django/core/management/__init__.py", line 181, in call_command
+    return command.execute(*args, **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/django/core/management/base.py", line 398, in execute
+    output = self.handle(*args, **options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/django/contrib/staticfiles/management/commands/collectstatic.py", line 187, in handle
+    collected = self.collect()
+                ^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/django/contrib/staticfiles/management/commands/collectstatic.py", line 128, in collect
+    for original_path, processed_path, processed in processor:
+  File "/workspace/upstream-work/django/contrib/staticfiles/storage.py", line 431, in post_process
+    yield from super().post_process(*args, **kwargs)
+  File "/workspace/upstream-work/django/contrib/staticfiles/storage.py", line 274, in post_process
+    if substitutions:
+       ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'substitutions' where it is not associated with a value
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (errors=1)
