@@ -1,0 +1,18 @@
+# New regression test file run against unpatched base copy /tmp/pytest-base
+# Command: cd /tmp/pytest-base && PYTHONPATH=/tmp/sb28-shim:src /tmp/pytest-venv/bin/python -m pytest testing/test_symlink_dir_collection.py -q
+# Expected: test_collect_symlink_dir[True/False] fail (link dir skipped); ignore tests pass.
+
+FF..                                                                     [100%]
+
+# Key excerpt from the [True] failure; the [False] failure is identical in shape:
+E       Failed: nomatch: 'sub/test_file.py::test_file PASSED*'
+E           and: 'collecting ... collected 1 item'
+E       fnmatch: 'sub/test_file.py::test_file PASSED*'
+E          with: 'sub/test_file.py::test_file PASSED                                       [100%]'
+E       nomatch: 'symlink/test_file.py::test_file PASSED*'
+E       remains unmatched: 'symlink/test_file.py::test_file PASSED*'
+
+# Summary:
+FAILED testing/test_symlink_dir_collection.py::test_collect_symlink_dir[True]
+FAILED testing/test_symlink_dir_collection.py::test_collect_symlink_dir[False]
+2 failed, 2 passed in 0.09s

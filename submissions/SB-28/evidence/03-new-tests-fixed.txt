@@ -1,0 +1,5 @@
+# New regression tests after fix
+# Command: cd /workspace/upstream-work && PYTHONPATH=/tmp/sb28-shim:src /tmp/pytest-venv/bin/python -m pytest testing/test_symlink_dir_collection.py -q
+
+....                                                                     [100%]
+4 passed in 0.07s

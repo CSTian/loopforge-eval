@@ -1,0 +1,17 @@
+# AC-7: existing symlink-related tests (fixed tree, verbose)
+# Command: cd /workspace/upstream-work && PYTHONPATH=/tmp/sb28-shim:src /tmp/pytest-venv/bin/python -m pytest testing/test_collection.py testing/test_conftest.py -k symlink -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-6.2.0.dev0, py-1.11.0, pluggy-0.13.1 -- /tmp/pytest-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/upstream-work, configfile: pyproject.toml
+collecting ... collected 132 items / 126 deselected / 6 selected
+
+testing/test_collection.py::test_collect_symlink_file_arg PASSED         [ 16%]
+testing/test_collection.py::test_collect_symlink_out_of_tree PASSED      [ 33%]
+testing/test_collection.py::test_collect_sub_with_symlinks[True] PASSED  [ 50%]
+testing/test_collection.py::test_collect_sub_with_symlinks[False] PASSED [ 66%]
+testing/test_conftest.py::test_conftest_symlink PASSED                   [ 83%]
+testing/test_conftest.py::test_conftest_symlink_files PASSED             [100%]
+
+====================== 6 passed, 126 deselected in 0.38s =======================

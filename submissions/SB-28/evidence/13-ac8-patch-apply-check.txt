@@ -1,0 +1,18 @@
+# AC-8 patch form and clean application on base
+# Command: git -C /workspace/upstream-work diff a7e38c5c61928033a2dc1915cbee8caa8544a4d0..HEAD > patch.diff
+
+$ git diff --name-only a7e38c5..HEAD
+changelog/7981.bugfix.rst
+src/_pytest/pathlib.py
+testing/test_symlink_dir_collection.py
+
+$ git diff --shortstat a7e38c5..HEAD
+ 3 files changed, 59 insertions(+), 1 deletion(-)
+
+# Clean base worktree /tmp/sb28-applycheck at a7e38c5
+$ git apply --check patch.diff && git apply patch.diff
+APPLY_CHECK_OK
+
+$ pytest testing/test_symlink_dir_collection.py -q (in patched clean worktree)
+....                                                                     [100%]
+4 passed in 0.07s
