@@ -1,0 +1,5 @@
+$ MPLBACKEND=agg python checks/ac1.py
+gid in svg: True
+groups with id My_label: 1
+AC-1 PASS
+exit code: 0

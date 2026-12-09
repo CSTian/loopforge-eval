@@ -1,0 +1,74 @@
+{
+  "run_id": "SB-19-feature-requirement-19-20261209-0610",
+  "arm": "loopforge",
+  "task_id": "SB-19",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": null,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": 8,
+      "total": 8
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 49,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 25,
+    "deletions": 0,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {"name": "explore", "min": null, "tokens": null},
+      {"name": "plan", "min": null, "tokens": null},
+      {"name": "setup", "min": null, "tokens": null},
+      {"name": "code", "min": null, "tokens": null},
+      {"name": "test", "min": null, "tokens": null},
+      {"name": "deliver", "min": null, "tokens": null}
+    ],
+    "retries": 4,
+    "rework_cycles": 0,
+    "blockers": [
+      {"type": "contract", "desc": "tasks/SB-19/task-brief.md is absent from the loopforge-eval baseline (only SB-01..SB-05 exist); work followed the platform node instructions, public issue #20044 and the base-commit source.", "min": null},
+      {"type": "env", "desc": "Container had no pip/numpy/pytest or Python headers; bootstrapped a venv via get-pip, installed wheels from the Aliyun mirror, extracted Debian libpython3.11-dev headers and installed the checkout editable.", "min": null}
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.9
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Hidden FAIL_TO_PASS/PASS_TO_PASS test names are unknown; the fix is behavioural (renderer group with gid=get_gid()) and only adds one <g> per drawn AnnotationBbox.",
+      "No lint/type-check command was run, so lint_pass is null.",
+      "Ghostscript/Inkscape and image baseline tooling are unavailable, so some AC-6 tests are skipped per repository markers.",
+      "Test environment uses numpy 1.23.5 / pyparsing 3.0.9 pinned for this matplotlib revision; results could differ under another dependency set."
+    ],
+    "notes": "Patch generated from the committed diff base..HEAD; upstream-work is clean and the checkouts were not committed into loopforge-eval. wall_clock_min is an approximate node wall-clock observation, not platform metering."
+  }
+}

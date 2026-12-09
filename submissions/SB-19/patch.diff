@@ -1,0 +1,54 @@
+diff --git a/lib/matplotlib/offsetbox.py b/lib/matplotlib/offsetbox.py
+index efa34dd..00960be 100644
+--- a/lib/matplotlib/offsetbox.py
++++ b/lib/matplotlib/offsetbox.py
+@@ -1452,6 +1452,7 @@ or callable, default: value of *xycoords*
+             self._renderer = renderer
+         if not self.get_visible() or not self._check_xy(renderer):
+             return
++        renderer.open_group('annotation_bbox', gid=self.get_gid())
+         self.update_positions(renderer)
+         if self.arrow_patch is not None:
+             if self.arrow_patch.figure is None and self.figure is not None:
+@@ -1459,6 +1460,7 @@ or callable, default: value of *xycoords*
+             self.arrow_patch.draw(renderer)
+         self.patch.draw(renderer)
+         self.offsetbox.draw(renderer)
++        renderer.close_group('annotation_bbox')
+         self.stale = False
+ 
+ 
+diff --git a/lib/matplotlib/tests/test_backend_svg.py b/lib/matplotlib/tests/test_backend_svg.py
+index 7838390..8bbb940 100644
+--- a/lib/matplotlib/tests/test_backend_svg.py
++++ b/lib/matplotlib/tests/test_backend_svg.py
+@@ -298,6 +298,29 @@ def test_gid():
+             assert gid in buf
+ 
+ 
++def test_gid_annotation_bbox():
++    """AnnotationBbox gid is emitted as the SVG group id."""
++    from matplotlib.offsetbox import AnnotationBbox, OffsetImage
++
++    fig, ax = plt.subplots()
++    imagebox = OffsetImage(np.ones((4, 4, 3)), zoom=2)
++    ab = AnnotationBbox(imagebox, (0.5, 0.5))
++    ab.set_gid("My_label")
++    ax.add_artist(ab)
++
++    with BytesIO() as fd:
++        fig.savefig(fd, format="svg")
++        svg = fd.getvalue().decode("utf-8")
++
++    assert 'id="My_label"' in svg
++    ns = "{http://www.w3.org/2000/svg}"
++    tree = xml.etree.ElementTree.fromstring(svg)
++    groups = tree.findall(f".//{ns}g[@id='My_label']")
++    assert len(groups) == 1
++    assert len(groups[0]) > 0
++    assert 'id="None"' not in svg
++
++
+ def test_savefig_tight():
+     # Check that the draw-disabled renderer correctly disables open/close_group
+     # as well.

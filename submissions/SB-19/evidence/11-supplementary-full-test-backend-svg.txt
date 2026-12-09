@@ -1,0 +1,4 @@
+$ MPLBACKEND=agg python -m pytest lib/matplotlib/tests/test_backend_svg.py -q
+.s.ss.ss.ss.ssss.s..........ss..........ssssssssss                       [100%]
+26 passed, 24 skipped in 2.13s
+exit code: 0

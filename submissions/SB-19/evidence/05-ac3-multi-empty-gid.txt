@@ -1,0 +1,4 @@
+$ MPLBACKEND=agg python checks/ac3.py
+groups with id gid_a: 1
+AC-3 PASS
+exit code: 0
