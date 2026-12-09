@@ -1,0 +1,73 @@
+# Environment and toolchain (observed)
+
+Run started: 2026-12-09T07:06:28Z (UTC)
+Workspace: /workspace
+Upstream fix commit: f6d448772ee787dd4910a5d9e7f241104b7d6d37
+
+```
+$ python3 --version
+Python 3.11.2
+
+$ command -v pip pytest
+(none on system Python)
+
+$ python3 -m pip --version
+/usr/bin/python3: No module named pip
+
+$ python3 -m ensurepip --version
+/usr/bin/python3: No module named ensurepip
+
+# isolated venv created with: python3 -m venv --without-pip .tmp-sb33/venv
+# pip bootstrapped from https://bootstrap.pypa.io/get-pip.py (pip 26.3)
+
+$ .tmp-sb33/venv/bin/python -V
+Python 3.11.2
+
+$ .tmp-sb33/venv/bin/pip list --format=freeze
+Babel==2.9.1
+Jinja2==3.0.3
+MarkupSafe==2.0.1
+Pygments==2.10.0
+Sphinx==3.5.0.dev20261209
+alabaster==0.7.12
+certifi==2026.11.20
+charset-normalizer==3.5.3
+docutils==0.16
+html5lib==1.1
+idna==3.21
+imagesize==1.4.1
+iniconfig==2.3.1
+packaging==26.4
+pip==26.3
+pluggy==1.7.0
+pytest==7.4.4
+pytz==2026.6
+requests==2.31.0
+setuptools==69.5.1
+six==1.17.0
+snowballstemmer==2.2.0
+sphinxcontrib-applehelp==1.0.2
+sphinxcontrib-devhelp==1.0.2
+sphinxcontrib-htmlhelp==1.0.3
+sphinxcontrib-jsmath==1.0.1
+sphinxcontrib-qthelp==1.0.3
+sphinxcontrib-serializinghtml==1.1.4
+urllib3==2.8.0
+webencodings==0.6.1
+wheel==0.48.0
+```
+
+## Environment workaround
+
+The harness exports `GIT_CONFIG_COUNT=2` together with `GIT_CONFIG_VALUE_0/1` but WITHOUT the required `GIT_CONFIG_KEY_0/1`, so every git invocation failed with:
+
+```
+error: missing config key GIT_CONFIG_KEY_0
+fatal: unable to parse command-line config
+```
+
+For local git operations we used a wrapper (`/workspace/.tmp-sb33/bin/git`) that unsets `GIT_CONFIG_PARAMETERS GIT_CONFIG_COUNT GIT_CONFIG_KEY_* GIT_CONFIG_VALUE_*` and then execs `/usr/bin/git`. This does not change repository contents.
+
+## Dependency pinning rationale
+
+Sphinx 3.5.0-dev predates Jinja2 3.1 (uses removed `environmentfilter`/`contextfunction`), and MarkupSafe 2.1 removed `soft_unicode` required by Jinja2 3.0.x; docutils was pinned to 0.16 (contemporary release) and setuptools downgraded to 69.5.1 because setuptools 84 no longer ships `pkg_resources`, which Sphinx 3.5 imports.

@@ -1,0 +1,299 @@
+{
+  "run_id": "SB-33",
+  "task_id": "SB-33",
+  "instance_id": "sphinx-doc__sphinx-8595",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "b19bce971e82f2497d67fdacdeca8db08ae0ba56",
+  "fix_commit": "f6d448772ee787dd4910a5d9e7f241104b7d6d37",
+  "patch_file": "submissions/SB-33/patch.diff",
+  "patch_sha256": "69901acd3f16f334272748e77da294bdf3c8036c87a2382d310ca78a65e17942",
+  "patch_files": [
+    "CHANGES",
+    "sphinx/ext/autodoc/__init__.py"
+  ],
+  "patch_apply_check": true,
+  "fail_to_pass": null,
+  "pass_to_pass": null,
+  "test_id_source": "Hidden acceptance tests were not read, listed or inferred. The local equivalent of FAIL_TO_PASS is the behavior-level repro assertion recorded under results.acceptance (AC-1/AC-2); PASS_TO_PASS evidence is the existing tests/test_ext_autodoc.py run.",
+  "tests_run": [
+    {
+      "name": "V0-static-checks",
+      "command": "python3 -m py_compile upstream-work/sphinx/ext/autodoc/__init__.py; git -C upstream-work diff --check b19bce971e82f2497d67fdacdeca8db08ae0ba56..HEAD",
+      "exit_code": 0,
+      "result": "pass",
+      "evidence": "evidence/02-static-checks.txt"
+    },
+    {
+      "name": "repro-base-before-fix",
+      "command": "PYTHONPATH=.tmp-sb33/base-work .tmp-sb33/venv/bin/python -m sphinx -b text -q submissions/SB-33/evidence/repro .tmp-sb33/rebuild-base",
+      "exit_code": 0,
+      "result": "bug_reproduced",
+      "detail": "empty __all__ (list and tuple) modules emit foo/bar/baz member directives on base commit",
+      "evidence": "evidence/03-fail-to-pass.txt"
+    },
+    {
+      "name": "repro-patched-after-fix",
+      "command": "PYTHONPATH=.tmp-sb33/apply-work .tmp-sb33/venv/bin/python -m sphinx -b text -q submissions/SB-33/evidence/repro .tmp-sb33/rebuild-patched",
+      "exit_code": 0,
+      "result": "pass",
+      "detail": "empty __all__ (list and tuple) modules emit no member directives; missing/non-empty/ignore/invalid/explicit branches unchanged",
+      "evidence": "evidence/03-fail-to-pass.txt"
+    },
+    {
+      "name": "repro-assert-base",
+      "command": ".tmp-sb33/venv/bin/python submissions/SB-33/evidence/repro_assert.py .tmp-sb33/rebuild-base/index.txt .tmp-sb33/rebuild-base.log",
+      "exit_code": 1,
+      "result": "fail_as_expected",
+      "evidence": "evidence/03-fail-to-pass.txt"
+    },
+    {
+      "name": "repro-assert-patched",
+      "command": ".tmp-sb33/venv/bin/python submissions/SB-33/evidence/repro_assert.py .tmp-sb33/rebuild-patched/index.txt .tmp-sb33/rebuild-patched.log",
+      "exit_code": 0,
+      "result": "pass",
+      "detail": "all 8 behavioral sections and invalid-__all__ warnings asserted",
+      "evidence": "evidence/03-fail-to-pass.txt"
+    },
+    {
+      "name": "pytest-test_ext_autodoc",
+      "command": ".tmp-sb33/venv/bin/python -m pytest tests/test_ext_autodoc.py -q -rs",
+      "exit_code": 1,
+      "result": "partial_environment_failures",
+      "counts": {
+        "passed": 64,
+        "failed": 3,
+        "skipped": 1,
+        "deselected": 0
+      },
+      "failed_tests": [
+        "tests/test_ext_autodoc.py::test_enum_class",
+        "tests/test_ext_autodoc.py::test_coroutine",
+        "tests/test_ext_autodoc.py::test_autodoc_TypeVar"
+      ],
+      "skipped_tests": [
+        "tests/test_ext_autodoc.py::test_cython (cython is not installed)"
+      ],
+      "baseline_comparison": "The same 3 failures and 1 skip occur on pristine base source in the same environment (evidence/04-regression-tests.txt); therefore they are pre-existing Python 3.11/dependency incompatibilities, not patch regressions.",
+      "evidence": "evidence/04-regression-tests.txt"
+    },
+    {
+      "name": "pytest-targeted-module-all",
+      "command": ".tmp-sb33/venv/bin/python -m pytest tests/test_ext_autodoc.py -q -k 'ignore_module_all or member_order'",
+      "exit_code": 0,
+      "result": "pass",
+      "counts": {
+        "passed": 3,
+        "deselected": 65
+      },
+      "evidence": "evidence/04-regression-tests.txt"
+    },
+    {
+      "name": "pytest-test_util_inspect",
+      "command": ".tmp-sb33/venv/bin/python -m pytest tests/test_util_inspect.py -q",
+      "exit_code": 1,
+      "result": "partial_environment_failures",
+      "counts": {
+        "passed": 36,
+        "failed": 1
+      },
+      "failed_tests": [
+        "tests/test_util_inspect.py::test_signature_annotations"
+      ],
+      "baseline_comparison": "Identical single failure on pristine base (Python 3.11 typing repr); sphinx.util.inspect.getall() is not modified.",
+      "evidence": "evidence/04-regression-tests.txt"
+    },
+    {
+      "name": "patch-apply-check",
+      "command": "cd .tmp-sb33/base-work && git apply --check submissions/SB-33/patch.diff",
+      "exit_code": 0,
+      "result": "pass",
+      "evidence": "evidence/05-patch-apply.txt"
+    },
+    {
+      "name": "patch-completeness",
+      "command": "git archive b19bce97 | tar -x -C .tmp-sb33/apply-work; git apply submissions/SB-33/patch.diff; diff against upstream-work; text build of submissions/SB-33/evidence/repro + repro_assert.py",
+      "exit_code": 0,
+      "result": "pass",
+      "detail": "Patch applied to a pristine base reconstructs the fixed files byte-for-byte and passes the same 8-section behavior assertions.",
+      "evidence": "evidence/06-patch-completeness.txt"
+    }
+  ],
+  "results": {
+    "acceptance": [
+      {
+        "id": "AC-1",
+        "requirement": "FR-1 empty list __all__ emits no members",
+        "status": "pass",
+        "evidence": "evidence/03-fail-to-pass.txt"
+      },
+      {
+        "id": "AC-2",
+        "requirement": "FR-1 empty tuple __all__ emits no members",
+        "status": "pass",
+        "evidence": "evidence/03-fail-to-pass.txt"
+      },
+      {
+        "id": "AC-3",
+        "requirement": "FR-2 missing __all__ behavior unchanged",
+        "status": "pass",
+        "evidence": "evidence/03-fail-to-pass.txt"
+      },
+      {
+        "id": "AC-4",
+        "requirement": "FR-3 non-empty __all__ behavior unchanged (only listed names; bysource covered by existing tests)",
+        "status": "pass",
+        "evidence": "evidence/03-fail-to-pass.txt, evidence/04-regression-tests.txt"
+      },
+      {
+        "id": "AC-5",
+        "requirement": "FR-4 :ignore-module-all: still emits all public members",
+        "status": "pass",
+        "evidence": "evidence/03-fail-to-pass.txt"
+      },
+      {
+        "id": "AC-6",
+        "requirement": "FR-5 invalid __all__ warns and falls back to all members without crashing",
+        "status": "pass",
+        "evidence": "evidence/03-fail-to-pass.txt"
+      },
+      {
+        "id": "AC-7",
+        "requirement": "FR-8 existing autodoc tests show no patch-induced regression",
+        "status": "pass_with_env_caveat",
+        "detail": "64 passed; 3 failures identical on pristine base under Python 3.11",
+        "evidence": "evidence/04-regression-tests.txt"
+      },
+      {
+        "id": "AC-8",
+        "requirement": "FR-8/FR-9 patch applies cleanly, only source+CHANGES, no tests touched",
+        "status": "pass",
+        "evidence": "evidence/05-patch-apply.txt"
+      }
+    ],
+    "fr7_explicit_members": {
+      "status": "pass",
+      "detail": "automodule :members: foo with __all__=[] still documents foo",
+      "evidence": "evidence/03-fail-to-pass.txt"
+    },
+    "fr6_no_new_warning": {
+      "status": "pass",
+      "detail": "build log contains exactly the two pre-existing invalid-__all__ warnings and none for empty __all__",
+      "evidence": "evidence/03-fail-to-pass.txt"
+    }
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "python": "3.11.2",
+    "python_supported_by_sphinx_3_5": false,
+    "venv": ".tmp-sb33/venv (isolated, pip bootstrapped from get-pip.py)",
+    "pytest": "7.4.4",
+    "sphinx": "3.5.0.dev20261209 (editable install of upstream-work)",
+    "pinned_dependencies": {
+      "Jinja2": "3.0.3",
+      "MarkupSafe": "2.0.1",
+      "docutils": "0.16",
+      "Pygments": "2.10.0",
+      "babel": "2.9.1",
+      "setuptools": "69.5.1"
+    },
+    "limitations": [
+      "No pip/pytest/Sphinx on the system Python; isolated venv was bootstrapped over the network.",
+      "Only Python 3.11 is available; Sphinx 3.5.0-dev officially targets Python 3.5-3.9. Three existing autodoc tests and one util-inspect test fail identically on pristine base, confirming they are environment incompatibilities rather than regressions.",
+      "Cython is not installed, so tests/test_ext_autodoc.py::test_cython is skipped.",
+      "Harness git config is malformed (GIT_CONFIG_COUNT=2 with missing GIT_CONFIG_KEY_0/1); a wrapper unsetting GIT_CONFIG_* was used for local git commands. Repository contents were not affected."
+    ]
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "wall_clock_min": 34,
+    "estimated": true,
+    "source": "observed timestamps; token metering not exposed"
+  },
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": false,
+      "target_behavior_verified": true,
+      "new_tests": false,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "patch_applies": true
+    },
+    "acceptance": {
+      "passed": 8,
+      "total": 8,
+      "with_env_caveat": 1
+    },
+    "failure_class": "env",
+    "notes": "Target behavior passes and the patch applies cleanly. The only failing existing tests (3 in test_ext_autodoc.py, 1 in test_util_inspect.py) fail identically on pristine base under Python 3.11; no tests/ files were modified."
+  },
+  "delivery": {
+    "wall_clock_min": 34,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 2,
+    "deletions": 1,
+    "test_files_touched": 0
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "explore",
+        "min": null
+      },
+      {
+        "name": "setup",
+        "min": null
+      },
+      {
+        "name": "code",
+        "min": null
+      },
+      {
+        "name": "test",
+        "min": null
+      },
+      {
+        "name": "deliver",
+        "min": null
+      }
+    ],
+    "retries": 2,
+    "rework_cycles": 0,
+    "rework_notes": "No code rework; two environment retries (pip/setuptools bootstrap and pinned dependency selection).",
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "Harness git config is malformed (GIT_CONFIG_COUNT=2 without GIT_CONFIG_KEY_0/1); a local wrapper unsetting GIT_CONFIG_* was used.",
+        "min": null
+      },
+      {
+        "type": "env",
+        "desc": "Only Python 3.11 available while Sphinx 3.5 targets 3.5-3.9; 3 autodoc failures and 1 util-inspect failure reproduce identically on pristine base.",
+        "min": null
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.95
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Hidden tests may assert exact rendered output; the fix is deliberately behavior-level and limited to the empty-__all__ branch.",
+      "Runtime verification was performed only on Python 3.11; official harness uses a Sphinx-supported Python where the pre-existing failures should not occur."
+    ],
+    "notes": "implementation.md is at the workspace root; code fix and evidence are in loopforge-eval/submissions/SB-33."
+  }
+}

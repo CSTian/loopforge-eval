@@ -1,0 +1,26 @@
+# V7b - patch completeness: apply patch.diff to a pristine base and re-run behavior test
+
+```
+$ mkdir .tmp-sb33/apply-work && git -C upstream-work archive b19bce97 | tar -x -C .tmp-sb33/apply-work
+$ cd .tmp-sb33/apply-work
+$ git apply --check submissions/SB-33/patch.diff
+exit=0
+$ git apply submissions/SB-33/patch.diff
+exit=0
+
+$ diff -q CHANGES /workspace/upstream-work/CHANGES
+exit=0
+$ diff -q sphinx/ext/autodoc/__init__.py /workspace/upstream-work/sphinx/ext/autodoc/__init__.py
+exit=0
+$ python3 -m py_compile sphinx/ext/autodoc/__init__.py
+exit=0
+
+$ PYTHONPATH=.tmp-sb33/apply-work .tmp-sb33/venv/bin/python -m sphinx -b text -q submissions/SB-33/evidence/repro .tmp-sb33/rebuild-patched
+exit=0
+$ .tmp-sb33/venv/bin/python submissions/SB-33/evidence/repro_assert.py .tmp-sb33/rebuild-patched/index.txt .tmp-sb33/rebuild-patched.log
+PASS: all SB-33 expectations met (8 sections checked)
+exit=0
+```
+
+The patch alone (without any other working-tree change) reconstructs the fixed files byte-for-byte
+and passes the same behavior assertions.
