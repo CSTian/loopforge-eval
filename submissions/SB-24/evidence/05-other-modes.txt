@@ -1,0 +1,8 @@
+$ pwd
+/workspace/upstream-work
+$ PYTHONPATH=/workspace/upstream-work /tmp/xarray-venv/bin/python /workspace/loopforge-eval/submissions/SB-24/evidence/check_other_modes.py
+PASS: A5/A6 drop/no_conflicts/identical, conflicts, empty attrs, concat
+  unioned.attrs = {'a': 'b', 'c': 'd', 'k': 'v'}
+  empty.attrs = {'k': 'v'}
+  concatenated.attrs = {'a': 'd'}
+exit=0

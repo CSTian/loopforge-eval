@@ -1,0 +1,8 @@
+$ pwd
+/workspace/upstream-work
+$ PYTHONPATH=/workspace/upstream-work /tmp/xarray-venv/bin/python /workspace/loopforge-eval/submissions/SB-24/evidence/repro_issue_4627.py
+PASS: A1/A2 attrs values preserved and isolated from all inputs
+  input1.attrs = {'a': 'b'}
+  input2.attrs = {'a': 'c'}
+  result.attrs = {'a': 'd'}
+exit=0

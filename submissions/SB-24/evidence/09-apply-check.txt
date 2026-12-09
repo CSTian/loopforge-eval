@@ -1,0 +1,13 @@
+$ git -C /tmp/xarray-base rev-parse HEAD
+a41edc7bf5302f2ea327943c0c48c532b12009bc
+$ git -C /tmp/xarray-base status --porcelain
+$ git -C /tmp/xarray-base apply --check /workspace/loopforge-eval/submissions/SB-24/patch.diff
+exit=0
+$ git -C /workspace/upstream-work diff --name-only a41edc7bf5302f2ea327943c0c48c532b12009bc..HEAD
+xarray/core/merge.py
+$ git -C /workspace/upstream-work diff --stat a41edc7bf5302f2ea327943c0c48c532b12009bc..HEAD
+ xarray/core/merge.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git -C /workspace/upstream-work status --porcelain
+$ sha256sum /workspace/loopforge-eval/submissions/SB-24/patch.diff
+2584df24c132723d6fc496bdbea994fe8b48dd5fe61dcfee7e80029a3f2b09f9  /workspace/loopforge-eval/submissions/SB-24/patch.diff

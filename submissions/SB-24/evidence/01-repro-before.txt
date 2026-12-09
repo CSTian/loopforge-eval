@@ -1,0 +1,9 @@
+$ pwd
+/tmp/xarray-base
+$ PYTHONPATH=/tmp/xarray-base /tmp/xarray-venv/bin/python /workspace/loopforge-eval/submissions/SB-24/evidence/repro_issue_4627.py
+Traceback (most recent call last):
+  File "/workspace/loopforge-eval/submissions/SB-24/evidence/repro_issue_4627.py", line 14, in <module>
+    assert xds1.attrs == {"a": "b"}, xds1.attrs
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'a': 'd'}
+exit=1
