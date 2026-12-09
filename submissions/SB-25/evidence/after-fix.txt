@@ -1,0 +1,177 @@
+# After fix (base commit 51ef2a66 + patch applied)
+# Python: Python 3.11.2
+# numpy/pandas/pytest: 1.26.4 1.5.3 7.4.4
+
+## Command: PYTHONPATH=. python ../sb25_repro.py
+# EXIT=0
+SB-25 reproduction OK: <xarray.DataArray ()>
+array(0.)
+Coordinates:
+    dim1     <U1 'x'
+    method   <U1 'a'
+
+## Command: PYTHONPATH=. python -m pytest xarray/tests/test_dataarray.py -k 'named_like_sel_argument or method_dimension' -q
+# EXIT=0
+xarray/__init__.py:1
+  /workspace/upstream-work/xarray/__init__.py:1: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    import pkg_resources
+
+xarray/core/dask_array_compat.py:61
+xarray/core/dask_array_compat.py:61
+  /workspace/upstream-work/xarray/core/dask_array_compat.py:61: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(dask_version) > LooseVersion("2.9.0"):
+
+xarray/core/pdcompat.py:45
+  /workspace/upstream-work/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(pd.__version__) < "0.25.0":
+
+../.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337
+../.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337
+  /workspace/.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+xarray/tests/__init__.py:59
+  /workspace/upstream-work/xarray/tests/__init__.py:59: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    return version.LooseVersion(vstring)
+
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[method]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[tolerance]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[drop]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[indexers]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_method_dimension
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_assign_with_dimension_named_like_sel_argument[method]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_assign_with_dimension_named_like_sel_argument[tolerance]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_assign_with_dimension_named_like_sel_argument[drop]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_assign_with_dimension_named_like_sel_argument[indexers]
+  /workspace/.venv311/lib/python3.11/site-packages/pandas/core/indexes/multi.py:643: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    codes = cartesian_product(codes)
+
+xarray/tests/test_dataarray.py: 18 warnings
+  /workspace/.venv311/lib/python3.11/site-packages/pandas/core/reshape/util.py:60: DeprecationWarning: `product` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `prod` instead.
+    return [
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 884 deselected, 34 warnings in 0.62s
+
+## Command: PYTHONPATH=. python -m pytest xarray/tests/test_dataarray.py -k 'loc' -q
+# EXIT=0
+..............                                                           [100%]
+=============================== warnings summary ===============================
+xarray/__init__.py:1
+  /workspace/upstream-work/xarray/__init__.py:1: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    import pkg_resources
+
+xarray/core/dask_array_compat.py:61
+xarray/core/dask_array_compat.py:61
+  /workspace/upstream-work/xarray/core/dask_array_compat.py:61: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(dask_version) > LooseVersion("2.9.0"):
+
+xarray/core/pdcompat.py:45
+  /workspace/upstream-work/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(pd.__version__) < "0.25.0":
+
+../.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337
+../.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337
+  /workspace/.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+xarray/tests/__init__.py:59
+  /workspace/upstream-work/xarray/tests/__init__.py:59: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    return version.LooseVersion(vstring)
+
+xarray/tests/test_dataarray.py: 14 warnings
+  /workspace/.venv311/lib/python3.11/site-packages/pandas/core/indexes/multi.py:643: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    codes = cartesian_product(codes)
+
+xarray/tests/test_dataarray.py: 28 warnings
+  /workspace/.venv311/lib/python3.11/site-packages/pandas/core/reshape/util.py:60: DeprecationWarning: `product` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `prod` instead.
+    return [
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+14 passed, 879 deselected, 49 warnings in 0.84s
+
+## Command: PYTHONPATH=. python -m pytest xarray/tests/test_dataarray.py -k 'sel' -q
+# EXIT=0
+xarray/__init__.py:1
+  /workspace/upstream-work/xarray/__init__.py:1: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    import pkg_resources
+
+xarray/core/dask_array_compat.py:61
+xarray/core/dask_array_compat.py:61
+  /workspace/upstream-work/xarray/core/dask_array_compat.py:61: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(dask_version) > LooseVersion("2.9.0"):
+
+xarray/core/pdcompat.py:45
+  /workspace/upstream-work/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(pd.__version__) < "0.25.0":
+
+../.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337
+../.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337
+xarray/tests/test_dataarray.py::TestDataArray::test_constructor_from_self_described
+  /workspace/.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+xarray/tests/__init__.py:59
+xarray/tests/test_dataarray.py::TestDataArray::test_constructor_from_self_described
+  /workspace/upstream-work/xarray/tests/__init__.py:59: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    return version.LooseVersion(vstring)
+
+xarray/tests/test_dataarray.py: 27 warnings
+  /workspace/.venv311/lib/python3.11/site-packages/pandas/core/indexes/multi.py:643: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    codes = cartesian_product(codes)
+
+xarray/tests/test_dataarray.py: 55 warnings
+  /workspace/.venv311/lib/python3.11/site-packages/pandas/core/reshape/util.py:60: DeprecationWarning: `product` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `prod` instead.
+    return [
+
+xarray/tests/test_dataarray.py::TestDataArray::test_constructor_from_self_described
+xarray/tests/test_dataarray.py::TestDataArray::test_sel_method
+  /workspace/.venv311/lib/python3.11/site-packages/pandas/core/dtypes/cast.py:1641: DeprecationWarning: np.find_common_type is deprecated.  Please use `np.result_type` or `np.promote_types`.
+  See https://numpy.org/devdocs/release/1.25.0-notes.html and the docs for more information.  (Deprecated NumPy 1.25)
+    return np.find_common_type(types, [])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+24 passed, 869 deselected, 93 warnings in 0.65s
+
+## Command: PYTHONPATH=. python -m pytest xarray/tests/test_dataset.py -k 'loc or sel' -q
+# EXIT=0
+...............                                                          [100%]
+=============================== warnings summary ===============================
+xarray/__init__.py:1
+  /workspace/upstream-work/xarray/__init__.py:1: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    import pkg_resources
+
+xarray/core/dask_array_compat.py:61
+xarray/core/dask_array_compat.py:61
+  /workspace/upstream-work/xarray/core/dask_array_compat.py:61: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(dask_version) > LooseVersion("2.9.0"):
+
+xarray/core/pdcompat.py:45
+  /workspace/upstream-work/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(pd.__version__) < "0.25.0":
+
+../.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337
+  /workspace/.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+xarray/tests/test_dataset.py::TestDataset::test_sel_dataarray_mindex
+xarray/tests/test_dataset.py::TestDataset::test_selection_multiindex
+  /workspace/.venv311/lib/python3.11/site-packages/pandas/core/indexes/multi.py:643: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    codes = cartesian_product(codes)
+
+xarray/tests/test_dataset.py::TestDataset::test_sel_dataarray_mindex
+xarray/tests/test_dataset.py::TestDataset::test_sel_dataarray_mindex
+xarray/tests/test_dataset.py::TestDataset::test_selection_multiindex
+xarray/tests/test_dataset.py::TestDataset::test_selection_multiindex
+xarray/tests/test_dataset.py::TestDataset::test_selection_multiindex
+  /workspace/.venv311/lib/python3.11/site-packages/pandas/core/reshape/util.py:60: DeprecationWarning: `product` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `prod` instead.
+    return [
+
+xarray/tests/test_dataset.py::TestDataset::test_sel_method
+xarray/tests/test_dataset.py::TestDataset::test_sel_method
+xarray/tests/test_dataset.py::TestDataset::test_sel_method
+  /workspace/upstream-work/xarray/core/indexing.py:191: FutureWarning: Passing method to Float64Index.get_loc is deprecated and will raise in a future version. Use index.get_indexer([item], method=...) instead.
+    indexer = index.get_loc(label_value, method=method, tolerance=tolerance)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+15 passed, 922 deselected, 15 warnings in 0.65s

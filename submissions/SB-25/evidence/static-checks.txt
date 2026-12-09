@@ -1,0 +1,7 @@
+# Static checks after fix
+
+## Command: PYTHONPATH=. python -m compileall -q xarray/core/dataarray.py xarray/tests/test_dataarray.py
+# EXIT=0 (no output)
+
+## Command: git diff 51ef2a66...HEAD --check
+# EXIT=0 (no whitespace errors)

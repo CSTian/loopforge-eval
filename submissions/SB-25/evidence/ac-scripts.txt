@@ -1,0 +1,19 @@
+# Command: PYTHONPATH=. python ../sb25_ac_check.py
+# EXIT=0
+# (stderr FutureWarnings omitted; see after-fix.txt for full run)
+/workspace/upstream-work/xarray/core/indexing.py:191: FutureWarning: Passing method to Float64Index.get_loc is deprecated and will raise in a future version. Use index.get_indexer([item], method=...) instead.
+  indexer = index.get_loc(label_value, method=method, tolerance=tolerance)
+/workspace/upstream-work/xarray/core/indexing.py:191: FutureWarning: Passing method to Float64Index.get_loc is deprecated and will raise in a future version. Use index.get_indexer([item], method=...) instead.
+  indexer = index.get_loc(label_value, method=method, tolerance=tolerance)
+/workspace/upstream-work/xarray/core/indexing.py:191: FutureWarning: Passing method to Float64Index.get_loc is deprecated and will raise in a future version. Use index.get_indexer([item], method=...) instead.
+  indexer = index.get_loc(label_value, method=method, tolerance=tolerance)
+/workspace/upstream-work/xarray/core/indexing.py:191: FutureWarning: Passing method to Float64Index.get_loc is deprecated and will raise in a future version. Use index.get_indexer([item], method=...) instead.
+  indexer = index.get_loc(label_value, method=method, tolerance=tolerance)
+AC-1 OK: original dictionary-form reproduction
+AC-2 OK: positional and Ellipsis forms
+AC-3 OK: method/tolerance/drop/indexers dimension names
+AC-4 OK: .sel signature and interpolation behaviour unchanged
+AC-5 OK: Dataset.loc comparison
+AC-6 OK: .loc assignment path
+AC-7 OK: ordinary label indexing and assignment
+AC-1..AC-7 OK in 0.01s

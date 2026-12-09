@@ -1,0 +1,228 @@
+{
+  "run_id": "lf-SB-25-20261209",
+  "arm": "loopforge",
+  "task_id": "SB-25",
+  "instance_id": "pydata__xarray-4695",
+  "platform_work_item": "issue-1796703644137525429",
+  "base_commit": "51ef2a66c4e0896eab7d2b03e3dfb3963e338e3c",
+  "work_commit": "3288ac950b7e89881d809b6ba798cf5a01f26cdc",
+  "patch": "submissions/SB-25/patch.diff",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": null,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true,
+      "patch_applies_cleanly": true
+    },
+    "acceptance": {
+      "passed": 8,
+      "total": 8,
+      "detail": "AC-1..AC-7 covered by evidence/ac-scripts.txt; AC-8 covered by evidence/git-diff-check.txt, evidence/patch-apply.txt and evidence/static-checks.txt"
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 24,
+    "wall_clock_estimated": true,
+    "commits": 1,
+    "files_changed": 3,
+    "insertions": 49,
+    "deletions": 1,
+    "test_files_touched": 1
+  },
+  "environment": {
+    "python": "3.11.2",
+    "numpy": "1.26.4",
+    "pandas": "1.5.3",
+    "pytest": "7.4.4",
+    "setuptools": "69.5.1",
+    "os": "Linux",
+    "notes": "Isolated venv at /workspace/.venv311, outside the upstream worktree. numpy<2 is required by this xarray revision."
+  },
+  "tests": {
+    "commands": [
+      {
+        "cmd": "PYTHONPATH=. python ../sb25_repro.py",
+        "phase": "before-fix",
+        "exit": 1,
+        "result": "ValueError: Invalid fill method ... Got a",
+        "evidence": "evidence/before-fix.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python -m pytest xarray/tests/test_dataarray.py -k 'loc or sel' -q",
+        "phase": "baseline",
+        "exit": 0,
+        "passed": 21,
+        "deselected": 863,
+        "duration_s": 0.9,
+        "evidence": "evidence/baseline-tests.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python -m pytest xarray/tests/test_dataset.py -k 'loc or sel' -q",
+        "phase": "baseline",
+        "exit": 0,
+        "passed": 15,
+        "deselected": 922,
+        "duration_s": 0.93,
+        "evidence": "evidence/baseline-tests.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python -m pytest xarray/tests/test_dataarray.py -k 'named_like_sel_argument or method_dimension' -q",
+        "phase": "new-tests-on-base",
+        "exit": 1,
+        "passed": 4,
+        "failed": 5,
+        "deselected": 884,
+        "duration_s": 2.12,
+        "note": "Reading-path tests fail on the unmodified base; assignment-path tests already pass.",
+        "evidence": "evidence/new-tests-before-fix.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python -m pytest xarray/tests/test_dataarray.py -k 'named_like_sel_argument or method_dimension' -q",
+        "phase": "after-fix",
+        "exit": 0,
+        "passed": 9,
+        "failed": 0,
+        "deselected": 884,
+        "duration_s": 0.62,
+        "evidence": "evidence/after-fix.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python ../sb25_repro.py",
+        "phase": "after-fix",
+        "exit": 0,
+        "result": "SB-25 reproduction OK",
+        "evidence": "evidence/after-fix.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python ../sb25_ac_check.py",
+        "phase": "acceptance",
+        "exit": 0,
+        "result": "AC-1..AC-7 OK",
+        "evidence": "evidence/ac-scripts.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python -m pytest xarray/tests/test_dataarray.py -k 'loc' -q",
+        "phase": "regression",
+        "exit": 0,
+        "passed": 14,
+        "failed": 0,
+        "deselected": 879,
+        "duration_s": 0.84,
+        "evidence": "evidence/after-fix.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python -m pytest xarray/tests/test_dataarray.py -k 'sel' -q",
+        "phase": "regression",
+        "exit": 0,
+        "passed": 24,
+        "failed": 0,
+        "deselected": 869,
+        "duration_s": 0.65,
+        "evidence": "evidence/after-fix.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python -m pytest xarray/tests/test_dataset.py -k 'loc or sel' -q",
+        "phase": "regression",
+        "exit": 0,
+        "passed": 15,
+        "failed": 0,
+        "deselected": 922,
+        "duration_s": 0.65,
+        "evidence": "evidence/after-fix.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python -m pytest xarray/tests/test_dataarray.py -q",
+        "phase": "full-file",
+        "exit": 0,
+        "passed": 765,
+        "failed": 0,
+        "skipped": 126,
+        "xfailed": 1,
+        "xpassed": 1,
+        "duration_s": 4.51,
+        "evidence": "evidence/full-tests.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python -m pytest xarray/tests/test_dataset.py -q",
+        "phase": "full-file",
+        "exit": 1,
+        "passed": 815,
+        "failed": 1,
+        "skipped": 117,
+        "xfailed": 3,
+        "xpassed": 1,
+        "duration_s": 8.22,
+        "note": "Only failure is test_polyfit_warnings; reproduced on the base commit with the same environment, unrelated to this patch.",
+        "evidence": "evidence/full-tests.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python -m pytest xarray/tests/test_dataset.py::TestDataset::test_polyfit_warnings -q",
+        "phase": "pre-existing-failure-confirmation",
+        "exit": 1,
+        "failed": 1,
+        "note": "Run against an unmodified base worktree; confirms the failure predates the patch.",
+        "evidence": "evidence/new-tests-before-fix.txt"
+      },
+      {
+        "cmd": "PYTHONPATH=. python -m compileall -q xarray/core/dataarray.py xarray/tests/test_dataarray.py; git diff 51ef2a66..HEAD --check",
+        "phase": "static-check",
+        "exit": 0,
+        "evidence": "evidence/static-checks.txt"
+      },
+      {
+        "cmd": "git apply --check patch.diff && git apply patch.diff && pytest -k 'named_like_sel_argument or method_dimension' -q",
+        "phase": "patch-apply",
+        "exit": 0,
+        "passed": 9,
+        "failed": 0,
+        "note": "Executed in a clean worktree at base commit 51ef2a66.",
+        "evidence": "evidence/patch-apply.txt"
+      }
+    ]
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "unavailable"
+  },
+  "process": {
+    "phases": [
+      {"name": "explore", "min": null, "tokens": null},
+      {"name": "setup", "min": null, "tokens": null},
+      {"name": "code", "min": null, "tokens": null},
+      {"name": "test", "min": null, "tokens": null},
+      {"name": "deliver", "min": null, "tokens": null}
+    ],
+    "retries": 2,
+    "rework_cycles": 0,
+    "blockers": []
+  },
+  "quality": {
+    "self_confidence": 0.95
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Hidden FAIL_TO_PASS/PASS_TO_PASS lists were not read or inferred; validation follows the public AC-1..AC-8 contract.",
+      "The single full-file test_dataset.py failure (test_polyfit_warnings) is pre-existing and environment-related, reproduced on the base commit.",
+      "Passing interpolation arguments through .loc dictionary keys was an undocumented behaviour and is intentionally no longer supported; use .sel(method=...) instead."
+    ],
+    "notes": "Minimal one-line source fix plus regression tests and a changelog entry; patch applies cleanly to the base commit and the new tests fail before / pass after the fix."
+  }
+}
