@@ -1,0 +1,29 @@
+# Environment
+$ python3 --version
+Python 3.11.2
+$ /workspace/.agentflow/tmp/venv/bin/python --version
+Python 3.11.2
+$ /workspace/.agentflow/tmp/venv/bin/python -m pip list (sphinx-related)
+Babel                         2.9.1
+docutils                      0.17.1
+Jinja2                        3.0.3
+MarkupSafe                    2.0.1
+Pygments                      2.11.2
+pytest                        7.4.4
+setuptools                    68.2.2
+sphinxcontrib-applehelp       1.0.2
+sphinxcontrib-devhelp         1.0.2
+sphinxcontrib-htmlhelp        1.0.3
+sphinxcontrib-jsmath          1.0.1
+sphinxcontrib-qthelp          1.0.3
+sphinxcontrib-serializinghtml 1.1.5
+
+$ git rev-parse HEAD
+7a30bc3c588b66940f78e8fa765e17523c7bf190
+$ git log --oneline -2
+7a30bc3c5 py domain: do not create implicit xrefs for variable fields
+4b452338f Merge branch '3.x'
+$ git status --porcelain
+(empty above means clean)
+
+Note: sphinx is imported from the repository checkout itself (cwd), not installed into the venv.

@@ -1,0 +1,279 @@
+# Same 3 autodoc failures reproduced on the unmodified base commit
+# Command: pytest tests/test_ext_autodoc.py::test_enum_class tests/test_ext_autodoc.py::test_coroutine tests/test_ext_autodoc.py::test_autodoc_TypeVar -q
+# Run in a detached git worktree at 4b452338f914d4f6b54704222d70ae8a746e3db5.
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_______________________________ test_enum_class ________________________________
+
+app = <SphinxTestApp buildername='html'>
+
+    @pytest.mark.sphinx('html', testroot='ext-autodoc')
+    def test_enum_class(app):
+        options = {"members": None}
+        actual = do_autodoc(app, 'class', 'target.enums.EnumCls', options)
+>       assert list(actual) == [
+            '',
+            '.. py:class:: EnumCls(value)',
+            '   :module: target.enums',
+            '',
+            '   this is enum class',
+            '',
+            '',
+            '   .. py:method:: EnumCls.say_goodbye()',
+            '      :module: target.enums',
+            '      :classmethod:',
+            '',
+            '      a classmethod says good-bye to you.',
+            '',
+            '',
+            '   .. py:method:: EnumCls.say_hello()',
+            '      :module: target.enums',
+            '',
+            '      a method says hello to you.',
+            '',
+            '',
+            '   .. py:attribute:: EnumCls.val1',
+            '      :module: target.enums',
+            '      :value: 12',
+            '',
+            '      doc for val1',
+            '',
+            '',
+            '   .. py:attribute:: EnumCls.val2',
+            '      :module: target.enums',
+            '      :value: 23',
+            '',
+            '      doc for val2',
+            '',
+            '',
+            '   .. py:attribute:: EnumCls.val3',
+            '      :module: target.enums',
+            '      :value: 34',
+            '',
+            '      doc for val3',
+            '',
+        ]
+E       AssertionError: assert ['', '.. py:c...ass', '', ...] == ['', '.. py:c...ass', '', ...]
+E         At index 1 diff: '.. py:class:: EnumCls(value, names=None, *, module=None, qualname=None, type=None, start=1, boundary=None)' != '.. py:class:: EnumCls(value)'
+E         Use -v to get more diff
+
+tests/test_ext_autodoc.py:1220: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-8/ext-autodoc
+# outdir: /workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-8/ext-autodoc/_build/html
+# status: 
+[01mRunning Sphinx v4.0.0+/4b452338f[39;49;00m
+
+# warning: 
+
+________________________________ test_coroutine ________________________________
+
+app = <SphinxTestApp buildername='html'>
+
+    @pytest.mark.sphinx('html', testroot='ext-autodoc')
+    def test_coroutine(app):
+        actual = do_autodoc(app, 'function', 'target.functions.coroutinefunc')
+        assert list(actual) == [
+            '',
+            '.. py:function:: coroutinefunc()',
+            '   :module: target.functions',
+            '   :async:',
+            '',
+        ]
+    
+        options = {"members": None}
+        actual = do_autodoc(app, 'class', 'target.coroutine.AsyncClass', options)
+>       assert list(actual) == [
+            '',
+            '.. py:class:: AsyncClass()',
+            '   :module: target.coroutine',
+            '',
+            '',
+            '   .. py:method:: AsyncClass.do_coroutine()',
+            '      :module: target.coroutine',
+            '      :async:',
+            '',
+            '      A documented coroutine function',
+            '',
+            '',
+            '   .. py:method:: AsyncClass.do_coroutine2()',
+            '      :module: target.coroutine',
+            '      :async:',
+            '      :classmethod:',
+            '',
+            '      A documented coroutine classmethod',
+            '',
+            '',
+            '   .. py:method:: AsyncClass.do_coroutine3()',
+            '      :module: target.coroutine',
+            '      :async:',
+            '      :staticmethod:',
+            '',
+            '      A documented coroutine staticmethod',
+            '',
+        ]
+E       AssertionError: assert ['', '.. py:c...utine()', ...] == ['', '.. py:c...utine()', ...]
+E         At index 14 diff: '      :classmethod:' != '      :async:'
+E         Right contains 2 more items, first extra item: '      A documented coroutine staticmethod'
+E         Use -v to get more diff
+
+tests/test_ext_autodoc.py:1454: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-8/ext-autodoc
+# outdir: /workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-8/ext-autodoc/_build/html
+# status: 
+[01mRunning Sphinx v4.0.0+/4b452338f[39;49;00m
+
+# warning: 
+
+_____________________________ test_autodoc_TypeVar _____________________________
+
+app = <SphinxTestApp buildername='html'>
+
+    @pytest.mark.sphinx('html', testroot='ext-autodoc')
+    def test_autodoc_TypeVar(app):
+        options = {"members": None,
+                   "undoc-members": None}
+        actual = do_autodoc(app, 'module', 'target.typevar', options)
+>       assert list(actual) == [
+            '',
+            '.. py:module:: target.typevar',
+            '',
+            '',
+            '.. py:class:: Class()',
+            '   :module: target.typevar',
+            '',
+            '',
+            '   .. py:attribute:: Class.T1',
+            '      :module: target.typevar',
+            '',
+            '      T1',
+            '',
+            "      alias of TypeVar('T1')",
+            '',
+            '',
+            '   .. py:attribute:: Class.T6',
+            '      :module: target.typevar',
+            '',
+            '      T6',
+            '',
+            '      alias of :class:`int`',
+            '',
+            '',
+            '.. py:data:: T1',
+            '   :module: target.typevar',
+            '',
+            '   T1',
+            '',
+            "   alias of TypeVar('T1')",
+            '',
+            '',
+            '.. py:data:: T3',
+            '   :module: target.typevar',
+            '',
+            '   T3',
+            '',
+            "   alias of TypeVar('T3', int, str)",
+            '',
+            '',
+            '.. py:data:: T4',
+            '   :module: target.typevar',
+            '',
+            '   T4',
+            '',
+            "   alias of TypeVar('T4', covariant=True)",
+            '',
+            '',
+            '.. py:data:: T5',
+            '   :module: target.typevar',
+            '',
+            '   T5',
+            '',
+            "   alias of TypeVar('T5', contravariant=True)",
+            '',
+            '',
+            '.. py:data:: T6',
+            '   :module: target.typevar',
+            '',
+            '   T6',
+            '',
+            '   alias of :class:`int`',
+            '',
+        ]
+E       AssertionError: assert ['', '.. py:m...typevar', ...] == ['', '.. py:m...typevar', ...]
+E         At index 18 diff: '      :value: target.typevar.T6' != ''
+E         Right contains 2 more items, first extra item: '   alias of :class:`int`'
+E         Use -v to get more diff
+
+tests/test_ext_autodoc.py:1777: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-8/ext-autodoc
+# outdir: /workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-8/ext-autodoc/_build/html
+# status: 
+[01mRunning Sphinx v4.0.0+/4b452338f[39;49;00m
+
+# warning: 
+
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:44
+  /workspace/.agentflow/tmp/sphinx-base-wt/sphinx/util/docutils.py:44: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/util/smartypants.py:37
+  /workspace/.agentflow/tmp/sphinx-base-wt/sphinx/util/smartypants.py:37: RemovedInSphinx60Warning: sphinx.util.smartypants is deprecated.
+    warnings.warn('sphinx.util.smartypants is deprecated.',
+
+../venv/lib/python3.11/site-packages/babel/messages/catalog.py:15
+  /workspace/.agentflow/tmp/venv/lib/python3.11/site-packages/babel/messages/catalog.py:15: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    from cgi import parse_header
+
+sphinx/registry.py:22
+  /workspace/.agentflow/tmp/sphinx-base-wt/sphinx/registry.py:22: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../venv/lib/python3.11/site-packages/pkg_resources/__init__.py:2871
+../venv/lib/python3.11/site-packages/pkg_resources/__init__.py:2871
+../venv/lib/python3.11/site-packages/pkg_resources/__init__.py:2871
+../venv/lib/python3.11/site-packages/pkg_resources/__init__.py:2871
+../venv/lib/python3.11/site-packages/pkg_resources/__init__.py:2871
+../venv/lib/python3.11/site-packages/pkg_resources/__init__.py:2871
+  /workspace/.agentflow/tmp/venv/lib/python3.11/site-packages/pkg_resources/__init__.py:2871: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/util/rst.py:55
+  /workspace/.agentflow/tmp/sphinx-base-wt/sphinx/util/rst.py:55: DeprecationWarning: 'environmentfilter' is renamed to 'pass_environment', the old name will be removed in Jinja 3.1.
+    @environmentfilter
+
+tests/test_ext_autodoc.py::test_enum_class
+  /workspace/.agentflow/tmp/sphinx-base-wt/sphinx/util/images.py:12: DeprecationWarning: 'imghdr' is deprecated and slated for removal in Python 3.13
+    import imghdr
+
+tests/test_ext_autodoc.py::test_enum_class
+  /workspace/.agentflow/tmp/sphinx-base-wt/sphinx/jinja2glue.py:104: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    @contextfunction
+
+tests/test_ext_autodoc.py::test_enum_class
+tests/test_ext_autodoc.py::test_coroutine
+tests/test_ext_autodoc.py::test_autodoc_TypeVar
+  /workspace/.agentflow/tmp/sphinx-base-wt/sphinx/jinja2glue.py:183: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['debug'] = contextfunction(pformat)
+
+tests/test_ext_autodoc.py::test_enum_class
+tests/test_ext_autodoc.py::test_coroutine
+tests/test_ext_autodoc.py::test_autodoc_TypeVar
+  /workspace/.agentflow/tmp/sphinx-base-wt/sphinx/jinja2glue.py:185: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['accesskey'] = contextfunction(accesskey)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ext_autodoc.py::test_enum_class - AssertionError: assert ['...
+FAILED tests/test_ext_autodoc.py::test_coroutine - AssertionError: assert [''...
+FAILED tests/test_ext_autodoc.py::test_autodoc_TypeVar - AssertionError: asse...
+3 failed, 19 warnings in 0.61s

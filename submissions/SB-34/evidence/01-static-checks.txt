@@ -1,0 +1,11 @@
+# Static checks
+$ /workspace/.agentflow/tmp/venv/bin/python -m py_compile sphinx/domains/python.py tests/test_domain_py.py
+EXIT=0
+
+$ git diff --check 4b452338f914d4f6b54704222d70ae8a746e3db5..HEAD
+EXIT=0
+
+$ git diff --name-only 4b452338f914d4f6b54704222d70ae8a746e3db5..HEAD
+sphinx/domains/python.py
+tests/test_domain_py.py
+EXIT=0
