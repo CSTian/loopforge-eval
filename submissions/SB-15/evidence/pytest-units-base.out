@@ -1,0 +1,3416 @@
+........................................................................ [  3%]
+........................................................................ [  7%]
+........................................................................ [ 11%]
+........................................................................ [ 15%]
+........................................................................ [ 19%]
+........................................................................ [ 23%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 35%]
+........................................................................ [ 39%]
+........................................................................ [ 43%]
+............................................EEE......................... [ 47%]
+......EEEEEEEEEEEEEEEEEEE.....................................x......... [ 51%]
+.............F.....................FF..EEEss............................ [ 55%]
+...............x..............EE........................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+........................................................................ [ 75%]
+...........xxxxsssF..................................................... [ 79%]
+........................................................................ [ 83%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+........                                                                 [100%]
+==================================== ERRORS ====================================
+____________ ERROR at setup of TestLogQuantityViews.test_value_view ____________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa154a5d9e0>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityViews object at 0x7fa153e361d0>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityViews' for <Function test_value_view>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityViews::test_value_view is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+__________ ERROR at setup of TestLogQuantityViews.test_function_view ___________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153ecba60>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityViews object at 0x7fa153e36a10>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityViews' for <Function test_function_view>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityViews::test_function_view is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+__________ ERROR at setup of TestLogQuantityViews.test_quantity_view ___________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa154a5d9e0>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityViews object at 0x7fa153e37190>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityViews' for <Function test_quantity_view>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityViews::test_quantity_view is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+________ ERROR at setup of TestLogQuantityMethods.test_always_ok[mean] _________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e89d00>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7c2d0>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_always_ok[mean]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[mean] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_________ ERROR at setup of TestLogQuantityMethods.test_always_ok[min] _________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8b2e0>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7c190>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_always_ok[min]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[min] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_________ ERROR at setup of TestLogQuantityMethods.test_always_ok[max] _________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153ecba60>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7cd90>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_always_ok[max]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[max] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+________ ERROR at setup of TestLogQuantityMethods.test_always_ok[round] ________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8b240>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e53150>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_always_ok[round]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[round] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+________ ERROR at setup of TestLogQuantityMethods.test_always_ok[trace] ________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153ecba60>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e43910>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_always_ok[trace]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[trace] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_________ ERROR at setup of TestLogQuantityMethods.test_always_ok[std] _________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8b920>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7cbd0>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_always_ok[std]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[std] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_________ ERROR at setup of TestLogQuantityMethods.test_always_ok[var] _________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153ecba60>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7c050>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_always_ok[var]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[var] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_________ ERROR at setup of TestLogQuantityMethods.test_always_ok[ptp] _________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8bc40>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7c490>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_always_ok[ptp]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[ptp] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+________ ERROR at setup of TestLogQuantityMethods.test_always_ok[diff] _________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8b560>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7cf50>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_always_ok[diff]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[diff] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_______ ERROR at setup of TestLogQuantityMethods.test_always_ok[ediff1d] _______
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153ecba60>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7d050>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_always_ok[ediff1d]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[ediff1d] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+______________ ERROR at setup of TestLogQuantityMethods.test_clip ______________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8ade0>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7d650>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_clip>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_clip is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_ ERROR at setup of TestLogQuantityMethods.test_only_ok_if_dimensionless[sum] __
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8b920>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7e4d0>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_only_ok_if_dimensionless[sum]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_only_ok_if_dimensionless[sum] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_ ERROR at setup of TestLogQuantityMethods.test_only_ok_if_dimensionless[cumsum] _
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8b560>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7e6d0>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_only_ok_if_dimensionless[cumsum]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_only_ok_if_dimensionless[cumsum] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_ ERROR at setup of TestLogQuantityMethods.test_only_ok_if_dimensionless[nansum] _
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8afc0>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7e210>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_only_ok_if_dimensionless[nansum]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_only_ok_if_dimensionless[nansum] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+______________ ERROR at setup of TestLogQuantityMethods.test_dot _______________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8aca0>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e7f750>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_dot>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_dot is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_________ ERROR at setup of TestLogQuantityMethods.test_never_ok[prod] _________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8b920>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e6c090>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_never_ok[prod]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_never_ok[prod] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_______ ERROR at setup of TestLogQuantityMethods.test_never_ok[cumprod] ________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8bce0>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityMethods object at 0x7fa153e6c4d0>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityMethods' for <Function test_never_ok[cumprod]>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_never_ok[cumprod] is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+______________ ERROR at setup of TestLogQuantityUfuncs.test_power ______________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8aca0>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityUfuncs object at 0x7fa153e6cf50>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityUfuncs' for <Function test_power>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityUfuncs::test_power is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_ ERROR at setup of TestLogQuantityUfuncs.test_not_implemented_with_physical_unit _
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8afc0>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_logarithmic.TestLogQuantityUfuncs object at 0x7fa153e6dc10>
+request = <SubRequest '_xunit_setup_method_fixture_TestLogQuantityUfuncs' for <Function test_not_implemented_with_physical_unit>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_logarithmic.py::TestLogQuantityUfuncs::test_not_implemented_with_physical_unit is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+___________ ERROR at setup of TestSpecificTypeQuantity.test_creation ___________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153e8b240>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_quantity.TestSpecificTypeQuantity object at 0x7fa15366c850>
+request = <SubRequest '_xunit_setup_method_fixture_TestSpecificTypeQuantity' for <Function test_creation>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_quantity.py::TestSpecificTypeQuantity::test_creation is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_____________ ERROR at setup of TestSpecificTypeQuantity.test_view _____________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa15424fd80>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_quantity.TestSpecificTypeQuantity object at 0x7fa15366d0d0>
+request = <SubRequest '_xunit_setup_method_fixture_TestSpecificTypeQuantity' for <Function test_view>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_quantity.py::TestSpecificTypeQuantity::test_view is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_ ERROR at setup of TestSpecificTypeQuantity.test_operation_precedence_and_fallback _
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa15424fa60>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_quantity.TestSpecificTypeQuantity object at 0x7fa153810a50>
+request = <SubRequest '_xunit_setup_method_fixture_TestSpecificTypeQuantity' for <Function test_operation_precedence_and_fallback>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_quantity.py::TestSpecificTypeQuantity::test_operation_precedence_and_fallback is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_________________ ERROR at setup of TestRecArray.test_creation _________________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa153b17d80>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_quantity_array_methods.TestRecArray object at 0x7fa153e6f050>
+request = <SubRequest '_xunit_setup_method_fixture_TestRecArray' for <Function test_creation>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_quantity_array_methods.py::TestRecArray::test_creation is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+_________________ ERROR at setup of TestRecArray.test_equality _________________
+
+cls = <class '_pytest.runner.CallInfo'>
+func = <function call_runtest_hook.<locals>.<lambda> at 0x7fa1543405e0>
+when = 'setup'
+reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: "Callable[[], TResult]",
+        when: "Literal['collect', 'setup', 'call', 'teardown']",
+        reraise: Optional[
+            Union[Type[BaseException], Tuple[Type[BaseException], ...]]
+        ] = None,
+    ) -> "CallInfo[TResult]":
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        start = timing.time()
+        precise_start = timing.perf_counter()
+        try:
+>           result: Optional[TResult] = func()
+
+../pylibs/_pytest/runner.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../pylibs/_pytest/runner.py:262: in <lambda>
+    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/runner.py:157: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+../pylibs/_pytest/runner.py:497: in setup
+    raise exc
+../pylibs/_pytest/runner.py:494: in setup
+    col.setup()
+../pylibs/_pytest/python.py:1795: in setup
+    self._request._fillfixtures()
+../pylibs/_pytest/fixtures.py:566: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+../pylibs/_pytest/fixtures.py:585: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+../pylibs/_pytest/fixtures.py:607: in _get_active_fixturedef
+    self._compute_fixture_value(fixturedef)
+../pylibs/_pytest/fixtures.py:693: in _compute_fixture_value
+    fixturedef.execute(request=subrequest)
+../pylibs/_pytest/fixtures.py:1069: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+../pylibs/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+../pylibs/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+../pylibs/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+../pylibs/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+../pylibs/_pytest/fixtures.py:1123: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+../pylibs/_pytest/fixtures.py:895: in call_fixture_func
+    fixture_result = next(generator)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <astropy.units.tests.test_quantity_array_methods.TestRecArray object at 0x7fa153e6ecd0>
+request = <SubRequest '_xunit_setup_method_fixture_TestRecArray' for <Function test_equality>>
+
+    @fixtures.fixture(
+        autouse=True,
+        scope="function",
+        # Use a unique name to speed up lookup.
+        name=f"_xunit_setup_method_fixture_{self.obj.__qualname__}",
+    )
+    def xunit_setup_method_fixture(self, request) -> Generator[None, None, None]:
+        method = request.function
+        if setup_method is not None:
+            func = getattr(self, setup_name)
+            _call_with_optional_argument(func, method)
+            if emit_nose_setup_warning:
+>               warnings.warn(
+                    NOSE_SUPPORT_METHOD.format(
+                        nodeid=request.node.nodeid, method="setup"
+                    ),
+                    stacklevel=2,
+                )
+E               pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
+E               astropy/units/tests/test_quantity_array_methods.py::TestRecArray::test_equality is using nose-specific method: `setup(self)`
+E               To remove this warning, rename it to `setup_method(self)`
+E               See docs: https://docs.pytest.org/en/stable/deprecations.html#support-for-tests-written-for-nose
+
+../pylibs/_pytest/python.py:901: PytestRemovedIn8Warning
+=================================== FAILURES ===================================
+_________________________________ test_arrays __________________________________
+
+    def test_arrays():
+        """
+        Test using quantites with array values
+        """
+    
+        qsec = u.Quantity(np.arange(10), u.second)
+        assert isinstance(qsec.value, np.ndarray)
+        assert not qsec.isscalar
+    
+        # len and indexing should work for arrays
+        assert len(qsec) == len(qsec.value)
+        qsecsub25 = qsec[2:5]
+        assert qsecsub25.unit == qsec.unit
+        assert isinstance(qsecsub25, u.Quantity)
+        assert len(qsecsub25) == 3
+    
+        # make sure isscalar, len, and indexing behave correcly for non-arrays.
+        qsecnotarray = u.Quantity(10., u.second)
+        assert qsecnotarray.isscalar
+        with pytest.raises(TypeError):
+            len(qsecnotarray)
+        with pytest.raises(TypeError):
+            qsecnotarray[0]
+    
+        qseclen0array = u.Quantity(np.array(10), u.second, dtype=int)
+        # 0d numpy array should act basically like a scalar
+        assert qseclen0array.isscalar
+        with pytest.raises(TypeError):
+            len(qseclen0array)
+        with pytest.raises(TypeError):
+            qseclen0array[0]
+        assert isinstance(qseclen0array.value, int)
+    
+        a = np.array([(1., 2., 3.), (4., 5., 6.), (7., 8., 9.)],
+                     dtype=[('x', float),
+                            ('y', float),
+                            ('z', float)])
+>       qkpc = u.Quantity(a, u.kpc)
+
+astropy/units/tests/test_quantity.py:936: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'astropy.units.quantity.Quantity'>
+value = array([(1., 2., 3.), (4., 5., 6.), (7., 8., 9.)],
+      dtype=[('x', '<f8'), ('y', '<f8'), ('z', '<f8')])
+unit = Unit("kpc"), dtype = None, copy = True, order = None, subok = False
+ndmin = 0
+
+    def __new__(cls, value, unit=None, dtype=None, copy=True, order=None,
+                subok=False, ndmin=0):
+    
+        if unit is not None:
+            # convert unit first, to avoid multiple string->unit conversions
+            unit = Unit(unit)
+            # if we allow subclasses, allow a class from the unit.
+            if subok:
+                qcls = getattr(unit, '_quantity_class', cls)
+                if issubclass(qcls, cls):
+                    cls = qcls
+    
+        # optimize speed for Quantity with no dtype given, copy=False
+        if isinstance(value, Quantity):
+            if unit is not None and unit is not value.unit:
+                value = value.to(unit)
+                # the above already makes a copy (with float dtype)
+                copy = False
+    
+            if type(value) is not cls and not (subok and
+                                               isinstance(value, cls)):
+                value = value.view(cls)
+    
+            if dtype is None:
+                if not copy:
+                    return value
+    
+                if not np.can_cast(np.float32, value.dtype):
+                    dtype = float
+    
+            return np.array(value, dtype=dtype, copy=copy, order=order,
+                            subok=True, ndmin=ndmin)
+    
+        # Maybe str, or list/tuple of Quantity? If so, this may set value_unit.
+        # To ensure array remains fast, we short-circuit it.
+        value_unit = None
+        if not isinstance(value, np.ndarray):
+            if isinstance(value, str):
+                # The first part of the regex string matches any integer/float;
+                # the second parts adds possible trailing .+-, which will break
+                # the float function below and ensure things like 1.2.3deg
+                # will not work.
+                pattern = (r'\s*[+-]?'
+                           r'((\d+\.?\d*)|(\.\d+)|([nN][aA][nN])|'
+                           r'([iI][nN][fF]([iI][nN][iI][tT][yY]){0,1}))'
+                           r'([eE][+-]?\d+)?'
+                           r'[.+-]?')
+    
+                v = re.match(pattern, value)
+                unit_string = None
+                try:
+                    value = float(v.group())
+    
+                except Exception:
+                    raise TypeError('Cannot parse "{0}" as a {1}. It does not '
+                                    'start with a number.'
+                                    .format(value, cls.__name__))
+    
+                unit_string = v.string[v.end():].strip()
+                if unit_string:
+                    value_unit = Unit(unit_string)
+                    if unit is None:
+                        unit = value_unit  # signal no conversion needed below.
+    
+            elif (isiterable(value) and len(value) > 0 and
+                  all(isinstance(v, Quantity) for v in value)):
+                # Convert all quantities to the same unit.
+                if unit is None:
+                    unit = value[0].unit
+                value = [q.to_value(unit) for q in value]
+                value_unit = unit  # signal below that conversion has been done
+    
+        if value_unit is None:
+            # If the value has a `unit` attribute and if not None
+            # (for Columns with uninitialized unit), treat it like a quantity.
+            value_unit = getattr(value, 'unit', None)
+            if value_unit is None:
+                # Default to dimensionless for no (initialized) unit attribute.
+                if unit is None:
+                    unit = cls._default_unit
+                value_unit = unit  # signal below that no conversion is needed
+            else:
+                try:
+                    value_unit = Unit(value_unit)
+                except Exception as exc:
+                    raise TypeError("The unit attribute {0!r} of the input could "
+                                    "not be parsed as an astropy Unit, raising "
+                                    "the following exception:\n{1}"
+                                    .format(value.unit, exc))
+    
+                if unit is None:
+                    unit = value_unit
+                elif unit is not value_unit:
+                    copy = False  # copy will be made in conversion at end
+    
+        value = np.array(value, dtype=dtype, copy=copy, order=order,
+                         subok=False, ndmin=ndmin)
+    
+        # check that array contains numbers or long int objects
+        if (value.dtype.kind in 'OSU' and
+            not (value.dtype.kind == 'O' and
+                 isinstance(value.item(() if value.ndim == 0 else 0),
+                            numbers.Number))):
+            raise TypeError("The value must be a valid Python or "
+                            "Numpy numeric type.")
+    
+        # by default, cast any integer, boolean, etc., to float
+        if dtype is None and (not np.can_cast(np.float32, value.dtype)
+                              or value.dtype.kind == 'O'):
+>           value = value.astype(float)
+E           TypeError: Cannot cast array data from dtype([('x', '<f8'), ('y', '<f8'), ('z', '<f8')]) to dtype('float64') according to the rule 'unsafe'
+
+astropy/units/quantity.py:383: TypeError
+___________________________ test_quantity_from_table ___________________________
+
+    def test_quantity_from_table():
+        """
+        Checks that units from tables are respected when converted to a Quantity.
+        This also generically checks the use of *anything* with a `unit` attribute
+        passed into Quantity
+        """
+>       from... table import Table
+
+astropy/units/tests/test_quantity.py:1252: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+astropy/table/__init__.py:41: in <module>
+    from .column import Column, MaskedColumn, StringTruncateWarning, ColumnInfo
+astropy/table/column.py:26: in <module>
+    from . import groups
+astropy/table/groups.py:7: in <module>
+    from .index import get_index
+astropy/table/index.py:38: in <module>
+    from ..time import Time
+astropy/time/__init__.py:2: in <module>
+    from .formats import *
+astropy/time/formats.py:14: in <module>
+    from .. import _erfa as erfa
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # Licensed under a 3-clause BSD style license - see LICENSE.rst
+    try:
+        # The ERFA wrappers are not guaranteed available at setup time
+>       from .core import *
+E       ModuleNotFoundError: No module named 'astropy._erfa.core'
+
+astropy/_erfa/__init__.py:4: ModuleNotFoundError
+_____________________ test_assign_slice_with_quantity_like _____________________
+
+    def test_assign_slice_with_quantity_like():
+        # Regression tests for gh-5961
+>       from ... table import Table, Column
+
+astropy/units/tests/test_quantity.py:1278: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+astropy/table/__init__.py:41: in <module>
+    from .column import Column, MaskedColumn, StringTruncateWarning, ColumnInfo
+astropy/table/column.py:26: in <module>
+    from . import groups
+astropy/table/groups.py:7: in <module>
+    from .index import get_index
+astropy/table/index.py:38: in <module>
+    from ..time import Time
+astropy/time/__init__.py:2: in <module>
+    from .formats import *
+astropy/time/formats.py:14: in <module>
+    from .. import _erfa as erfa
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    # Licensed under a 3-clause BSD style license - see LICENSE.rst
+    try:
+        # The ERFA wrappers are not guaranteed available at setup time
+>       from .core import *
+E       ModuleNotFoundError: No module named 'astropy._erfa.core'
+
+astropy/_erfa/__init__.py:4: ModuleNotFoundError
+_______________________ TestUfuncCoverage.test_coverage ________________________
+
+self = <astropy.units.tests.test_quantity_ufuncs.TestUfuncCoverage object at 0x7fa15405cc50>
+
+    @pytest.mark.skipif(HAS_SCIPY,
+                        reason='scipy.special coverage is incomplete')
+    def test_coverage(self):
+    
+        all_extern_ufuncs = set([])
+        all_np_ufuncs = set([ufunc for ufunc in np.core.umath.__dict__.values()
+                             if type(ufunc) == np.ufunc])
+        all_extern_ufuncs |= all_np_ufuncs
+        from .. import quantity_helper as qh
+    
+        all_q_ufuncs = (qh.UNSUPPORTED_UFUNCS |
+                        set(qh.UFUNC_HELPERS.keys()))
+    
+>       assert all_extern_ufuncs - all_q_ufuncs == set([])
+E       AssertionError: assert {<ufunc 'clip...unc 'matmul'>} == set()
+E         Extra items in the left set:
+E         <ufunc 'matmul'>
+E         <ufunc 'clip'>
+E         Use -v to get more diff
+
+astropy/units/tests/test_quantity_ufuncs.py:73: AssertionError
+=========================== short test summary info ============================
+FAILED astropy/units/tests/test_quantity.py::test_arrays - TypeError: Cannot ...
+FAILED astropy/units/tests/test_quantity.py::test_quantity_from_table - Modul...
+FAILED astropy/units/tests/test_quantity.py::test_assign_slice_with_quantity_like
+FAILED astropy/units/tests/test_quantity_ufuncs.py::TestUfuncCoverage::test_coverage
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityViews::test_value_view
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityViews::test_function_view
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityViews::test_quantity_view
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[mean]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[min]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[max]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[round]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[trace]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[std]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[var]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[ptp]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[diff]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_always_ok[ediff1d]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_clip
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_only_ok_if_dimensionless[sum]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_only_ok_if_dimensionless[cumsum]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_only_ok_if_dimensionless[nansum]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_dot
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_never_ok[prod]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityMethods::test_never_ok[cumprod]
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityUfuncs::test_power
+ERROR astropy/units/tests/test_logarithmic.py::TestLogQuantityUfuncs::test_not_implemented_with_physical_unit
+ERROR astropy/units/tests/test_quantity.py::TestSpecificTypeQuantity::test_creation
+ERROR astropy/units/tests/test_quantity.py::TestSpecificTypeQuantity::test_view
+ERROR astropy/units/tests/test_quantity.py::TestSpecificTypeQuantity::test_operation_precedence_and_fallback
+ERROR astropy/units/tests/test_quantity_array_methods.py::TestRecArray::test_creation
+ERROR astropy/units/tests/test_quantity_array_methods.py::TestRecArray::test_equality
+4 failed, 1766 passed, 5 skipped, 6 xfailed, 27 errors in 7.29s

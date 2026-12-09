@@ -1,0 +1,12 @@
+$ python3 -m py_compile astropy/units/decorators.py
+py_compile: OK
+
+$ git diff --check
+diff --check: OK
+
+$ git diff --stat 732d89c..HEAD
+ astropy/units/decorators.py | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+$ git diff --name-only 732d89c..HEAD
+astropy/units/decorators.py

@@ -1,0 +1,75 @@
+{
+  "run_id": "SB-15-implement-1-1",
+  "arm": "loopforge",
+  "task_id": "SB-15",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": null,
+      "new_tests": false,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": 8,
+      "total": 8
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 31,
+    "commits": 1,
+    "files_changed": 1,
+    "insertions": 4,
+    "deletions": 2,
+    "test_files_touched": 0
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      { "name": "explore", "min": null, "tokens": null },
+      { "name": "implement", "min": null, "tokens": null },
+      { "name": "verify", "min": null, "tokens": null },
+      { "name": "deliver", "min": null, "tokens": null }
+    ],
+    "retries": 3,
+    "rework_cycles": 0,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "2018-era astropy cannot import on Python 3.11 unmodified; a test-only sitecustomize shim (collections ABC aliases + astropy.utils._compiler stand-in, not in the patch) was used to run the real tests. Full astropy/units/tests has 4 failures and 27 errors from NumPy 1.26 / pytest 7 / unbuilt C extensions; the exact same 31 test IDs fail on base and fixed.",
+        "min": null
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.92
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "tasks/SB-15/task-brief.md is missing from the baseline; requirements were recovered from the platform instance and requirement.md/design.md. If a formal brief exists elsewhere, its DoD may differ.",
+      "Scope is limited to literal -> None annotations; typing.Optional and string/forward-reference annotations are intentionally unchanged.",
+      "Real test execution required a test-only compatibility shim because the 2018 astropy source does not import on Python 3.11. The shim is in evidence/test-shim and is not part of patch.diff.",
+      "No lint tool was available, so lint_pass is null; py_compile and git diff --check passed."
+    ],
+    "notes": "Only astropy/units/decorators.py changed (+4/-2). git diff 732d89c..df1561c contains exactly that file. Acceptance: AC-1..AC-7 plus FR-3 and two regression scenarios pass in the real-astropy PoC (10/10); AC-8 regression module is 339 passed. Full units tests: 1766 passed, 4 failed, 27 errors on both base and fixed with identical failing test IDs, so no patch-induced regression. Unmeasured token/call counts are null."
+  }
+}
