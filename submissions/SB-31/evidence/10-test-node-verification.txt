@@ -1,0 +1,27 @@
+# Test-node verification summary (commands, exit codes, results)
+
+## AC-1 issue repro
+ac1_repro.py on BASE: EXIT=1 (ValueError)
+ac1_repro.py on FINAL PATCH: EXIT=0 (Xt=[0,0,1,2,3,4], edges=[0,1.125,2.5,6,9.5,10])
+
+## AC-2
+ac2_edges.py: EXIT=0, 34 checks
+ac2_extended.py: EXIT=0, 66 checks
+
+## AC-3
+ac3_encode_inverse.py: EXIT=0
+ac3_independent.py: EXIT=0
+
+## AC-4 pytest
+test_discretization.py: 34 passed, EXIT=0
+sklearn/preprocessing/tests/: 350 passed, 12 skipped, EXIT=0
+test_k_means.py -k 'not test_k_means_plus_plus_init_2_jobs': 120 passed, 1 deselected, EXIT=0
+test_k_means.py (full): 1 failed, 120 passed, EXIT=1 (env-only loky/pickle failure)
+  same test on BASE code: 1 failed, EXIT=1 -> unrelated to patch
+
+## AC-6 patch
+patch.diff applies --check to fresh base archive: EXIT=0
+patched archive AC-1: EXIT=0; P2 seed-92: EXIT=0; discretization: 34 passed
+
+## AC-5 hidden harness
+NOT VERIFIED (null): FAIL_TO_PASS / PASS_TO_PASS are not visible in this run.

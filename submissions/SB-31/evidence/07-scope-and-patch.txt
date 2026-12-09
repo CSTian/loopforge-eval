@@ -1,31 +1,58 @@
-# AC-6: scope, commit and patch applicability
+# AC-6: scope, commit and patch applicability (test node final re-check)
 
-## upstream-work final status (must be empty)
+## upstream-work status (must be empty)
 $ git -C /workspace/upstream-work status --porcelain
-[end]
+[empty]
 
-## files changed by the fix commit
-$ git -C /workspace/upstream-work diff --name-only a061ada48efccf0845acae17009553e01764452b..HEAD
+## files changed by the final fix commit
+$ git -C /workspace/upstream-work diff --name-only a061ada..HEAD
 sklearn/preprocessing/_discretization.py
 
-## whitespace check
-$ git -C /workspace/upstream-work diff --check a061ada48efccf0845acae17009553e01764452b..HEAD
-[end, exit 0]
-
-## fix commit
+## final upstream fix commit
 $ git -C /workspace/upstream-work log --oneline a061ada..HEAD
-c46e364 BUG: sort KMeans centers in KBinsDiscretizer
+700a446 BUG: sort and clamp KMeans centers in KBinsDiscretizer
 
-## patch applies cleanly to a fresh base tree
-$ git -C /workspace/upstream-work archive a061ada | tar -x -C /workspace/sb31-basecheck
-$ (cd /workspace/sb31-basecheck && git apply --check /workspace/loopforge-eval/submissions/SB-31/patch.diff)
+## whitespace check
+$ git -C /workspace/upstream-work diff --check a061ada..HEAD
+[exit 0]
+
+## patch.diff sha256
+02acb1c510dc42e02d7c684e92e11920b50e783103bd450d7078db0a78dd7d70  submissions/SB-31/patch.diff
+
+## patch applies cleanly to a fresh base archive
+$ git -C /workspace/upstream-work archive a061ada | tar -x -C /workspace/sb31-applycheck
+$ (cd /workspace/sb31-applycheck && git apply --check /workspace/loopforge-eval/submissions/SB-31/patch.diff)
 APPLY_CHECK_EXIT=0
+
+## fresh base archive + patch + shim: end-to-end AC-1 / P2 / discretization
+# Fresh base archive + patch.diff + cloudpickle shim: end-to-end
+$ PYTHONPATH=/workspace/sb31-applycheck python /workspace/sb31-work/ac1_repro.py
+AC-1 PASS
+Xt = [0. 0. 1. 2. 3. 4.]
+bin_edges = [ 0.     1.125  2.5    6.     9.5   10.   ]
+EXIT=0
+
+$ PYTHONPATH=/workspace/sb31-applycheck python /workspace/sb31-work/p2_repro.py
+  k_means(
+/workspace/sb31-applycheck/sklearn/cluster/k_means_.py:962: ConvergenceWarning: Number of distinct clusters (5) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  k_means(
+n,p,nb= 6 3 6
+PASS (6, 3)
+0 min diff 0.0 negative False [-2.2   -2.2   -1.4    0.075  1.025  1.3    1.3  ]
+1 min diff 0.0 negative False [-2.6   -2.2   -1.1    0.025  0.575  0.7    0.7  ]
+2 min diff 0.0 negative False [-0.4   -0.4   -0.3   -0.15   0.125  0.575  0.8  ]
+EXIT=0
+
+..................................                                       [100%]
+34 passed in 0.49s
+PYTEST_EXIT=0
 
 ## evaluation repo status after committing deliverables (must be empty)
 $ git -C /workspace/loopforge-eval status --porcelain
-[end]
+[empty]
 
-## delivered files (tracked in submissions/SB-31/)
+## evaluation repo changed files relative to baseline 96e1fec
+$ git -C /workspace/loopforge-eval diff --name-only 96e1fec..HEAD
 submissions/SB-31/evidence/01-ac1-repro.txt
 submissions/SB-31/evidence/02-ac2-edges.txt
 submissions/SB-31/evidence/03-ac3-encode-inverse.txt
@@ -34,9 +61,8 @@ submissions/SB-31/evidence/05-pytest-preprocessing.txt
 submissions/SB-31/evidence/06-pytest-kmeans.txt
 submissions/SB-31/evidence/07-scope-and-patch.txt
 submissions/SB-31/evidence/08-environment.txt
+submissions/SB-31/evidence/09-p2-hardening.txt
+submissions/SB-31/evidence/10-test-node-verification.txt
 submissions/SB-31/notes.md
 submissions/SB-31/patch.diff
 submissions/SB-31/run-report.json
-
-patch.diff sha256:
-35bb0deec0a73c01e8f419f2f8b3cfc444fb60622d54d50d9656a20eb13e16c9  /workspace/loopforge-eval/submissions/SB-31/patch.diff

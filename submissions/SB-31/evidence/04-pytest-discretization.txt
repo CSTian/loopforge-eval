@@ -1,7 +1,5 @@
-# AC-4: existing discretization tests
-
-$ cd /workspace/upstream-work
-$ PYTHONPATH=/workspace/upstream-work python -m pytest sklearn/preprocessing/tests/test_discretization.py -q
+# AC-4: existing discretization tests on final patch
+$ PYTHONPATH=/workspace/sb31-verify python -m pytest sklearn/preprocessing/tests/test_discretization.py -q
 ..................................                                       [100%]
-34 passed in 0.50s
+34 passed in 0.43s
 EXIT=0
