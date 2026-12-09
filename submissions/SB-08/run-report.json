@@ -1,0 +1,135 @@
+{
+  "task_id": "SB-08",
+  "instance_id": "django__django-12209",
+  "repo": "django/django",
+  "base_commit": "5a68f024987e6d16c2626a31bf653a2edddea579",
+  "head_commit": "70bfc6d72e92889a411780d69fdbe509f98d0e76",
+  "work_branch": "detached HEAD in upstream-work (not committed to loopforge-eval)",
+  "patch": {
+    "path": "submissions/SB-08/patch.diff",
+    "sha256": "6aafad3064957279ab789806931935fe0064e1f016dfdf3c7d855d785e67d933",
+    "files_changed": 8,
+    "source_files": [
+      "django/db/models/base.py"
+    ],
+    "test_files": [
+      "tests/model_fields/test_sb08_uuid_pk_default.py",
+      "tests/fixtures/test_sb08_uuid_pk_loaddata.py",
+      "tests/model_fields/models.py",
+      "tests/fixtures/models.py",
+      "tests/fixtures/fixtures/sb08_uuid_pk.json",
+      "tests/fixtures/fixtures/sb08_uuid_named_pk_v1.json",
+      "tests/fixtures/fixtures/sb08_uuid_named_pk_v2.json"
+    ],
+    "applies_cleanly_to_base": true
+  },
+  "environment": {
+    "python": "3.11.2",
+    "asgiref": "3.2.10",
+    "pytz": "2019.3",
+    "sqlparse": "0.3.1",
+    "sqlite": "3.40.1",
+    "dependencies_installed_outside_repo": true
+  },
+  "tests_pass": true,
+  "lint_pass": true,
+  "new_tests": [
+    "model_fields.test_sb08_uuid_pk_default.SaveWithPrimaryKeyDefaultTests.test_save_explicit_pk_with_default_updates_existing",
+    "model_fields.test_sb08_uuid_pk_default.SaveWithPrimaryKeyDefaultTests.test_save_explicit_pk_with_default_inserts_missing",
+    "model_fields.test_sb08_uuid_pk_default.SaveWithPrimaryKeyDefaultTests.test_save_default_pk_skips_update",
+    "model_fields.test_sb08_uuid_pk_default.SaveWithPrimaryKeyDefaultTests.test_save_explicit_pk_with_default_force_insert",
+    "model_fields.test_sb08_uuid_pk_default.SaveWithPrimaryKeyDefaultAndFieldsTests.test_save_explicit_pk_with_default_updates_existing_fields",
+    "model_fields.test_sb08_uuid_pk_default.SaveWithPrimaryKeyDefaultAndFieldsTests.test_save_explicit_pk_with_default_inserts_missing_fields",
+    "model_fields.test_sb08_uuid_pk_default.SaveWithPrimaryKeyDefaultAndFieldsTests.test_save_default_pk_with_fields_skips_update",
+    "model_fields.test_sb08_uuid_pk_default.SaveWithPrimaryKeyDefaultAndFieldsTests.test_save_explicit_pk_with_default_update_fields",
+    "fixtures.test_sb08_uuid_pk_loaddata.LoadDataWithPrimaryKeyDefaultTests.test_loaddata_with_uuid_pk_twice",
+    "fixtures.test_sb08_uuid_pk_loaddata.LoadDataWithPrimaryKeyDefaultTests.test_loaddata_with_uuid_pk_updates_existing_fields"
+  ],
+  "scope_clean": true,
+  "workspace_clean": true,
+  "commit_convention": true,
+  "results": [
+    {
+      "name": "new regression tests (clean base + patch)",
+      "command": "PYTHONPATH=/workspace/.deps:$PWD python3 tests/runtests.py model_fields.test_sb08_uuid_pk_default fixtures.test_sb08_uuid_pk_loaddata -v 2",
+      "exit_code": 0,
+      "summary": "Ran 10 tests, OK",
+      "evidence": "evidence/12-new-tests.log"
+    },
+    {
+      "name": "model_fields + fixtures",
+      "command": "PYTHONPATH=/workspace/.deps:$PWD python3 tests/runtests.py model_fields fixtures -v 1 --parallel 1",
+      "exit_code": 0,
+      "summary": "Ran 364 tests, OK (skipped=49)",
+      "evidence": "evidence/13-model-fields-fixtures.log"
+    },
+    {
+      "name": "broad ORM/inheritance/serializers",
+      "command": "PYTHONPATH=/workspace/.deps:$PWD python3 tests/runtests.py model_regress save_delete_hooks model_inheritance model_inheritance_regress bulk_create force_insert_update serializers proxy_model_inheritance defer basic known_related_objects -v 1 --parallel 1",
+      "exit_code": 0,
+      "summary": "Ran 357 tests, OK (skipped=39, expected failures=1)",
+      "evidence": "evidence/14-broad-orm.log"
+    },
+    {
+      "name": "additional save-path suites",
+      "command": "PYTHONPATH=/workspace/.deps:$PWD python3 tests/runtests.py get_or_create model_forms model_formsets custom_pk raw_query -v 1 --parallel 1",
+      "exit_code": 0,
+      "summary": "Ran 313 tests, OK (skipped=5)",
+      "evidence": "evidence/15-extra-orm.log"
+    },
+    {
+      "name": "key existing modules",
+      "command": "PYTHONPATH=/workspace/.deps:$PWD python3 tests/runtests.py model_fields.test_uuid fixtures.tests -v 1 --parallel 1",
+      "exit_code": 0,
+      "summary": "Ran 68 tests, OK (skipped=1)",
+      "evidence": "evidence/16-key-existing.log"
+    },
+    {
+      "name": "compileall",
+      "command": "PYTHONPATH=/workspace/.deps:$PWD python3 -m compileall -q django/db/models tests/model_fields tests/fixtures",
+      "exit_code": 0,
+      "summary": "compileall completed with no errors",
+      "evidence": "evidence/17-compileall.log"
+    },
+    {
+      "name": "behavior-level B1-B8 (clean base + patch)",
+      "command": "PYTHONPATH=/workspace/.deps:$PWD python3 submissions/SB-08/evidence/behavior-verify.py",
+      "exit_code": 0,
+      "summary": "explicit/default pk, force_insert, update_fields, no-default pk and raw save checks passed",
+      "evidence": "evidence/10-behavior-verify.log"
+    },
+    {
+      "name": "behavior-level B1 on unfixed base",
+      "command": "PYTHONPATH=/workspace/.deps:$PWD python3 submissions/SB-08/evidence/behavior-verify.py",
+      "exit_code": 1,
+      "summary": "base without the fix fails B1 with IntegrityError: UNIQUE constraint failed: verify_sample.id",
+      "evidence": "evidence/11-baseline-behavior-verify.log"
+    },
+    {
+      "name": "new regression tests on unfixed base",
+      "command": "PYTHONPATH=/workspace/.deps:$PWD python3 tests/runtests.py model_fields.test_sb08_uuid_pk_default fixtures.test_sb08_uuid_pk_loaddata -v 1 --parallel 1",
+      "exit_code": 1,
+      "summary": "Ran 10 tests, FAILED (errors=5); the five update/loaddata cases fail with UNIQUE constraint errors, the insert/default/force_insert cases pass",
+      "evidence": "evidence/18-baseline-new-tests.log"
+    },
+    {
+      "name": "patch apply check, scope and workspace status",
+      "command": "git apply --check submissions/SB-08/patch.diff; git diff --name-only 5a68f02498..HEAD; git status --porcelain",
+      "exit_code": 0,
+      "summary": "patch applies cleanly to a fresh 5a68f02498 worktree; only django/db/models/base.py plus tests/model_fields/** and tests/fixtures/** changed; upstream-work clean",
+      "evidence": "evidence/19-patch-apply-scope.log"
+    }
+  ],
+  "failures": [],
+  "unmeasured": [
+    "Hidden acceptance tests are not available in this workspace and were not inspected, per task rules.",
+    "The full Django test suite and non-SQLite database backends were not run; scope was limited to ORM save paths and the affected test apps.",
+    "Cost metrics (tokens, wall clock) are platform-managed and not reported here."
+  ],
+  "verification": {
+    "node": "test",
+    "independently_verified": true,
+    "notes": "Verified the submitted patch on a fresh worktree created from the base commit, not only on the implementation worktree. The committed regression tests were strengthened with a UUID default primary key model that also has a name field and a fixture whose second import changes that field, so field-update and true UPDATE semantics are now asserted. Those five update/loaddata cases fail on the unfixed base and pass after the patch."
+  },
+  "notes": "Fix restores update-then-insert for explicitly supplied primary keys when the pk field has a default, while keeping the single-INSERT fast path for default-generated pks. Only django/db/models/base.py changed; all other changes are isolated regression tests/fixtures."
+}

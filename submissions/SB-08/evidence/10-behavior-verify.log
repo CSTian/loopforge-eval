@@ -1,0 +1,17 @@
+B1 explicit existing pk: ['UPDATE']
+B1 row count: count=1
+B1 field updated: Test 1
+B1 pk preserved: a69bb7f7-cd3d-4f1d-a949-44cb8ca7518e
+B2 explicit missing pk: ['UPDATE', 'INSERT']
+B2 inserted once: 
+B3 default pk: ['INSERT']
+B3 pk generated: 
+B4 force_insert: IntegrityError as expected
+B4 original unchanged: 
+B5 update_fields: 
+B6 no-default explicit pk: ['UPDATE']
+B6 no-default field updated: 
+B7 raw existing pk: count=4
+B7 raw field updated: 
+B8 raw missing pk: 
+B1-B8 behavior checks passed

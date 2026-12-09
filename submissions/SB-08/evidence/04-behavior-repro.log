@@ -1,0 +1,9 @@
+B1 explicit existing pk: UPDATE ok, count=1
+B2 explicit missing pk: queries=['UPDATE', 'INSERT'], count=1
+B3 default pk: queries=['INSERT'], count=1
+B4 force_insert explicit existing pk: IntegrityError (expected)
+B5 update_fields explicit existing pk: UPDATE ok
+B6 no-default explicit existing pk: UPDATE ok
+B7 post-construction pk assignment: UPDATE ok
+B1-B7 behavior checks passed
+EXIT:0

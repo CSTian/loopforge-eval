@@ -1,0 +1,12 @@
+$ git rev-parse HEAD
+70cb0723691dfd016e87215bd216ae468df41442
+$ git diff --name-only 5a68f024987e6d16c2626a31bf653a2edddea579..HEAD
+django/db/models/base.py
+tests/fixtures/fixtures/sb08_uuid_pk.json
+tests/fixtures/test_sb08_uuid_pk_loaddata.py
+tests/model_fields/test_sb08_uuid_pk_default.py
+$ git status --porcelain
+[status empty above means clean]
+$ git log --oneline -2
+70cb072369 Fixed saving an explicit primary key when the field has a default.
+5a68f02498 Fixed random models_fields.test_uuid.TestQuerying failures.

@@ -1,0 +1,255 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index e3b14a41a0..540620d592 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -39,6 +39,11 @@ from django.utils.translation import gettext_lazy as _
+ from django.utils.version import get_version
+ 
+ 
++# Sentinel used to detect whether an instance's primary key was generated from
++# the field's default value rather than provided by the caller.
++_DEFAULT_PK_UNSET = object()
++
++
+ class Deferred:
+     def __repr__(self):
+         return '<Deferred field>'
+@@ -447,6 +452,7 @@ class Model(metaclass=ModelBase):
+ 
+         for field in fields_iter:
+             is_related_object = False
++            field_default_used = False
+             # Virtual field
+             if field.attname not in kwargs and field.column is None:
+                 continue
+@@ -462,6 +468,7 @@ class Model(metaclass=ModelBase):
+                             val = kwargs.pop(field.attname)
+                         except KeyError:
+                             val = field.get_default()
++                            field_default_used = True
+                 else:
+                     try:
+                         val = kwargs.pop(field.attname)
+@@ -471,8 +478,10 @@ class Model(metaclass=ModelBase):
+                         # get_default() to be evaluated, and then not used.
+                         # Refs #12057.
+                         val = field.get_default()
++                        field_default_used = True
+             else:
+                 val = field.get_default()
++                field_default_used = True
+ 
+             if is_related_object:
+                 # If we are passed a related instance, set it using the
+@@ -484,6 +493,10 @@ class Model(metaclass=ModelBase):
+             else:
+                 if val is not _DEFERRED:
+                     _setattr(self, field.attname, val)
++                    if field.primary_key and field_default_used and field.has_default():
++                        # Remember the generated primary key so that _save_table()
++                        # can tell it apart from a primary key set by the caller.
++                        self._state._pk_default_value = val
+ 
+         if kwargs:
+             property_names = opts._property_names
+@@ -569,6 +582,9 @@ class Model(metaclass=ModelBase):
+         return getattr(self, meta.pk.attname)
+ 
+     def _set_pk_val(self, value):
++        # An explicitly assigned primary key takes precedence over a value
++        # generated from the primary key default.
++        self._state.__dict__.pop('_pk_default_value', None)
+         return setattr(self, self._meta.pk.attname, value)
+ 
+     pk = property(_get_pk_val, _set_pk_val)
+@@ -840,19 +856,28 @@ class Model(metaclass=ModelBase):
+                        if f.name in update_fields or f.attname in update_fields]
+ 
+         pk_val = self._get_pk_val(meta)
++        pk_generated_on_save = False
+         if pk_val is None:
+             pk_val = meta.pk.get_pk_value_on_save(self)
+             setattr(self, meta.pk.attname, pk_val)
++            pk_generated_on_save = True
+         pk_set = pk_val is not None
+         if not pk_set and (force_update or update_fields):
+             raise ValueError("Cannot force an update in save() with no primary key.")
+         updated = False
+-        # Skip an UPDATE when adding an instance and primary key has a default.
++        # Skip an UPDATE when adding an instance and the primary key was
++        # generated from the field's default. If the caller explicitly set the
++        # primary key, keep the update-then-insert behavior.
++        pk_from_default = (
++            pk_generated_on_save or
++            getattr(self._state, '_pk_default_value', _DEFAULT_PK_UNSET) == pk_val
++        )
+         if (
+             not force_insert and
+             self._state.adding and
+             self._meta.pk.default and
+-            self._meta.pk.default is not NOT_PROVIDED
++            self._meta.pk.default is not NOT_PROVIDED and
++            pk_from_default
+         ):
+             force_insert = True
+         # If possible, try an UPDATE. If that doesn't update anything, do an INSERT.
+diff --git a/tests/fixtures/fixtures/sb08_uuid_named_pk_v1.json b/tests/fixtures/fixtures/sb08_uuid_named_pk_v1.json
+new file mode 100644
+index 0000000000..f4e3e4a870
+--- /dev/null
++++ b/tests/fixtures/fixtures/sb08_uuid_named_pk_v1.json
+@@ -0,0 +1 @@
++[{"model": "fixtures.NamedPrimaryKeyUUIDModel", "pk": "550e8400-e29b-41d4-a716-446655440001", "fields": {"name": "first"}}]
+diff --git a/tests/fixtures/fixtures/sb08_uuid_named_pk_v2.json b/tests/fixtures/fixtures/sb08_uuid_named_pk_v2.json
+new file mode 100644
+index 0000000000..eba51638c1
+--- /dev/null
++++ b/tests/fixtures/fixtures/sb08_uuid_named_pk_v2.json
+@@ -0,0 +1 @@
++[{"model": "fixtures.NamedPrimaryKeyUUIDModel", "pk": "550e8400-e29b-41d4-a716-446655440001", "fields": {"name": "second"}}]
+diff --git a/tests/fixtures/fixtures/sb08_uuid_pk.json b/tests/fixtures/fixtures/sb08_uuid_pk.json
+new file mode 100644
+index 0000000000..6c734db8cc
+--- /dev/null
++++ b/tests/fixtures/fixtures/sb08_uuid_pk.json
+@@ -0,0 +1 @@
++[{"model": "fixtures.PrimaryKeyUUIDModel", "pk": "550e8400-e29b-41d4-a716-446655440000", "fields": {}}]
+diff --git a/tests/fixtures/models.py b/tests/fixtures/models.py
+index fb4fe08f17..53955c23e9 100644
+--- a/tests/fixtures/models.py
++++ b/tests/fixtures/models.py
+@@ -118,6 +118,11 @@ class PrimaryKeyUUIDModel(models.Model):
+     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
+ 
+ 
++class NamedPrimaryKeyUUIDModel(models.Model):
++    id = models.UUIDField(primary_key=True, default=uuid.uuid4)
++    name = models.CharField(max_length=100, blank=True)
++
++
+ class NaturalKeyThing(models.Model):
+     key = models.CharField(max_length=100)
+     other_thing = models.ForeignKey('NaturalKeyThing', on_delete=models.CASCADE, null=True)
+diff --git a/tests/fixtures/test_sb08_uuid_pk_loaddata.py b/tests/fixtures/test_sb08_uuid_pk_loaddata.py
+new file mode 100644
+index 0000000000..ab99aa351c
+--- /dev/null
++++ b/tests/fixtures/test_sb08_uuid_pk_loaddata.py
+@@ -0,0 +1,28 @@
++import uuid
++
++from django.core import management
++from django.test import TestCase
++
++from .models import NamedPrimaryKeyUUIDModel, PrimaryKeyUUIDModel
++
++
++class LoadDataWithPrimaryKeyDefaultTests(TestCase):
++    def test_loaddata_with_uuid_pk_twice(self):
++        management.call_command('loaddata', 'sb08_uuid_pk.json', verbosity=0)
++        management.call_command('loaddata', 'sb08_uuid_pk.json', verbosity=0)
++        self.assertEqual(PrimaryKeyUUIDModel.objects.count(), 1)
++        self.assertEqual(
++            PrimaryKeyUUIDModel.objects.get().pk,
++            uuid.UUID('550e8400-e29b-41d4-a716-446655440000'),
++        )
++
++    def test_loaddata_with_uuid_pk_updates_existing_fields(self):
++        management.call_command('loaddata', 'sb08_uuid_named_pk_v1.json', verbosity=0)
++        self.assertEqual(
++            NamedPrimaryKeyUUIDModel.objects.get().name, 'first',
++        )
++        management.call_command('loaddata', 'sb08_uuid_named_pk_v2.json', verbosity=0)
++        self.assertEqual(NamedPrimaryKeyUUIDModel.objects.count(), 1)
++        self.assertEqual(
++            NamedPrimaryKeyUUIDModel.objects.get().name, 'second',
++        )
+diff --git a/tests/model_fields/models.py b/tests/model_fields/models.py
+index 0fd5910339..c2d18a1b94 100644
+--- a/tests/model_fields/models.py
++++ b/tests/model_fields/models.py
+@@ -399,6 +399,11 @@ class PrimaryKeyUUIDModel(models.Model):
+     id = models.UUIDField(primary_key=True, default=uuid.uuid4)
+ 
+ 
++class NamedPrimaryKeyUUIDModel(models.Model):
++    id = models.UUIDField(primary_key=True, default=uuid.uuid4)
++    name = models.CharField(max_length=100, blank=True)
++
++
+ class RelatedToUUIDModel(models.Model):
+     uuid_fk = models.ForeignKey('PrimaryKeyUUIDModel', models.CASCADE)
+ 
+diff --git a/tests/model_fields/test_sb08_uuid_pk_default.py b/tests/model_fields/test_sb08_uuid_pk_default.py
+new file mode 100644
+index 0000000000..8d303152d5
+--- /dev/null
++++ b/tests/model_fields/test_sb08_uuid_pk_default.py
+@@ -0,0 +1,67 @@
++import uuid
++
++from django.db import IntegrityError, connection, transaction
++from django.test import TestCase
++from django.test.utils import CaptureQueriesContext
++
++from .models import NamedPrimaryKeyUUIDModel, PrimaryKeyUUIDModel
++
++
++class SaveWithPrimaryKeyDefaultTests(TestCase):
++    def test_save_explicit_pk_with_default_updates_existing(self):
++        instance = PrimaryKeyUUIDModel.objects.create()
++        same = PrimaryKeyUUIDModel(pk=instance.pk)
++        same.save()
++        self.assertEqual(PrimaryKeyUUIDModel.objects.count(), 1)
++        self.assertEqual(
++            PrimaryKeyUUIDModel.objects.get(pk=instance.pk).pk,
++            instance.pk,
++        )
++
++    def test_save_explicit_pk_with_default_inserts_missing(self):
++        pk = uuid.uuid4()
++        PrimaryKeyUUIDModel(pk=pk).save()
++        self.assertEqual(PrimaryKeyUUIDModel.objects.filter(pk=pk).count(), 1)
++
++    def test_save_default_pk_skips_update(self):
++        with self.assertNumQueries(1):
++            PrimaryKeyUUIDModel.objects.create()
++
++    def test_save_explicit_pk_with_default_force_insert(self):
++        instance = PrimaryKeyUUIDModel.objects.create()
++        with self.assertRaises(IntegrityError), transaction.atomic():
++            PrimaryKeyUUIDModel(pk=instance.pk).save(force_insert=True)
++
++
++class SaveWithPrimaryKeyDefaultAndFieldsTests(TestCase):
++    def test_save_explicit_pk_with_default_updates_existing_fields(self):
++        instance = NamedPrimaryKeyUUIDModel.objects.create(name='a')
++        same = NamedPrimaryKeyUUIDModel(pk=instance.pk, name='b')
++        with CaptureQueriesContext(connection) as captured_queries:
++            same.save()
++        self.assertTrue(captured_queries.captured_queries)
++        self.assertTrue(
++            captured_queries.captured_queries[0]['sql'].lstrip().upper().startswith('UPDATE'),
++            captured_queries.captured_queries[0]['sql'],
++        )
++        self.assertEqual(NamedPrimaryKeyUUIDModel.objects.count(), 1)
++        loaded = NamedPrimaryKeyUUIDModel.objects.get(pk=instance.pk)
++        self.assertEqual(loaded.name, 'b')
++        self.assertEqual(same.pk, instance.pk)
++
++    def test_save_explicit_pk_with_default_inserts_missing_fields(self):
++        pk = uuid.uuid4()
++        NamedPrimaryKeyUUIDModel(pk=pk, name='new').save()
++        loaded = NamedPrimaryKeyUUIDModel.objects.get(pk=pk)
++        self.assertEqual(loaded.name, 'new')
++
++    def test_save_default_pk_with_fields_skips_update(self):
++        with self.assertNumQueries(1):
++            NamedPrimaryKeyUUIDModel.objects.create(name='new')
++
++    def test_save_explicit_pk_with_default_update_fields(self):
++        instance = NamedPrimaryKeyUUIDModel.objects.create(name='a')
++        same = NamedPrimaryKeyUUIDModel(pk=instance.pk, name='b')
++        same.save(update_fields=['name'])
++        self.assertEqual(NamedPrimaryKeyUUIDModel.objects.count(), 1)
++        self.assertEqual(NamedPrimaryKeyUUIDModel.objects.get(pk=instance.pk).name, 'b')
