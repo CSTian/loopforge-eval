@@ -1,7 +1,9 @@
-$ PYTHONPATH=lib:... MPLBACKEND=agg python3 - <<PY
-import numpy as np; import matplotlib; matplotlib.use("agg"); import matplotlib.pyplot as plt
+$ PYTHONPATH=lib:/workspace/.agentflow/tmp/sb16-pylibs MPLBACKEND=agg python3 - <<PY
+import numpy as np
+import matplotlib; matplotlib.use("agg"); import matplotlib.pyplot as plt
 rng = np.random.RandomState(19680801); data = rng.rand(10)
 _, bins, _ = plt.hist(data, "auto", range=(0, 1), density=True); print(bins)
+print(f"first={bins[0]:g} last={bins[-1]:g}")
 PY
 [0.  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1. ]
 first=0 last=1

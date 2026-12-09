@@ -1,6 +1,6 @@
-$ PYTHONPATH=lib:... MPLBACKEND=agg python3 -m pytest -p no:cacheprovider -q <existing non-image hist tests>
+$ PYTHONPATH=lib:/workspace/.agentflow/tmp/sb16-pylibs MPLBACKEND=agg python3 -m pytest -p no:cacheprovider -q lib/matplotlib/tests/test_axes.py -k "hist and not png and not pdf and not svg and not test_hist_density_with_range and not test_hist_normed_with_range and not test_hist_no_density_with_range and not test_hist_density_with_explicit_bins_and_range"
 Matplotlib is not built with the correct FreeType version to run tests.  Set local_freetype=True in setup.cfg and rebuild. Expect many image comparison failures below. Expected freetype version 2.6.1. Found freetype version 2.12.1. Freetype build type is not local
-...........                                                              [100%]
+...............s..                                                       [100%]
 =============================== warnings summary ===============================
 lib/matplotlib/__init__.py:121
   /workspace/upstream-work/lib/matplotlib/__init__.py:121: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
@@ -14,14 +14,16 @@ lib/matplotlib/testing/decorators.py:313
   /workspace/upstream-work/lib/matplotlib/testing/decorators.py:313: PytestUnknownMarkWarning: Unknown pytest.mark.baseline_images - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     @pytest.mark.baseline_images(baseline_images)
 
+lib/matplotlib/tests/test_axes.py::test_hist_emptydata
 lib/matplotlib/tests/test_axes.py::test_hist_auto_bins
   /workspace/.agentflow/tmp/sb16-pylibs/numpy/core/fromnumeric.py:3202: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray.
     return asarray(a).size
 
+lib/matplotlib/tests/test_axes.py::test_hist_emptydata
 lib/matplotlib/tests/test_axes.py::test_hist_auto_bins
   /workspace/upstream-work/lib/matplotlib/cbook/__init__.py:1420: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray.
     X = np.atleast_1d(X.T if isinstance(X, np.ndarray) else np.asarray(X))
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-11 passed, 5 warnings in 0.34s
+17 passed, 1 skipped, 645 deselected, 7 warnings in 0.44s
 EXIT=0

@@ -14,10 +14,13 @@
 
 ## 验证结果
 - 新增 12 个参数化测试：12 passed，exit 0。
-- 既有非 image hist 测试（auto/nan/empty/datetime/unequal bins/normed-density）：11 passed，exit 0。
-- `-k hist` 全量：39 passed, 23 skipped, 9 failed，exit 1；9 个失败全部为 image comparison，
-  原因是本地 freetype 2.12.1 与仓库期望 2.6.1 不一致（构建时已警告），非逻辑回归。
-- `compileall` exit 0；`git diff --check` exit 0；`patch.diff` 在干净 base `git apply --check` exit 0。
+- 既有非 image hist 测试（排除 12 个新增用例）：17 passed, 1 skipped，exit 0；基线同为 17 passed, 1 skipped。
+- `-k hist` 全量：39 passed, 23 skipped, 9 failed，exit 1；基线（a3e2897bfa）为 27 passed, 23 skipped, 9 failed，
+  失败集合完全相同。9 个失败 = 8 个 freetype image comparison（2.12.1 vs 2.6.1）+ 1 个 Python 3.11
+  兼容性失败（`test_hist_stacked_stepfilled[png]`：`BoundArguments.arguments` 返回 dict，无 `move_to_end`）。
+- 实现节点选取的 11 个既有非 image 用例曾 11 passed；本次独立复跑的非 image 全量为 17 passed/1 skipped。
+- `compileall` exit 0；`git diff --check` exit 0；`patch.diff` 与 `git diff base..HEAD` 逐字一致；
+  干净 base `git apply --check` exit 0。
 - 隐藏 FAIL_TO_PASS / PASS_TO_PASS 不可见，未运行，acceptance 记 null。
 
 ## 风险/未完成

@@ -1,5 +1,8 @@
-$ git -C /workspace/.agentflow/tmp/sb16-clean rev-parse HEAD
-a3e2897bfaf9eaac1d6649da535c4e721c89fa69
-
-$ git -C /workspace/.agentflow/tmp/sb16-clean apply --check /workspace/loopforge-eval/submissions/SB-16/patch.diff
+$ tmp=$(mktemp -d /tmp/sb16-apply-XXXXXX)
+$ git -C /workspace/upstream-work worktree add --detach "$tmp" a3e2897bfaf9eaac1d6649da535c4e721c89fa69
+Preparing worktree (detached HEAD a3e2897)
+HEAD is now at a3e2897 Merge pull request #13981 from anntzer/testclean
+$ git -C "$tmp" apply --check /workspace/loopforge-eval/submissions/SB-16/patch.diff
+EXIT=0
+$ git -C /workspace/upstream-work worktree remove --force "$tmp"
 EXIT=0

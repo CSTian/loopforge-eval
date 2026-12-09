@@ -1,4 +1,4 @@
-$ PYTHONPATH=lib:... MPLBACKEND=agg python3 -m pytest -p no:cacheprovider -q lib/matplotlib/tests/test_axes.py -k hist
+$ PYTHONPATH=lib:/workspace/.agentflow/tmp/sb16-pylibs MPLBACKEND=agg python3 -m pytest -p no:cacheprovider -q lib/matplotlib/tests/test_axes.py -k hist
 Matplotlib is not built with the correct FreeType version to run tests.  Set local_freetype=True in setup.cfg and rebuild. Expect many image comparison failures below. Expected freetype version 2.6.1. Found freetype version 2.12.1. Freetype build type is not local
 .ss...ss.F...................ss.ss.FssFss.FFssFssFssFss.....Fss.....s..  [100%]
 =================================== FAILURES ===================================
@@ -31,12 +31,12 @@ ______________________ test_hist_stacked_stepfilled[png] _______________________
 lib/matplotlib/tests/test_axes.py:3093: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-ax = <matplotlib.axes._subplots.AxesSubplot object at 0x7fe10f786850>
+ax = <matplotlib.axes._subplots.AxesSubplot object at 0x7f9a71912090>
 data = {'x': (array([1.        , 1.10526316, 1.21052632, 1.31578947, 1.42105263,
        1.52631579, 1.63157895, 1.73684211, 1...4694,  8.57142857,  8.7755102 ,  8.97959184,
         9.18367347,  9.3877551 ,  9.59183673,  9.79591837, 10.        ]))}
 args = ('x',), kwargs = {'histtype': 'stepfilled', 'stacked': True}
-bound = <BoundArguments (self=<matplotlib.axes._subplots.AxesSubplot object at 0x7fe10f786850>, x=(array([1.        , 1.105263...gn='mid', orientation='vertical', rwidth=None, log=False, color=None, label='x', stacked=True, normed=None, kwargs={})>
+bound = <BoundArguments (self=<matplotlib.axes._subplots.AxesSubplot object at 0x7f9a71912090>, x=(array([1.        , 1.105263...gn='mid', orientation='vertical', rwidth=None, log=False, color=None, label='x', stacked=True, normed=None, kwargs={})>
 needs_label = True, auto_label = 'x', k = 'stacked', v = True
 all_kwargs = {'align': 'mid', 'bins': None, 'bottom': None, 'color': None, ...}
 label = 'x'
@@ -170,5 +170,19 @@ FAILED lib/matplotlib/tests/test_axes.py::test_hist_stacked_stepfilled_alpha[png
 FAILED lib/matplotlib/tests/test_axes.py::test_hist_stacked_step[png] - matpl...
 FAILED lib/matplotlib/tests/test_axes.py::test_hist_stacked_density[png] - ma...
 FAILED lib/matplotlib/tests/test_axes.py::test_hist_stacked_bar[png] - matplo...
-9 failed, 39 passed, 23 skipped, 592 deselected, 23 warnings in 2.49s
+9 failed, 39 passed, 23 skipped, 592 deselected, 23 warnings in 2.47s
 EXIT=1
+
+Failure classification (9 total):
+- 8 x matplotlib.testing.exceptions.ImageComparisonFailure due to local freetype 2.12.1
+  vs expected 2.6.1: test_hist_density[png], test_hist_offset[png],
+  test_hist_step_horiz[png], test_hist_stacked_weighted[png],
+  test_hist_stacked_stepfilled_alpha[png], test_hist_stacked_step[png],
+  test_hist_stacked_density[png], test_hist_stacked_bar[png].
+- 1 x AttributeError: 'dict' object has no attribute 'move_to_end' (Python 3.11
+  compatibility in lib/matplotlib/__init__.py:1609): test_hist_stacked_stepfilled[png];
+  it fails during argument binding, before image comparison.
+
+Baseline control on a3e2897bfaf9eaac1d6649da535c4e721c89fa69 (same built extensions):
+9 failed, 27 passed, 23 skipped, 592 deselected - same 9 failure node ids as above.
+Fixed tree: 9 failed, 39 passed, 23 skipped, 592 deselected (+12 new tests).
