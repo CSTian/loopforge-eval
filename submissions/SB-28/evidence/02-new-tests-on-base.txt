@@ -3,16 +3,16 @@
 # Expected: test_collect_symlink_dir[True/False] fail (link dir skipped); ignore tests pass.
 
 FF..                                                                     [100%]
-=================================== FAILURES ===================================
-________________________ test_collect_symlink_dir[True] ________________________
 
-use_pkg = True
-testdir = <Testdir local('/workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-4/test_collect_symlink_dir0')>
+# Key excerpt from the [True] failure; the [False] failure is identical in shape:
+E       Failed: nomatch: 'sub/test_file.py::test_file PASSED*'
+E           and: 'collecting ... collected 1 item'
+E       fnmatch: 'sub/test_file.py::test_file PASSED*'
+E          with: 'sub/test_file.py::test_file PASSED                                       [100%]'
+E       nomatch: 'symlink/test_file.py::test_file PASSED*'
+E       remains unmatched: 'symlink/test_file.py::test_file PASSED*'
 
-    @pytest.mark.parametrize("use_pkg", (True, False))
-...
-============================== 1 passed in 0.00s ===============================
-=========================== short test summary info ============================
+# Summary:
 FAILED testing/test_symlink_dir_collection.py::test_collect_symlink_dir[True]
 FAILED testing/test_symlink_dir_collection.py::test_collect_symlink_dir[False]
 2 failed, 2 passed in 0.09s
