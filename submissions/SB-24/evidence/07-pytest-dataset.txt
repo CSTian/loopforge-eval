@@ -1,0 +1,34 @@
+$ pwd
+/workspace/upstream-work
+$ PYTHONPATH=/workspace/upstream-work /tmp/xarray-venv/bin/python -m pytest xarray/tests/test_dataset.py -q -k 'merge or update'
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+xarray/__init__.py:1
+  /workspace/upstream-work/xarray/__init__.py:1: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    import pkg_resources
+
+xarray/core/dask_array_compat.py:61
+xarray/core/dask_array_compat.py:61
+  /workspace/upstream-work/xarray/core/dask_array_compat.py:61: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(dask_version) > LooseVersion("2.9.0"):
+
+xarray/core/pdcompat.py:45
+  /workspace/upstream-work/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(pd.__version__) < "0.25.0":
+
+../../tmp/xarray-venv/lib/python3.11/site-packages/setuptools/_distutils/version.py:345
+  /tmp/xarray-venv/lib/python3.11/site-packages/setuptools/_distutils/version.py:345: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+xarray/tests/test_dataset.py::TestDataset::test_merge_multiindex_level
+  /tmp/xarray-venv/lib/python3.11/site-packages/pandas/core/indexes/multi.py:643: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    codes = cartesian_product(codes)
+
+xarray/tests/test_dataset.py::TestDataset::test_merge_multiindex_level
+xarray/tests/test_dataset.py::TestDataset::test_merge_multiindex_level
+  /tmp/xarray-venv/lib/python3.11/site-packages/pandas/core/reshape/util.py:60: DeprecationWarning: `product` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `prod` instead.
+    return [
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 930 deselected, 8 warnings in 0.53s
+exit=0

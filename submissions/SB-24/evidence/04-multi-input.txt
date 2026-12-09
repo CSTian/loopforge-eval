@@ -1,0 +1,6 @@
+$ pwd
+/workspace/upstream-work
+$ PYTHONPATH=/workspace/upstream-work /tmp/xarray-venv/bin/python /workspace/loopforge-eval/submissions/SB-24/evidence/check_multi_input.py
+PASS: A4 first-object attrs preserved, all 3 inputs isolated
+  result.attrs = {'a': 'd', 'new': 1}
+exit=0

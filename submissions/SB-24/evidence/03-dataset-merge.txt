@@ -1,0 +1,8 @@
+$ pwd
+/workspace/upstream-work
+$ PYTHONPATH=/workspace/upstream-work /tmp/xarray-venv/bin/python /workspace/loopforge-eval/submissions/SB-24/evidence/check_dataset_merge.py
+PASS: A3 Dataset.merge/Dataset.update attrs isolated
+  ds1.attrs = {'a': 'b'}
+  ds2.attrs = {'a': 'c'}
+  merged.attrs = {'a': 'd'}
+exit=0
