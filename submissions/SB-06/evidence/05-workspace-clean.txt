@@ -1,0 +1,3 @@
+$ cd /workspace/upstream-work && git status --porcelain
+(empty output)
+exit=0

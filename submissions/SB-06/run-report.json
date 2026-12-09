@@ -1,0 +1,66 @@
+{
+  "run_id": null,
+  "arm": null,
+  "task_id": "SB-06",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": { "passed": 12, "total": 12 },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 8,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 102,
+    "deletions": 0,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      { "name": "explore", "min": 1, "tokens": null },
+      { "name": "plan", "min": 1, "tokens": null },
+      { "name": "code", "min": 2, "tokens": null },
+      { "name": "test", "min": 1, "tokens": null },
+      { "name": "fix", "min": 1, "tokens": null },
+      { "name": "review", "min": 1, "tokens": null },
+      { "name": "deliver", "min": 1, "tokens": null }
+    ],
+    "retries": 0,
+    "rework_cycles": 0,
+    "blockers": []
+  },
+  "quality": { "self_confidence": 0.9 },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Pre-existing explicit values() on a participant keeps its own select list (intentional boundary A7).",
+      "Hidden SWE-bench FAIL_TO_PASS/PASS_TO_PASS tests are not available locally; only the repository test suites were run.",
+      "Python 3.12 required a temporary Django 3.0 test environment and --parallel 1 for broad runs."
+    ],
+    "notes": "acceptance counts the 12 local DoD/AC checks (AC-1..AC-12); the hidden harness was not run. All evidence is under submissions/SB-06/evidence/."
+  }
+}

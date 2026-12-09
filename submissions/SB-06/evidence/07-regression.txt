@@ -1,0 +1,12 @@
+$ cd /workspace/upstream-work && PYTHONPATH=. /tmp/django-venv/bin/python tests/runtests.py queries -v 1 --parallel 1
+
+--- output tail ---
+Creating test database for alias 'default'...
+.........................sss..s...................s.................s.......s...........................x......s.............x...................................................................................................................................................................s...................................................................................
+----------------------------------------------------------------------
+Ran 373 tests in 0.584s
+
+OK (skipped=9, expected failures=2)
+Destroying test database for alias 'default'...
+Testing against Django installed in '/workspace/upstream-work/django'
+System check identified no issues (1 silenced).

@@ -1,0 +1,9 @@
+$ cd /workspace/upstream-work && git diff --name-only a7038adbd02c916315b16939b835f021c2ee8880..HEAD
+
+django/db/models/sql/compiler.py
+tests/queries/test_qs_combinators.py
+
+$ git diff --stat a7038adbd02c916315b16939b835f021c2ee8880..HEAD
+ django/db/models/sql/compiler.py     |  4 ++
+ tests/queries/test_qs_combinators.py | 98 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 102 insertions(+)

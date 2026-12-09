@@ -1,0 +1,55 @@
+$ cd /workspace/upstream-work && PYTHONPATH=. /tmp/django-venv/bin/python tests/runtests.py queries.test_qs_combinators -v 2
+
+39:ERROR: test_union_with_values_does_not_pollute_original_queryset (queries.test_qs_combinators.QuerySetSetOperationTests.test_union_with_values_does_not_pollute_original_queryset)
+62:FAIL: test_difference_with_values_list_multiple_columns_then_subset (queries.test_qs_combinators.QuerySetSetOperationTests.test_difference_with_values_list_multiple_columns_then_subset)
+84:FAIL: test_intersection_with_values_list_multiple_columns_then_subset (queries.test_qs_combinators.QuerySetSetOperationTests.test_intersection_with_values_list_multiple_columns_then_subset)
+106:FAIL: test_union_with_annotated_values_list_multiple_columns_then_subset (queries.test_qs_combinators.QuerySetSetOperationTests.test_union_with_annotated_values_list_multiple_columns_then_subset)
+125:FAIL: test_union_with_extra_values_list_multiple_columns_then_subset (queries.test_qs_combinators.QuerySetSetOperationTests.test_union_with_extra_values_list_multiple_columns_then_subset)
+144:FAIL: test_union_with_values_forms_uses_latest_column_selection (queries.test_qs_combinators.QuerySetSetOperationTests.test_union_with_values_forms_uses_latest_column_selection)
+158:FAIL: test_union_with_values_list_changes_on_same_combined_query (queries.test_qs_combinators.QuerySetSetOperationTests.test_union_with_values_list_changes_on_same_combined_query)
+177:FAIL: test_union_with_values_list_multiple_columns_then_subset (queries.test_qs_combinators.QuerySetSetOperationTests.test_union_with_values_list_multiple_columns_then_subset)
+196:FAIL: test_union_with_values_list_subset_then_multiple_columns (queries.test_qs_combinators.QuerySetSetOperationTests.test_union_with_values_list_subset_then_multiple_columns)
+215:Ran 35 tests in 0.031s
+217:FAILED (failures=8, errors=1, skipped=2)
+
+--- output tail ---
+    Creating table queries_fk3
+    Creating table queries_basea
+    Creating table queries_identifier
+    Creating table queries_program
+    Creating table queries_channel
+    Creating table queries_book
+    Creating table queries_chapter
+    Creating table queries_paragraph
+    Creating table queries_page
+    Creating table queries_myobject
+    Creating table queries_order
+    Creating table queries_orderitem
+    Creating table queries_baseuser
+    Creating table queries_task
+    Creating table queries_staff
+    Creating table queries_staffuser
+    Creating table queries_ticket21203parent
+    Creating table queries_ticket21203child
+    Creating table queries_person
+    Creating table queries_company
+    Creating table queries_employment
+    Creating table queries_school
+    Creating table queries_student
+    Creating table queries_classroom
+    Creating table queries_teacher
+    Creating table queries_ticket23605aparent
+    Creating table queries_ticket23605a
+    Creating table queries_ticket23605b
+    Creating table queries_ticket23605c
+    Creating table Individual
+    Creating table RelatedIndividual
+    Creating table queries_customdbcolumn
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (1 silenced).
