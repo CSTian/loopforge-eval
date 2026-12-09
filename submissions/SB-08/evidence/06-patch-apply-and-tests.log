@@ -1,0 +1,10 @@
+Creating test database for alias 'default'...
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK
+Destroying test database for alias 'default'...
+Testing against Django installed in '/tmp/sb08-verify/django'
+System check identified no issues (0 silenced).
+EXIT:0

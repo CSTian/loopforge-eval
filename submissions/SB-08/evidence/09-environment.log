@@ -1,0 +1,9 @@
+$ python3 --version
+Python 3.11.2
+$ python3 -c "import asgiref, pytz, sqlparse, sqlite3; print(...)"
+asgiref 3.2.10
+pytz 2019.3
+sqlparse 0.3.1
+sqlite3 3.40.1
+$ uname -a
+Linux 112da662af63 5.15.0-107-generic #117-Ubuntu SMP Fri Apr 26 12:26:49 UTC 2024 x86_64 GNU/Linux
