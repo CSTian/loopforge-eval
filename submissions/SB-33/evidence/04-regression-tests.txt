@@ -1,0 +1,67 @@
+# Regression run - tests/test_ext_autodoc.py
+
+## Patched source
+
+```
+$ cd upstream-work && .tmp-sb33/venv/bin/python -m pytest tests/test_ext_autodoc.py -q -rs
+exit=1
+tests/test_ext_autodoc.py: 66 warnings
+  /workspace/upstream-work/sphinx/jinja2glue.py:186: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['accesskey'] = contextfunction(accesskey)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_ext_autodoc.py:1981: cython is not installed
+3 failed, 64 passed, 1 skipped, 144 warnings in 1.66s
+```
+
+## Pristine base source (identical environment, PYTHONPATH points at extracted base tree)
+
+```
+$ cd upstream-work && PYTHONPATH=/workspace/.tmp-sb33/base-work .tmp-sb33/venv/bin/python -m pytest tests/test_ext_autodoc.py -q
+exit=1
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ext_autodoc.py::test_enum_class - AssertionError: assert ['...
+FAILED tests/test_ext_autodoc.py::test_coroutine - AssertionError: assert [''...
+FAILED tests/test_ext_autodoc.py::test_autodoc_TypeVar - AssertionError: asse...
+3 failed, 64 passed, 1 skipped, 144 warnings in 1.68s
+```
+
+The same 3 failures are present on pristine base, so they are pre-existing Python 3.11 / dependency
+incompatibilities, not regressions from this patch:
+
+- `test_enum_class` - enum signature rendering differs on Python 3.11.
+- `test_coroutine` - coroutine introspection rendering differs on Python 3.11.
+- `test_autodoc_TypeVar` - typing repr differs on Python 3.11.
+- `test_cython` is skipped because Cython/pyximport is not installed in the isolated venv.
+
+64 passed, including the pre-existing module-`__all__` tests `test_autodoc_ignore_module_all`.
+
+## Targeted module-selection tests (patched)
+
+```
+$ .tmp-sb33/venv/bin/python -m pytest tests/test_ext_autodoc.py -q -k 'ignore_module_all or member_order'
+exit=0
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 65 deselected, 18 warnings in 0.20s
+```
+
+## tests/test_util_inspect.py (patched vs base)
+
+```
+$ .tmp-sb33/venv/bin/python -m pytest tests/test_util_inspect.py -q
+exit=1
+=========================== short test summary info ============================
+FAILED tests/test_util_inspect.py::test_signature_annotations - AssertionErro...
+1 failed, 36 passed, 32 warnings in 0.30s
+
+$ PYTHONPATH=/workspace/.tmp-sb33/base-work .tmp-sb33/venv/bin/python -m pytest tests/test_util_inspect.py -q
+exit=1
+=========================== short test summary info ============================
+FAILED tests/test_util_inspect.py::test_signature_annotations - AssertionErro...
+1 failed, 36 passed, 32 warnings in 0.22s
+```
+
+The single `test_signature_annotations` failure is also present on pristine base (Python 3.11 typing repr);
+`sphinx.util.inspect.getall()` itself is untouched by the patch.

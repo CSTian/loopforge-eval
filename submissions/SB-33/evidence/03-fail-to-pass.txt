@@ -1,0 +1,98 @@
+# FAIL_TO_PASS reproduction (AC-1 / AC-2)
+
+A minimal Sphinx project is included in `evidence/repro/` (8 automodule scenarios, text builder).
+The same project was built twice: once with pristine base source (`git archive` of b19bce97) and once
+with source produced by applying `patch.diff` to that pristine base. The only difference is this patch.
+
+## 1) Pristine base build - bug reproduced
+
+```
+$ PYTHONPATH=.tmp-sb33/base-work .tmp-sb33/venv/bin/python -m sphinx -b text -q submissions/SB-33/evidence/repro .tmp-sb33/rebuild-base
+exit=0
+
+Empty list
+==========
+
+Module with an empty __all__ (list).
+
+empty_list.bar()
+
+   bar docstring.
+
+empty_list.baz()
+
+   baz docstring.
+
+empty_list.foo()
+
+   foo docstring.
+
+
+Empty tuple
+===========
+
+Module with an empty __all__ (tuple).
+
+empty_tuple.bar()
+
+   bar docstring.
+
+empty_tuple.baz()
+
+   baz docstring.
+
+empty_tuple.foo()
+
+   foo docstring.
+
+
+No __all__
+```
+
+Both the empty-list and empty-tuple modules wrongly emit all three members.
+
+## 2) Patched build - bug fixed
+
+```
+$ PYTHONPATH=.tmp-sb33/apply-work .tmp-sb33/venv/bin/python -m sphinx -b text -q submissions/SB-33/evidence/repro .tmp-sb33/rebuild-patched
+exit=0
+
+Empty list
+==========
+
+Module with an empty __all__ (list).
+
+
+Empty tuple
+===========
+
+Module with an empty __all__ (tuple).
+
+
+No __all__
+```
+
+No member directives are emitted for either empty `__all__`; module heading/docstring remain.
+
+## 3) Machine assertion against the same output
+
+```
+$ .tmp-sb33/venv/bin/python submissions/SB-33/evidence/repro_assert.py .tmp-sb33/rebuild-base/index.txt .tmp-sb33/rebuild-base.log
+FAIL
+ - Empty list: unexpected 'empty_list.foo('
+ - Empty list: unexpected 'empty_list.bar('
+ - Empty list: unexpected 'empty_list.baz('
+ - Empty tuple: unexpected 'empty_tuple.foo('
+ - Empty tuple: unexpected 'empty_tuple.bar('
+ - Empty tuple: unexpected 'empty_tuple.baz('
+exit=1
+
+$ .tmp-sb33/venv/bin/python submissions/SB-33/evidence/repro_assert.py .tmp-sb33/rebuild-patched/index.txt .tmp-sb33/rebuild-patched.log
+PASS: all SB-33 expectations met (8 sections checked)
+exit=0
+```
+
+The assertion script checks all 8 sections: AC-1 empty list, AC-2 empty tuple, AC-3 missing `__all__`,
+AC-4 non-empty `__all__`, AC-5 `:ignore-module-all:`, AC-6 two invalid-`__all__` cases, plus explicit
+`:members: foo` regression (FR-7). It also validates the two expected warnings and that no `__all__`
+warning is raised for the empty declarations.

@@ -1,0 +1,24 @@
+# V7 - patch generation and apply check
+
+```
+$ git -C upstream-work diff b19bce971e82f2497d67fdacdeca8db08ae0ba56..HEAD > submissions/SB-33/patch.diff
+exit=0
+
+$ sha256sum submissions/SB-33/patch.diff
+69901acd3f16f334272748e77da294bdf3c8036c87a2382d310ca78a65e17942  /workspace/loopforge-eval/submissions/SB-33/patch.diff
+
+$ git apply --stat submissions/SB-33/patch.diff
+ CHANGES                        |    1 +
+ sphinx/ext/autodoc/__init__.py |    2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+$ git -C upstream-work diff --name-only b19bce971e82f2497d67fdacdeca8db08ae0ba56..HEAD
+CHANGES
+sphinx/ext/autodoc/__init__.py
+
+# apply check against a pristine base tree extracted from the base commit
+$ cd /workspace/.tmp-sb33/base-work && git apply --check submissions/SB-33/patch.diff
+exit=0
+```
+
+Only `sphinx/ext/autodoc/__init__.py` and `CHANGES` are touched; no files under `tests/`.
