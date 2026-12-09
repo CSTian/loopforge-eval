@@ -1,0 +1,80 @@
+$ cd /workspace/upstream-work && PYTHONPATH=. /workspace/.venv/bin/python -m pytest xarray/tests/test_dataset.py -q
+........................................................................ [  4%]
+................................xX.........s......................s..... [  9%]
+..........................................s............................. [ 14%]
+..............................s......................................... [ 19%]
+...ss....ss.........................................ssssssssssssssssssss [ 24%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...... [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+..................ssssssssssssssss...................................... [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+..................................ssssssssssssssss...................... [ 74%]
+........................................................................ [ 79%]
+........................................................................ [ 84%]
+........................................................................ [ 89%]
+........................................................................ [ 94%]
+.........................................XXXX......ss..ss..ss........... [ 99%]
+ssss.                                                                    [100%]
+=============================== warnings summary ===============================
+xarray/tests/test_dataset.py: 24 warnings
+  /workspace/.venv/lib/python3.11/site-packages/pandas/core/indexes/multi.py:643: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    codes = cartesian_product(codes)
+
+xarray/tests/test_dataset.py: 49 warnings
+  /workspace/.venv/lib/python3.11/site-packages/pandas/core/reshape/util.py:60: DeprecationWarning: `product` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `prod` instead.
+    return [
+
+xarray/tests/test_dataset.py::TestDataset::test_constructor_pandas_single
+  /workspace/upstream-work/xarray/core/merge.py:490: FutureWarning: iteritems is deprecated and will be removed in a future version. Use .items instead.
+    obj = dict(obj.iteritems())
+
+xarray/tests/test_dataset.py::TestDataset::test_categorical_reindex
+  /workspace/.venv/lib/python3.11/site-packages/pandas/core/algorithms.py:522: DeprecationWarning: np.find_common_type is deprecated.  Please use `np.result_type` or `np.promote_types`.
+  See https://numpy.org/devdocs/release/1.25.0-notes.html and the docs for more information.  (Deprecated NumPy 1.25)
+    common = np.find_common_type([values.dtype, comps_array.dtype], [])
+
+xarray/tests/test_dataset.py::TestDataset::test_reindex_method
+xarray/tests/test_dataset.py::TestDataset::test_reindex_method
+xarray/tests/test_dataset.py::TestDataset::test_reindex_method
+xarray/tests/test_dataset.py::TestDataset::test_reindex_method
+xarray/tests/test_dataset.py::TestDataset::test_reindex_method
+xarray/tests/test_dataset.py::TestDataset::test_reindex_method
+xarray/tests/test_dataset.py::TestDataset::test_drop_index_labels
+  /workspace/.venv/lib/python3.11/site-packages/pandas/core/dtypes/cast.py:1641: DeprecationWarning: np.find_common_type is deprecated.  Please use `np.result_type` or `np.promote_types`.
+  See https://numpy.org/devdocs/release/1.25.0-notes.html and the docs for more information.  (Deprecated NumPy 1.25)
+    return np.find_common_type(types, [])
+
+xarray/tests/test_dataset.py::TestDataset::test_unstack
+xarray/tests/test_dataset.py::TestDataset::test_unstack
+xarray/tests/test_dataset.py::TestDataset::test_unstack
+xarray/tests/test_dataset.py::TestDataset::test_stack_unstack_fast
+xarray/tests/test_dataset.py::TestDataset::test_stack_unstack_fast
+xarray/tests/test_dataset.py::TestDataset::test_stack_unstack_slow
+xarray/tests/test_dataset.py::TestDataset::test_stack_unstack_slow
+  /workspace/.venv/lib/python3.11/site-packages/numpy/core/numeric.py:407: RuntimeWarning: invalid value encountered in cast
+    multiarray.copyto(res, fill_value, casting='unsafe')
+
+xarray/tests/test_dataset.py::TestDataset::test_to_and_from_dataframe
+xarray/tests/test_dataset.py::TestDataset::test_to_and_from_dataframe
+xarray/tests/test_dataset.py::TestDataset::test_to_and_from_dataframe
+xarray/tests/test_dataset.py::TestDataset::test_to_and_from_dataframe
+xarray/tests/test_dataset.py::TestDataset::test_convert_dataframe_with_many_types_and_multiindex
+  /workspace/upstream-work/xarray/core/dataset.py:5866: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    index = self.coords.to_index([*ordered_dims])
+
+xarray/tests/test_dataset.py: 12 warnings
+  /workspace/upstream-work/xarray/core/common.py:1371: PendingDeprecationWarning: dropping variables using `drop` will be deprecated; using drop_vars is encouraged.
+    cond_wdim = cond.drop(var for var in cond if dim not in cond[var].dims)
+
+xarray/tests/test_dataset.py::TestDataset::test_unary_ops
+  /workspace/upstream-work/xarray/core/duck_array_ops.py:173: RuntimeWarning: invalid value encountered in cast
+    return data.astype(dtype, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1303 passed, 136 skipped, 1 xfailed, 5 xpassed, 107 warnings in 31.72s
+[exit code: 0]

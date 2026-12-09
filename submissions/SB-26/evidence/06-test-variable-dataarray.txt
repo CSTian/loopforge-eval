@@ -1,0 +1,89 @@
+$ cd /workspace/upstream-work && PYTHONPATH=. /workspace/.venv/bin/python -m pytest xarray/tests/test_variable.py xarray/tests/test_dataarray.py -q
+......................x.......................................XX.X.....X [  4%]
+X.X.....XX.X.....XX.X.....XX.X.......................................... [  8%]
+.......................s................................................ [ 12%]
+.....s.s...............................x................................ [ 16%]
+..xX.X.....xX.X.....xx.X.....xx.X.....xx.X......................xxxX.... [ 20%]
+...........Xs......................x.................................... [ 25%]
+...........sssssssssssssssssssssssssssssssssssssssssssssssssssssss...... [ 29%]
+..............ssssssss.................................................. [ 33%]
+.................................................x...................... [ 37%]
+...........s............................................................ [ 41%]
+.............ss........sss..................xX...........s.............. [ 45%]
+......................ss....ss................................x......... [ 50%]
+..x.....................................x.......x....................... [ 54%]
+..............ssssssssssssssssssssssssssssssssssss...................... [ 58%]
+........................................................................ [ 62%]
+........................................................................ [ 66%]
+........................................................................ [ 70%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 83%]
+........................................................................ [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 96%]
+..........sssssssssssssssssssssssssssssssssssssss.............ssss..     [100%]
+=============================== warnings summary ===============================
+xarray/tests/test_variable.py: 10 warnings
+xarray/tests/test_dataarray.py: 315 warnings
+  /workspace/.venv/lib/python3.11/site-packages/pandas/core/indexes/multi.py:643: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    codes = cartesian_product(codes)
+
+xarray/tests/test_variable.py: 23 warnings
+xarray/tests/test_dataarray.py: 613 warnings
+  /workspace/.venv/lib/python3.11/site-packages/pandas/core/reshape/util.py:60: DeprecationWarning: `product` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `prod` instead.
+    return [
+
+xarray/tests/test_dataarray.py::TestDataArray::test_constructor_from_self_described
+xarray/tests/test_dataarray.py::TestDataArray::test_sel_method
+xarray/tests/test_dataarray.py::TestDataArray::test_reindex_method
+xarray/tests/test_dataarray.py::TestDataArray::test_reindex_method
+xarray/tests/test_dataarray.py::TestDataArray::test_reindex_method
+xarray/tests/test_dataarray.py::TestDataArray::test_to_dataframe
+xarray/tests/test_dataarray.py::TestDataArray::test_to_dataframe
+  /workspace/.venv/lib/python3.11/site-packages/pandas/core/dtypes/cast.py:1641: DeprecationWarning: np.find_common_type is deprecated.  Please use `np.result_type` or `np.promote_types`.
+  See https://numpy.org/devdocs/release/1.25.0-notes.html and the docs for more information.  (Deprecated NumPy 1.25)
+    return np.find_common_type(types, [])
+
+xarray/tests/test_dataarray.py::TestDataArray::test_selection_multiindex_remove_unused
+xarray/tests/test_dataarray.py::TestDataArray::test_selection_multiindex_remove_unused
+xarray/tests/test_dataarray.py::TestDataArray::test_selection_multiindex_from_level
+xarray/tests/test_dataarray.py::TestDataArray::test_stack_unstack
+xarray/tests/test_dataarray.py::TestDataArray::test_stack_unstack
+  /workspace/.venv/lib/python3.11/site-packages/numpy/core/numeric.py:407: RuntimeWarning: invalid value encountered in cast
+    multiarray.copyto(res, fill_value, casting='unsafe')
+
+xarray/tests/test_dataarray.py::TestDataArray::test_coords_to_index
+  /workspace/upstream-work/xarray/tests/test_dataarray.py:1385: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    actual = da.coords.to_index()
+
+xarray/tests/test_dataarray.py::TestDataArray::test_coords_to_index
+  /workspace/upstream-work/xarray/tests/test_dataarray.py:1391: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    actual = da.coords.to_index(["y", "x"])
+
+xarray/tests/test_dataarray.py::TestDataArray::test_to_dataframe
+xarray/tests/test_dataarray.py::TestDataArray::test_to_dataframe
+xarray/tests/test_dataarray.py::TestDataArray::test_to_and_from_series
+  /workspace/upstream-work/xarray/core/dataarray.py:3036: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    index = self.coords.to_index()
+
+xarray/tests/test_dataarray.py::TestDataArray::test_to_dataframe
+xarray/tests/test_dataarray.py::TestDataArray::test_to_dataframe
+xarray/tests/test_dataarray.py::TestDataArray::test_to_dataframe
+xarray/tests/test_dataarray.py::TestDataArray::test_to_dataframe_multiindex
+xarray/tests/test_dataarray.py::TestDataArray::test_to_dataframe_0length
+xarray/tests/test_dataarray.py::TestDataArray::test_to_and_from_series
+  /workspace/upstream-work/xarray/core/dataset.py:5866: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    index = self.coords.to_index([*ordered_dims])
+
+xarray/tests/test_dataarray.py: 22 warnings
+  /workspace/upstream-work/xarray/core/nputils.py:170: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+    out[-1] = resid if resid.size > 0 else np.nan
+
+xarray/tests/test_dataarray.py: 12 warnings
+  /workspace/.venv/lib/python3.11/site-packages/numpy/core/fromnumeric.py:88: RuntimeWarning: invalid value encountered in reduce
+    return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1522 passed, 157 skipped, 20 xfailed, 25 xpassed, 1018 warnings in 19.87s
+[exit code: 0]

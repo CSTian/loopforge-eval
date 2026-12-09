@@ -1,0 +1,54 @@
+diff --git a/xarray/core/common.py b/xarray/core/common.py
+index 3c328f42..d201e821 100644
+--- a/xarray/core/common.py
++++ b/xarray/core/common.py
+@@ -2023,7 +2023,10 @@ def get_chunksizes(
+ 
+     chunks: dict[Any, tuple[int, ...]] = {}
+     for v in variables:
+-        if hasattr(v.data, "chunks"):
++        # Use the lazy wrapper (``Variable._data``) instead of ``Variable.data``:
++        # the latter materializes lazily loaded backends (e.g. zarr) via
++        # ``np.asarray`` just to check for a ``chunks`` attribute.
++        if hasattr(v._data, "chunks"):
+             for dim, c in v.chunksizes.items():
+                 if dim in chunks and c != chunks[dim]:
+                     raise ValueError(
+diff --git a/xarray/core/variable.py b/xarray/core/variable.py
+index 2d115ff0..cfb07166 100644
+--- a/xarray/core/variable.py
++++ b/xarray/core/variable.py
+@@ -1015,7 +1015,7 @@ class Variable(AbstractArray, NdimSizeLenMixin, VariableArithmetic):
+         xarray.unify_chunks
+         """
+         if hasattr(self._data, "chunks"):
+-            return Frozen({dim: c for dim, c in zip(self.dims, self.data.chunks)})
++            return Frozen({dim: c for dim, c in zip(self.dims, self._data.chunks)})
+         else:
+             return {}
+ 
+diff --git a/xarray/tests/test_dataset.py b/xarray/tests/test_dataset.py
+index e3ab430a..058ba16b 100644
+--- a/xarray/tests/test_dataset.py
++++ b/xarray/tests/test_dataset.py
+@@ -1049,6 +1049,20 @@ class TestDataset:
+         with pytest.raises(ValueError, match=r"some chunks"):
+             data.chunk({"foo": 10})
+ 
++    def test_chunks_does_not_load_data(self) -> None:
++        store = InaccessibleVariableDataStore()
++        create_test_data().dump_to_store(store)
++        ds = open_dataset(store)
++
++        # sanity check: this backend must fail if data is actually read
++        with pytest.raises(UnexpectedDataAccess):
++            ds["var1"].values
++
++        # both properties must be pure metadata access
++        assert ds.chunks == {}
++        assert ds.chunksizes == {}
++        assert ds["var1"].variable.chunksizes == {}
++
+     @requires_dask
+     def test_dask_is_lazy(self) -> None:
+         store = InaccessibleVariableDataStore()

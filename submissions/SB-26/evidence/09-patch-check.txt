@@ -1,0 +1,14 @@
+$ git worktree add --detach /workspace/.agentflow/tmp/sb26-base-check cc183652bf6e1273e985e1c4b3cba79c896c1193
+Preparing worktree (detached HEAD cc183652)
+HEAD is now at cc183652 resolve the timeouts on RTD (#6727)
+[git worktree add exit code: 0]
+$ cd /workspace/.agentflow/tmp/sb26-base-check && git apply --check /workspace/loopforge-eval/submissions/SB-26/patch.diff
+[git apply --check exit code: 0]
+$ git apply /workspace/loopforge-eval/submissions/SB-26/patch.diff
+[git apply exit code: 0]
+$ PYTHONPATH=. /workspace/.venv/bin/python -m pytest xarray/tests/test_dataset.py::TestDataset::test_chunks_does_not_load_data -q
+.                                                                        [100%]
+1 passed in 0.38s
+[pytest exit code: 0]
+$ git worktree remove --force /workspace/.agentflow/tmp/sb26-base-check
+[git worktree remove exit code: 0]

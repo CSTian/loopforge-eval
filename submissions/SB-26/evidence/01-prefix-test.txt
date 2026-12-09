@@ -1,0 +1,55 @@
+$ cd /workspace/upstream-work && PYTHONPATH=. /workspace/.venv/bin/python -m pytest xarray/tests/test_dataset.py::TestDataset::test_chunks_does_not_load_data -q
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________ TestDataset.test_chunks_does_not_load_data __________________
+
+self = <xarray.tests.test_dataset.TestDataset object at 0x7f6688109b10>
+
+    def test_chunks_does_not_load_data(self) -> None:
+        store = InaccessibleVariableDataStore()
+        create_test_data().dump_to_store(store)
+        ds = open_dataset(store)
+    
+        # sanity check: this backend must fail if data is actually read
+        with pytest.raises(UnexpectedDataAccess):
+            ds["var1"].values
+    
+        # both properties must be pure metadata access
+>       assert ds.chunks == {}
+
+/workspace/upstream-work/xarray/tests/test_dataset.py:1062: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/workspace/upstream-work/xarray/core/dataset.py:2138: in chunks
+    return get_chunksizes(self.variables.values())
+/workspace/upstream-work/xarray/core/common.py:2026: in get_chunksizes
+    if hasattr(v.data, "chunks"):
+/workspace/upstream-work/xarray/core/variable.py:342: in data
+    return self.values
+/workspace/upstream-work/xarray/core/variable.py:515: in values
+    return _as_array_or_item(self._data)
+/workspace/upstream-work/xarray/core/variable.py:255: in _as_array_or_item
+    data = np.asarray(data)
+/workspace/upstream-work/xarray/core/indexing.py:646: in __array__
+    self._ensure_cached()
+/workspace/upstream-work/xarray/core/indexing.py:643: in _ensure_cached
+    self.array = NumpyIndexingAdapter(np.asarray(self.array))
+/workspace/upstream-work/xarray/core/indexing.py:616: in __array__
+    return np.asarray(self.array, dtype=dtype)
+/workspace/upstream-work/xarray/core/indexing.py:517: in __array__
+    return np.asarray(array[self.key], dtype=None)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = InaccessibleArray(array=array([[ 0.02265866, -0.10574447, -1.91328229,  0.80115179, -0.79490725,
+         0.35978987, ...216, -0.55106107, -0.98010384, -0.84237297,  0.17604608,
+        -0.91170353, -0.90620573,  0.25864847,  0.62972159]]))
+key = BasicIndexer((slice(None, None, None), slice(None, None, None)))
+
+    def __getitem__(self, key):
+>       raise UnexpectedDataAccess("Tried accessing data")
+E       xarray.tests.UnexpectedDataAccess: Tried accessing data
+
+/workspace/upstream-work/xarray/tests/__init__.py:142: UnexpectedDataAccess
+=========================== short test summary info ============================
+FAILED xarray/tests/test_dataset.py::TestDataset::test_chunks_does_not_load_data
+1 failed in 0.69s
+[exit code: 1]
