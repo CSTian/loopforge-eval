@@ -1,0 +1,15 @@
+variant: base
+source : /tmp/sb15_base_decorators.py
+mode   : logic-level stub (real decorators.py control flow, fake units)
+  [FAIL    ] AC-1 constructor -> None: AttributeError: 'NoneType' object has no attribute 'to'
+  [FAIL    ] AC-2 function -> None: AttributeError: 'NoneType' object has no attribute 'to'
+  [FAIL    ] AC-3 kwargs decorator -> None: AttributeError: 'NoneType' object has no attribute 'to'
+  [PASS    ] AC-4 -> u.deg conversion: value=1.0 unit=deg
+  [expected-exception] AC-5 wrong unit -> UnitsError: UnitsError
+  [expected-exception] AC-6 non-Quantity -> TypeError: TypeError
+  [PASS    ] AC-7 no return annotation: unit=arcsec to_calls=[]
+  [FAIL    ] FR-3 -> None returning Quantity: AttributeError: 'NoneType' object has no attribute 'name'
+  [PASS    ] REG None default passthrough: returned None
+  [PASS    ] FR-6 equivalencies form: unit=deg
+  [PASS    ] FR-8 wraps metadata: name/doc=('documented', 'docstring marker')
+RESULT: 4 scenario(s) did not match base expectations

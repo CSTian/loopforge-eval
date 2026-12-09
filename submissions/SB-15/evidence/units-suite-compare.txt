@@ -1,0 +1,15 @@
+# astropy/units/tests full-suite comparison: base vs fixed
+
+base (732d89c):
+4 failed, 1766 passed, 5 skipped, 6 xfailed, 27 errors in 7.29s
+fixed (df1561c):
+4 failed, 1766 passed, 5 skipped, 6 xfailed, 27 errors in 7.59s
+
+## diff of (FAILED|ERROR) test IDs (message stripped)
+(no differences: identical set of 31 failing/erroring tests)
+
+## known environment causes (not related to quantity_input)
+- 27 errors: pytest 7 PytestRemovedIn8Warning for nose-style setup(); astropy's strict warning config turns this into an error
+- test_arrays: NumPy 1.26 refuses unsafe structured-array cast (2018 astropy expected older NumPy)
+- test_quantity_from_table / test_assign_slice_with_quantity_like: astropy._erfa C extension not built (source-tree test run relies on the test-only _compiler shim only)
+- TestUfuncCoverage::test_coverage: NumPy 1.26 adds matmul/clip to the covered-ufunc set

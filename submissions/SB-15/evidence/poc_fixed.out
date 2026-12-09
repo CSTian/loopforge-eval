@@ -1,0 +1,12 @@
+astropy from: /workspace/upstream-work/astropy/units/__init__.py
+[PASS] AC-1 constructor __init__(voltage: u.V) -> None: ok
+[PASS] AC-2 plain function -> None: ok
+[PASS] AC-3 @quantity_input(voltage=u.V) + -> None: ok
+[PASS] AC-4 existing -> u.deg conversion: ok
+[PASS] AC-5 wrong unit still raises UnitsError: ok
+[PASS] AC-6 bare number still raises TypeError: ok
+[PASS] AC-7 no return annotation is unchanged: ok
+[PASS] FR-3 -> None returning Quantity is not converted: ok
+[PASS] REG None default parameter: ok
+[PASS] REG equivalencies decorator form: ok
+RESULT: 10 passed, 0 failed

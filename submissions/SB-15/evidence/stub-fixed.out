@@ -1,0 +1,15 @@
+variant: fixed
+source : /tmp/sb15_fixed_decorators.py
+mode   : logic-level stub (real decorators.py control flow, fake units)
+  [PASS    ] AC-1 constructor -> None: voltage unit=V
+  [PASS    ] AC-2 function -> None: returned None
+  [PASS    ] AC-3 kwargs decorator -> None: voltage unit=V
+  [PASS    ] AC-4 -> u.deg conversion: value=1.0 unit=deg
+  [expected-exception] AC-5 wrong unit -> UnitsError: UnitsError
+  [expected-exception] AC-6 non-Quantity -> TypeError: TypeError
+  [PASS    ] AC-7 no return annotation: unit=arcsec to_calls=[]
+  [PASS    ] FR-3 -> None returning Quantity: unit=arcsec to_calls=[]
+  [PASS    ] REG None default passthrough: returned None
+  [PASS    ] FR-6 equivalencies form: unit=deg
+  [PASS    ] FR-8 wraps metadata: name/doc=('documented', 'docstring marker')
+RESULT: all scenarios matched fixed expectations
