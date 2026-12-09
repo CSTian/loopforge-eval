@@ -1,0 +1,17 @@
+# AC-4 extended: full preprocessing test directory on final patch
+$ PYTHONPATH=/workspace/sb31-verify python -m pytest sklearn/preprocessing/tests/ -q
+........................................................................ [ 19%]
+........................s.s.s.s...........s.s........................... [ 39%]
+........................................................................ [ 59%]
+..........................................................sss........... [ 79%]
+...s................s...........s....................................... [ 99%]
+..                                                                       [100%]
+=========================== short test summary info ============================
+SKIPPED [4] /workspace/sb31-verify/sklearn/preprocessing/tests/test_data.py:868: 'with_mean=True' cannot be used with sparse matrix.
+SKIPPED [2] /workspace/sb31-verify/sklearn/preprocessing/tests/test_data.py:1075: RobustScaler cannot center sparse matrix
+SKIPPED [3] /workspace/sb31-verify/sklearn/preprocessing/tests/test_encoders.py:321: could not import 'pandas': No module named 'pandas'
+SKIPPED [1] /workspace/sb31-verify/sklearn/preprocessing/tests/test_encoders.py:502: could not import 'pandas': No module named 'pandas'
+SKIPPED [1] /workspace/sb31-verify/sklearn/preprocessing/tests/test_encoders.py:670: could not import 'pandas': No module named 'pandas'
+SKIPPED [1] /workspace/sb31-verify/sklearn/preprocessing/tests/test_function_transformer.py:202: could not import 'pandas': No module named 'pandas'
+350 passed, 12 skipped, 8 warnings in 4.55s
+EXIT=0

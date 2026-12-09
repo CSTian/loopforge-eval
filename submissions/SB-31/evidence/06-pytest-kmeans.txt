@@ -1,0 +1,125 @@
+# AC-4 (regression): KMeans test module
+
+## Full module: one environment-only failure, reproduced on BASE code too
+# Regression: KMeans module on final patch (full)
+$ PYTHONPATH=/workspace/sb31-verify python -m pytest sklearn/cluster/tests/test_k_means.py -q
+...........F............................................................ [ 59%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+______________________ test_k_means_plus_plus_init_2_jobs ______________________
+
+    @if_safe_multiprocessing_with_blas
+    def test_k_means_plus_plus_init_2_jobs():
+>       km = KMeans(init="k-means++", n_clusters=n_clusters, n_jobs=2,
+                    random_state=42).fit(X)
+
+sklearn/cluster/tests/test_k_means.py:239: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sklearn/cluster/k_means_.py:962: in fit
+    k_means(
+sklearn/cluster/k_means_.py:388: in k_means
+    results = Parallel(n_jobs=n_jobs, verbose=0)(
+sklearn/externals/joblib/parallel.py:930: in __call__
+    self.retrieve()
+sklearn/externals/joblib/parallel.py:833: in retrieve
+    self._output.extend(job.get(timeout=self.timeout))
+sklearn/externals/joblib/_parallel_backends.py:521: in wrap_future_result
+    return future.result(timeout=timeout)
+../.agentflow/private-home/dsh-gbd-auto-implement/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/concurrent/futures/_base.py:444: in result
+    return self.__get_result()
+../.agentflow/private-home/dsh-gbd-auto-implement/.local/share/uv/python/cpython-3.8-linux-x86_64-gnu/lib/python3.8/concurrent/futures/_base.py:389: in __get_result
+    raise self._exception
+sklearn/externals/joblib/externals/loky/_base.py:625: in _invoke_callbacks
+    callback(self)
+sklearn/externals/joblib/parallel.py:309: in __call__
+    self.parallel.dispatch_next()
+sklearn/externals/joblib/parallel.py:731: in dispatch_next
+    if not self.dispatch_one_batch(self._original_iterator):
+sklearn/externals/joblib/parallel.py:759: in dispatch_one_batch
+    self._dispatch(tasks)
+sklearn/externals/joblib/parallel.py:716: in _dispatch
+    job = self._backend.apply_async(batch, callback=cb)
+sklearn/externals/joblib/_parallel_backends.py:510: in apply_async
+    future = self._workers.submit(SafeFunction(func))
+sklearn/externals/joblib/externals/loky/reusable_executor.py:150: in submit
+    return super(_ReusablePoolExecutor, self).submit(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sklearn.externals.joblib.externals.loky.reusable_executor._ReusablePoolExecutor object at 0x7f78549dc4f0>
+fn = <sklearn.externals.joblib._parallel_backends.SafeFunction object at 0x7f78548b8520>
+args = (), kwargs = {}
+
+    def submit(self, fn, *args, **kwargs):
+        with self._flags.shutdown_lock:
+            if self._flags.broken is not None:
+>               raise self._flags.broken
+E               sklearn.externals.joblib.externals.loky.process_executor.TerminatedWorkerError: A worker process managed by the executor was unexpectedly terminated. This could be caused by a segmentation fault while calling the function or by an excessive memory usage causing the Operating System to kill the worker. The exit codes of the workers are {EXIT(1)}
+
+sklearn/externals/joblib/externals/loky/process_executor.py:1022: TerminatedWorkerError
+----------------------------- Captured stdout call -----------------------------
+
+
+--------------------------------------------------------------------------------
+LokyProcess-1 failed with traceback: 
+--------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/sb31-verify/sklearn/externals/joblib/externals/loky/backend/popen_loky_posix.py", line 200, in <module>
+    process_obj = pickle.load(from_parent)
+TypeError: an integer is required (got type bytes)
+
+
+--------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+LokyProcess-2 failed with traceback: 
+--------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/sb31-verify/sklearn/externals/joblib/externals/loky/backend/popen_loky_posix.py", line 200, in <module>
+    process_obj = pickle.load(from_parent)
+TypeError: an integer is required (got type bytes)
+
+
+--------------------------------------------------------------------------------
+------------------------------ Captured log call -------------------------------
+ERROR    concurrent.futures:_base.py:627 exception calling callback for <Future at 0x7f78549eecd0 state=finished raised TerminatedWorkerError>
+Traceback (most recent call last):
+  File "/workspace/sb31-verify/sklearn/externals/joblib/externals/loky/_base.py", line 625, in _invoke_callbacks
+    callback(self)
+  File "/workspace/sb31-verify/sklearn/externals/joblib/parallel.py", line 309, in __call__
+    self.parallel.dispatch_next()
+  File "/workspace/sb31-verify/sklearn/externals/joblib/parallel.py", line 731, in dispatch_next
+    if not self.dispatch_one_batch(self._original_iterator):
+  File "/workspace/sb31-verify/sklearn/externals/joblib/parallel.py", line 759, in dispatch_one_batch
+    self._dispatch(tasks)
+  File "/workspace/sb31-verify/sklearn/externals/joblib/parallel.py", line 716, in _dispatch
+    job = self._backend.apply_async(batch, callback=cb)
+  File "/workspace/sb31-verify/sklearn/externals/joblib/_parallel_backends.py", line 510, in apply_async
+    future = self._workers.submit(SafeFunction(func))
+  File "/workspace/sb31-verify/sklearn/externals/joblib/externals/loky/reusable_executor.py", line 150, in submit
+    return super(_ReusablePoolExecutor, self).submit(
+  File "/workspace/sb31-verify/sklearn/externals/joblib/externals/loky/process_executor.py", line 1022, in submit
+    raise self._flags.broken
+sklearn.externals.joblib.externals.loky.process_executor.TerminatedWorkerError: A worker process managed by the executor was unexpectedly terminated. This could be caused by a segmentation fault while calling the function or by an excessive memory usage causing the Operating System to kill the worker. The exit codes of the workers are {EXIT(1)}
+1 failed, 120 passed, 15 warnings in 11.10s
+EXIT=1
+
+----------------------------------------------------------------------
+
+## Same module excluding the environment-incompatible multiprocessing test
+# Regression: KMeans module excluding environment-incompatible multiprocessing test
+$ PYTHONPATH=/workspace/sb31-verify python -m pytest sklearn/cluster/tests/test_k_means.py -q -k 'not test_k_means_plus_plus_init_2_jobs'
+........................................................................ [ 60%]
+................................................                         [100%]
+120 passed, 1 deselected, 14 warnings in 10.20s
+EXIT=0
+
+----------------------------------------------------------------------
+
+## The failing test on BASE code (no KBinsDiscretizer patch) in the same env
+   -> identical loky/pickle failure, proving it is unrelated to this fix.
+LokyProcess-1 failed with traceback: 
+TypeError: an integer is required (got type bytes)
+TypeError: an integer is required (got type bytes)
+1 failed in 0.82s
+EXIT=1

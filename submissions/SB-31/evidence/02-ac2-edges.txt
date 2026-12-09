@@ -1,0 +1,22 @@
+# AC-2: parametrized bin-edge ordering and consistency
+
+# ac2_edges.py on final patch
+$ PYTHONPATH=/workspace/sb31-verify python /workspace/sb31-work/ac2_edges.py
+AC-2 PASS: 34 edge/consistency checks
+EXIT=0
+
+Covered: n_bins=2..6; issue single feature; random 1/3-feature data; scalar
+and per-feature array n_bins; constant feature; fit_transform vs fit().transform();
+monotonic non-decreasing edges, length n_bins_+1, endpoints equal column min/max,
+ordinal ranges and monotonicity when rows are sorted by feature value.
+
+----------------------------------------------------------------------
+
+# Extended AC-2 check (test node)
+$ PYTHONPATH=/workspace/sb31-verify python /workspace/sb31-work/ac2_extended.py
+AC-2 extended PASS: 66 checks
+EXIT=0
+
+Extended coverage: n_bins=2..8; integer/duplicate data; descending data;
+n_samples == n_bins; scalar and array n_bins; constant column still
+n_bins_==1 and bin_edges_==[-inf, inf]; out-of-range transform clipped.

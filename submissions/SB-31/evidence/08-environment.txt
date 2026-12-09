@@ -1,0 +1,33 @@
+# Environment used for verification
+
+Python interpreter: /workspace/.venv-sb31/bin/python (uv-managed CPython 3.8.20)
+Upstream source: /workspace/upstream-work at base a061ada + fix commit 700a446
+Independent verification tree: /workspace/sb31-verify (copy of HEAD, .git removed)
+
+$ python -m pip list (relevant packages)
+Cython         0.29.36
+joblib         0.14.1
+numpy          1.17.3
+pip            23.0.1
+pytest         5.4.3
+scipy          1.4.1
+setuptools     56.0.0
+
+scikit-learn version from source: __version__ = '0.21.dev0'
+
+Build: cd /workspace/upstream-work && python setup.py build_ext --inplace -j 24
+Build exit: 0 (full log /workspace/build-sklearn.log)
+
+## Python 3.8 compatibility shim (LOCAL ONLY, not in patch.diff)
+The base commit's vendored joblib/cloudpickle cannot import on Python 3.8.
+Verification copies only add the missing posonlyargcount argument:
+
+--- a/sklearn/externals/joblib/externals/cloudpickle/cloudpickle.py
++++ b/sklearn/externals/joblib/externals/cloudpickle/cloudpickle.py
+@@ -146,6 +146,7 @@ def _make_cell_set_template_code():
+         return types.CodeType(
+             co.co_argcount,
++            0,  # co_posonlyargcount on Python 3.8
+             co.co_kwonlyargcount,
+
+This shim is not part of patch.diff; upstream-work git status is empty.

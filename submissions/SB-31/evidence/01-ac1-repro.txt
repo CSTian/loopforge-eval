@@ -1,0 +1,28 @@
+# AC-1: issue reproduction on BASE (fails) and on the final patch (passes)
+
+Verification tree: /workspace/sb31-verify (clean copy of upstream-work HEAD 700a446,
+with a temporary local-only Python 3.8 cloudpickle shim; shim is NOT in patch.diff).
+
+# AC-1 base reproduction (temporary restore of a061ada version)
+$ PYTHONPATH=/workspace/sb31-verify python /workspace/sb31-work/ac1_repro.py
+Traceback (most recent call last):
+  File "/workspace/sb31-work/ac1_repro.py", line 6, in <module>
+    Xt = est.fit_transform(X)
+  File "/workspace/sb31-verify/sklearn/base.py", line 476, in fit_transform
+    return self.fit(X, **fit_params).transform(X)
+  File "/workspace/sb31-verify/sklearn/preprocessing/_discretization.py", line 255, in transform
+    Xt[:, jj] = np.digitize(Xt[:, jj] + eps, bin_edges[jj][1:])
+  File "<__array_function__ internals>", line 5, in digitize
+  File "/workspace/.venv-sb31/lib/python3.8/site-packages/numpy/lib/function_base.py", line 4807, in digitize
+    raise ValueError("bins must be monotonically increasing or decreasing")
+ValueError: bins must be monotonically increasing or decreasing
+EXIT=1
+
+----------------------------------------------------------------------
+
+# AC-1 after final patch
+$ PYTHONPATH=/workspace/sb31-verify python /workspace/sb31-work/ac1_repro.py
+AC-1 PASS
+Xt = [0. 0. 1. 2. 3. 4.]
+bin_edges = [ 0.     1.125  2.5    6.     9.5   10.   ]
+EXIT=0

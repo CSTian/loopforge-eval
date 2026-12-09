@@ -1,0 +1,17 @@
+# AC-3: encode modes and inverse_transform consistency
+
+# ac3_encode_inverse.py on final patch
+$ PYTHONPATH=/workspace/sb31-verify python /workspace/sb31-work/ac3_encode_inverse.py
+AC-3 PASS: encode onehot/onehot-dense/ordinal + inverse round-trip
+EXIT=0
+
+----------------------------------------------------------------------
+
+# Independent AC-3 check with bin_edges_ snapshot (test node)
+$ PYTHONPATH=/workspace/sb31-verify python /workspace/sb31-work/ac3_independent.py
+AC-3 independent PASS: ordinal/manual digitize, inverse centers, onehot equivalence
+EXIT=0
+
+The second check snapshots bin_edges_ before inverse_transform, recomputes
+ordinal bins with np.digitize from the snapshot, and compares inverse_transform
+against the ascending edge midpoints; it also re-checks onehot equivalence.

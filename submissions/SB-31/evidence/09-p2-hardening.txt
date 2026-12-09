@@ -1,0 +1,66 @@
+# P2 hardening: floating-point round-off in degenerate KMeans solutions
+
+The original candidate fix (sort centers only) still failed for some legal
+inputs where KMeans produces degenerate/duplicate clusters: a midpoint can
+land 1 ulp outside [min, max], so bin_edges_ is non-monotonic and np.digitize
+raises. The test node reproduced this with the review's seed-92 case.
+
+## (A) Previous sort-only patch: FAILS on the seed-92 case
+# Same P2 case on the previous sort-only patch (pre-hardening), for contrast
+$ PYTHONPATH=/workspace/sb31-verify python /workspace/sb31-work/p2_repro.py
+/workspace/sb31-verify/sklearn/cluster/k_means_.py:962: ConvergenceWarning: Number of distinct clusters (4) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  k_means(
+/workspace/sb31-verify/sklearn/cluster/k_means_.py:962: ConvergenceWarning: Number of distinct clusters (5) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  k_means(
+/workspace/sb31-verify/sklearn/cluster/k_means_.py:962: ConvergenceWarning: Number of distinct clusters (5) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  k_means(
+n,p,nb= 6 3 6
+Traceback (most recent call last):
+  File "/workspace/sb31-work/p2_repro.py", line 10, in <module>
+    Xt = est.fit_transform(X)
+  File "/workspace/sb31-verify/sklearn/base.py", line 476, in fit_transform
+    return self.fit(X, **fit_params).transform(X)
+  File "/workspace/sb31-verify/sklearn/preprocessing/_discretization.py", line 258, in transform
+    Xt[:, jj] = np.digitize(Xt[:, jj] + eps, bin_edges[jj][1:])
+  File "<__array_function__ internals>", line 5, in digitize
+  File "/workspace/.venv-sb31/lib/python3.8/site-packages/numpy/lib/function_base.py", line 4807, in digitize
+    raise ValueError("bins must be monotonically increasing or decreasing")
+ValueError: bins must be monotonically increasing or decreasing
+EXIT=1
+
+## (B) Final patch (sort + clip + maximum.accumulate): PASSES
+# P2 regression: degenerate KMeans clusters (review seed 92)
+$ PYTHONPATH=/workspace/sb31-verify python /workspace/sb31-work/p2_repro.py
+/workspace/sb31-verify/sklearn/cluster/k_means_.py:962: ConvergenceWarning: Number of distinct clusters (4) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  k_means(
+/workspace/sb31-verify/sklearn/cluster/k_means_.py:962: ConvergenceWarning: Number of distinct clusters (5) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  k_means(
+/workspace/sb31-verify/sklearn/cluster/k_means_.py:962: ConvergenceWarning: Number of distinct clusters (5) found smaller than n_clusters (6). Possibly due to duplicate points in X.
+  k_means(
+n,p,nb= 6 3 6
+PASS (6, 3)
+0 min diff 0.0 negative False [-2.2   -2.2   -1.4    0.075  1.025  1.3    1.3  ]
+1 min diff 0.0 negative False [-2.6   -2.2   -1.1    0.025  0.575  0.7    0.7  ]
+2 min diff 0.0 negative False [-0.4   -0.4   -0.3   -0.15   0.125  0.575  0.8  ]
+EXIT=0
+
+## (C) 500-case randomized stress, previous sort-only patch
+# 500-case randomized edge stress on previous sort-only patch (pre-hardening)
+$ PYTHONPATH=/workspace/sb31-verify python /workspace/sb31-work/stress_edges.py
+cases=500 errors=6 negative_diff=3 endpoint_bad=0
+error_seeds= [100, 103, 135, 382, 387, 460]
+negative_seeds= [181, 279, 352]
+EXIT=0
+
+## (D) 500-case randomized stress, final patch
+# stress_edges.py on final patch
+$ PYTHONPATH=/workspace/sb31-verify python /workspace/sb31-work/stress_edges.py
+cases=500 errors=0 negative_diff=0 endpoint_bad=0
+error_seeds= []
+negative_seeds= []
+EXIT=0
+
+Generator: seeds 0..499; random n in [2,39], p in [1,4], n_bins in
+[2, min(10,n)]; randn rounded to 1/2 decimals, random integers, raw randn,
+and duplicated rows. Final patch: 0 exceptions, 0 negative diffs, 0 endpoint
+violations. Sort-only patch: 6 ValueError, 3 negative diffs.
