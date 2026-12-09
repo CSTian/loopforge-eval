@@ -1,0 +1,6 @@
+$ cd /workspace/upstream-work
+$ SETUPTOOLS_SCM_PRETEND_VERSION=5.1.dev0 /workspace/.venv310/bin/python -m pytest astropy/io/ascii/tests/test_html.py -q
+Internet access disabled
+........s......................                                          [100%]
+30 passed, 1 skipped in 0.18s
+exit=0

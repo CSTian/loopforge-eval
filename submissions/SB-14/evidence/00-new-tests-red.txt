@@ -1,0 +1,78 @@
+Internet access disabled
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_write_table_html_formats_callable ____________________
+
+    def test_write_table_html_formats_callable():
+        """HTML output applies a callable ``formats`` entry to a 1-d column."""
+        t = Table([(1.23875234858e-24, 3.2348748432e-15), (2, 4)], names=('a', 'b'))
+        out = StringIO()
+        t.write(out, format='html', formats={'a': lambda x: f'{x:.2e}'})
+        output = out.getvalue()
+    
+>       assert '<td>1.24e-24</td>' in output
+E       assert '<td>1.24e-24</td>' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...>2</td>\n   </tr>\n   <tr>\n    <td>3.2348748432e-15</td>\n    <td>4</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+
+/workspace/upstream-work/astropy/io/ascii/tests/test_html.py:740: AssertionError
+_____________________ test_write_table_html_formats_string _____________________
+
+    def test_write_table_html_formats_string():
+        """``ascii.write`` applies a format string ``formats`` entry."""
+        t = Table({'a': [1.23456, 2.34567]})
+        out = StringIO()
+        ascii.write(t, out, format='html', formats={'a': '%.2f'})
+        output = out.getvalue()
+    
+>       assert '<td>1.23</td>' in output
+E       assert '<td>1.23</td>' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...>\n   <tr>\n    <td>1.23456</td>\n   </tr>\n   <tr>\n    <td>2.34567</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+
+/workspace/upstream-work/astropy/io/ascii/tests/test_html.py:752: AssertionError
+____________________ test_write_table_html_formats_multicol ____________________
+
+    def test_write_table_html_formats_multicol():
+        """``formats`` is applied to each cell split out of a 2-d column."""
+        t = Table([np.array([[1.11, 2.22], [3.33, 4.44]])], names=['a'])
+        out = StringIO()
+        t.write(out, format='html', formats={'a': '%.1f'})
+        output = out.getvalue()
+    
+        assert '<th colspan="2">a</th>' in output
+        for value in ('1.1', '2.2', '3.3', '4.4'):
+>           assert f'<td>{value}</td>' in output
+E           assert '<td>1.1</td>' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...   <td>2.22</td>\n   </tr>\n   <tr>\n    <td>3.33</td>\n    <td>4.44</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+
+/workspace/upstream-work/astropy/io/ascii/tests/test_html.py:765: AssertionError
+_____________________ test_write_table_html_formats_escape _____________________
+
+    def test_write_table_html_formats_escape():
+        """Formatted values are still HTML-escaped before being written."""
+        t = Table({'a': [1]})
+        out = StringIO()
+        t.write(out, format='html', formats={'a': lambda x: '<b>x</b>'})
+        output = out.getvalue()
+    
+>       assert '&lt;b&gt;x&lt;/b&gt;' in output
+E       assert '&lt;b&gt;x&lt;/b&gt;' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...   <tr>\n     <th>a</th>\n    </tr>\n   </thead>\n   <tr>\n    <td>1</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+
+/workspace/upstream-work/astropy/io/ascii/tests/test_html.py:788: AssertionError
+__________________ test_write_table_html_formats_fill_values ___________________
+
+    def test_write_table_html_formats_fill_values():
+        """``fill_values`` matches the formatted string, not the raw value."""
+        t = Table({'a': [1.234, 2.345]})
+        out = StringIO()
+        t.write(out, format='html', formats={'a': '%.2f'},
+                fill_values=[('1.23', 'X')])
+        output = out.getvalue()
+    
+>       assert '<td>X</td>' in output
+E       assert '<td>X</td>' in '<html>\n <head>\n  <meta charset="utf-8"/>\n  <meta content="text/html;charset=UTF-8" http-equiv="Content-type"/>\n <...head>\n   <tr>\n    <td>1.234</td>\n   </tr>\n   <tr>\n    <td>2.345</td>\n   </tr>\n  </table>\n </body>\n</html>\n\n'
+
+/workspace/upstream-work/astropy/io/ascii/tests/test_html.py:800: AssertionError
+=========================== short test summary info ============================
+FAILED astropy/io/ascii/tests/test_html.py::test_write_table_html_formats_callable
+FAILED astropy/io/ascii/tests/test_html.py::test_write_table_html_formats_string
+FAILED astropy/io/ascii/tests/test_html.py::test_write_table_html_formats_multicol
+FAILED astropy/io/ascii/tests/test_html.py::test_write_table_html_formats_escape
+FAILED astropy/io/ascii/tests/test_html.py::test_write_table_html_formats_fill_values
+5 failed, 26 deselected in 0.12s

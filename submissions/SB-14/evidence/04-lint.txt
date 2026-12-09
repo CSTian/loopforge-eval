@@ -1,0 +1,3 @@
+$ cd /workspace/upstream-work
+$ /workspace/.venv310/bin/python -m flake8 astropy/io/ascii/html.py astropy/io/ascii/tests/test_html.py
+exit=0

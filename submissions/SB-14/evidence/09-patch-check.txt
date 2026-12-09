@@ -1,0 +1,7 @@
+$ git -C /workspace/upstream-work worktree add --detach /workspace/patch-check 19cc80471739bcb67b7e8099246b391c355023ee
+$ git -C /workspace/patch-check apply --check submissions/SB-14/patch.diff
+(command run and output captured below)
+exit=0
+
+$ git apply --reverse --check submissions/SB-14/patch.diff  # in upstream-work at HEAD
+exit=0

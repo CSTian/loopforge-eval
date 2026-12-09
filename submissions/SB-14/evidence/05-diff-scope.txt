@@ -1,0 +1,10 @@
+$ cd /workspace/upstream-work
+$ git diff --name-only 19cc80471739bcb67b7e8099246b391c355023ee..HEAD
+astropy/io/ascii/html.py
+astropy/io/ascii/tests/test_html.py
+exit=0
+
+$ git diff --stat 19cc80471739bcb67b7e8099246b391c355023ee..HEAD
+ astropy/io/ascii/html.py            |  4 +++
+ astropy/io/ascii/tests/test_html.py | 71 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 75 insertions(+)

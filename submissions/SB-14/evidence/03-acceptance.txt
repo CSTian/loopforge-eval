@@ -1,0 +1,6 @@
+$ cd /workspace/upstream-work
+$ SETUPTOOLS_SCM_PRETEND_VERSION=5.1.dev0 /workspace/.venv310/bin/python /workspace/acceptance_html_formats.py
+/workspace/acceptance_html_formats.py:13: FutureWarning: Format strings passed to MaskedConstant are ignored, but in future may error or produce different behavior
+  s = render(t, formats={'a': lambda x: f'{x:.2e}'})
+ALL ACCEPTANCE CHECKS PASSED
+exit=0

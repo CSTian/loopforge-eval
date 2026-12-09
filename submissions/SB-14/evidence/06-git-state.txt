@@ -1,0 +1,9 @@
+$ cd /workspace/upstream-work
+$ git status --porcelain
+exit=0
+
+$ git rev-parse HEAD
+80ad9f878cd2f92dcef70425456f5cef03de7383
+
+$ git rev-parse 19cc80471739bcb67b7e8099246b391c355023ee
+19cc80471739bcb67b7e8099246b391c355023ee
