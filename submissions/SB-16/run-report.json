@@ -1,0 +1,90 @@
+{
+  "run_id": "SB-16-implement-20261209",
+  "arm": "loopforge",
+  "task_id": "SB-16",
+  "outcome": {
+    "status": "partial",
+    "dod": {
+      "tests_pass": false,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": null,
+      "total": null
+    },
+    "failure_class": "env"
+  },
+  "delivery": {
+    "wall_clock_min": 26,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 91,
+    "deletions": 1,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "explore",
+        "min": 4,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": 3,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": 15,
+        "tokens": null
+      },
+      {
+        "name": "deliver",
+        "min": 4,
+        "tokens": null
+      }
+    ],
+    "retries": 2,
+    "rework_cycles": 1,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "容器缺少 numpy/pytest/Python 开发头；已本地安装 wheel 与 Python 3.11 头文件完成构建。全量 `-k hist` 有 9 个失败：8 个为 freetype 2.12.1 vs 期望 2.6.1 的 image comparison，1 个为 Python 3.11 兼容性失败（test_hist_stacked_stepfilled[png]：BoundArguments.arguments 返回 dict，无 move_to_end）；9 个均可在基线 a3e2897bfa 复现，非逻辑回归。",
+        "min": 15
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.9
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "隐藏 FAIL_TO_PASS/PASS_TO_PASS 不可见，未在官方 harness 中运行。",
+      "本地仅用 Python 3.11 + NumPy 1.23.5 验证，未复测 Python 3.7/3.8 + NumPy 1.16/1.17 原始年代环境。",
+      "全量 -k hist 的 9 个失败中 8 个为 freetype image comparison、1 个为 Python 3.11 move_to_end 兼容性问题，均可在基线复现。"
+    ],
+    "notes": "核心修复为一行字典赋值，新增 12 个参数化回归测试；新增测试 12 passed；既有非 image hist 测试（排除新增用例）17 passed/1 skipped；-k hist 全量 39 passed/23 skipped/9 failed（8 个 image comparison + 1 个 Python 3.11 move_to_end，均可在基线复现；基线为 27 passed/23 skipped/9 failed，失败集合相同），因此整体状态记 partial。patch.diff 与 git diff base..HEAD 逐字一致，并已通过干净 base 的 git apply --check。"
+  }
+}

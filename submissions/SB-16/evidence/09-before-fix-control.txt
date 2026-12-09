@@ -1,0 +1,23 @@
+Before-fix control: the source-only fix was reverse-applied to the committed tree,
+then test_hist_density_with_range was run. All six parametrizations failed.
+
+  /workspace/upstream-work/lib/matplotlib/__init__.py:121: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+    from distutils.version import LooseVersion
+
+../.agentflow/tmp/sb16-pylibs/pyparsing.py:108
+  /workspace/.agentflow/tmp/sb16-pylibs/pyparsing.py:108: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+
+lib/matplotlib/testing/decorators.py:313
+  /workspace/upstream-work/lib/matplotlib/testing/decorators.py:313: PytestUnknownMarkWarning: Unknown pytest.mark.baseline_images - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.baseline_images(baseline_images)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_density_with_range[bin_range0-5]
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_density_with_range[bin_range0-auto]
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_density_with_range[bin_range0-sturges]
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_density_with_range[bin_range1-5]
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_density_with_range[bin_range1-auto]
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_density_with_range[bin_range1-sturges]
+6 failed, 3 warnings in 0.80s

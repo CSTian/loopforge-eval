@@ -1,0 +1,188 @@
+$ PYTHONPATH=lib:/workspace/.agentflow/tmp/sb16-pylibs MPLBACKEND=agg python3 -m pytest -p no:cacheprovider -q lib/matplotlib/tests/test_axes.py -k hist
+Matplotlib is not built with the correct FreeType version to run tests.  Set local_freetype=True in setup.cfg and rebuild. Expect many image comparison failures below. Expected freetype version 2.6.1. Found freetype version 2.12.1. Freetype build type is not local
+.ss...ss.F...................ss.ss.FssFss.FFssFssFssFss.....Fss.....s..  [100%]
+=================================== FAILURES ===================================
+____________________________ test_hist_density[png] ____________________________
+
+E   matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 9.655):
+    	result_images/test_axes/hist_density.png
+    	result_images/test_axes/hist_density-expected.png
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:49 Could not set locale to English/United States. Some date-related tests may fail.
+______________________ test_hist_stacked_stepfilled[png] _______________________
+
+    @image_comparison(baseline_images=['hist_stacked_stepfilled',
+                                       'hist_stacked_stepfilled'])
+    def test_hist_stacked_stepfilled():
+        # make some data
+        d1 = np.linspace(1, 3, 20)
+        d2 = np.linspace(0, 10, 50)
+        fig = plt.figure()
+        ax = fig.add_subplot(111)
+        ax.hist((d1, d2), histtype="stepfilled", stacked=True)
+    
+        # Reuse testcase from above for a labeled data test
+        data = {"x": (d1, d2)}
+        fig = plt.figure()
+        ax = fig.add_subplot(111)
+>       ax.hist("x", histtype="stepfilled", stacked=True, data=data)
+
+lib/matplotlib/tests/test_axes.py:3093: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ax = <matplotlib.axes._subplots.AxesSubplot object at 0x7f9a71912090>
+data = {'x': (array([1.        , 1.10526316, 1.21052632, 1.31578947, 1.42105263,
+       1.52631579, 1.63157895, 1.73684211, 1...4694,  8.57142857,  8.7755102 ,  8.97959184,
+        9.18367347,  9.3877551 ,  9.59183673,  9.79591837, 10.        ]))}
+args = ('x',), kwargs = {'histtype': 'stepfilled', 'stacked': True}
+bound = <BoundArguments (self=<matplotlib.axes._subplots.AxesSubplot object at 0x7f9a71912090>, x=(array([1.        , 1.105263...gn='mid', orientation='vertical', rwidth=None, log=False, color=None, label='x', stacked=True, normed=None, kwargs={})>
+needs_label = True, auto_label = 'x', k = 'stacked', v = True
+all_kwargs = {'align': 'mid', 'bins': None, 'bottom': None, 'color': None, ...}
+label = 'x'
+
+    @functools.wraps(func)
+    def inner(ax, *args, data=None, **kwargs):
+        if data is None:
+            return func(ax, *map(sanitize_sequence, args), **kwargs)
+    
+        bound = new_sig.bind(ax, *args, **kwargs)
+        needs_label = (label_namer
+                       and "label" not in bound.arguments
+                       and "label" not in bound.kwargs)
+        auto_label = (bound.arguments.get(label_namer)
+                      or bound.kwargs.get(label_namer))
+    
+        for k, v in bound.arguments.items():
+            if k == varkwargs_name:
+                for k1, v1 in v.items():
+                    if replace_names is None or k1 in replace_names:
+                        v[k1] = _replacer(data, v1)
+            elif k == varargs_name:
+                if replace_names is None:
+                    bound.arguments[k] = tuple(_replacer(data, v1) for v1 in v)
+            else:
+                if replace_names is None or k in replace_names:
+                    bound.arguments[k] = _replacer(data, v)
+    
+        bound.apply_defaults()
+        del bound.arguments["data"]
+    
+        if needs_label:
+            all_kwargs = {**bound.arguments, **bound.kwargs}
+            # label_namer will be in all_kwargs as we asserted above that
+            # `label_namer is None or label_namer in arg_names`.
+            label = _label_from_arg(all_kwargs[label_namer], auto_label)
+            if "label" in arg_names:
+                bound.arguments["label"] = label
+                try:
+>                   bound.arguments.move_to_end(varkwargs_name)
+E                   AttributeError: 'dict' object has no attribute 'move_to_end'
+
+lib/matplotlib/__init__.py:1609: AttributeError
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:49 Could not set locale to English/United States. Some date-related tests may fail.
+____________________________ test_hist_offset[png] _____________________________
+
+E   matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 4.051):
+    	result_images/test_axes/hist_offset.png
+    	result_images/test_axes/hist_offset-expected.png
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:49 Could not set locale to English/United States. Some date-related tests may fail.
+__________________________ test_hist_step_horiz[png] ___________________________
+
+E   matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 3.219):
+    	result_images/test_axes/hist_step_horiz.png
+    	result_images/test_axes/hist_step_horiz-expected.png
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:49 Could not set locale to English/United States. Some date-related tests may fail.
+_______________________ test_hist_stacked_weighted[png] ________________________
+
+E   matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 3.298):
+    	result_images/test_axes/hist_stacked_weights.png
+    	result_images/test_axes/hist_stacked_weights-expected.png
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:49 Could not set locale to English/United States. Some date-related tests may fail.
+___________________ test_hist_stacked_stepfilled_alpha[png] ____________________
+
+E   matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 3.276):
+    	result_images/test_axes/hist_stacked_stepfilled_alpha.png
+    	result_images/test_axes/hist_stacked_stepfilled_alpha-expected.png
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:49 Could not set locale to English/United States. Some date-related tests may fail.
+_________________________ test_hist_stacked_step[png] __________________________
+
+E   matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 3.276):
+    	result_images/test_axes/hist_stacked_step.png
+    	result_images/test_axes/hist_stacked_step-expected.png
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:49 Could not set locale to English/United States. Some date-related tests may fail.
+________________________ test_hist_stacked_density[png] ________________________
+
+E   matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 7.917):
+    	result_images/test_axes/hist_stacked_normed.png
+    	result_images/test_axes/hist_stacked_normed-expected.png
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:49 Could not set locale to English/United States. Some date-related tests may fail.
+__________________________ test_hist_stacked_bar[png] __________________________
+
+E   matplotlib.testing.exceptions.ImageComparisonFailure: images not close (RMS 11.231):
+    	result_images/test_axes/hist_stacked_bar.png
+    	result_images/test_axes/hist_stacked_bar-expected.png
+All traceback entries are hidden. Pass `--full-trace` to see hidden and internal frames.
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:49 Could not set locale to English/United States. Some date-related tests may fail.
+=============================== warnings summary ===============================
+lib/matplotlib/__init__.py:121
+  /workspace/upstream-work/lib/matplotlib/__init__.py:121: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+    from distutils.version import LooseVersion
+
+../.agentflow/tmp/sb16-pylibs/pyparsing.py:108
+  /workspace/.agentflow/tmp/sb16-pylibs/pyparsing.py:108: DeprecationWarning: module 'sre_constants' is deprecated
+    import sre_constants
+
+lib/matplotlib/testing/decorators.py:313
+  /workspace/upstream-work/lib/matplotlib/testing/decorators.py:313: PytestUnknownMarkWarning: Unknown pytest.mark.baseline_images - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.baseline_images(baseline_images)
+
+lib/matplotlib/tests/test_axes.py: 10 warnings
+  /workspace/.agentflow/tmp/sb16-pylibs/numpy/core/fromnumeric.py:3202: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray.
+    return asarray(a).size
+
+lib/matplotlib/tests/test_axes.py: 10 warnings
+  /workspace/upstream-work/lib/matplotlib/cbook/__init__.py:1420: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray.
+    X = np.atleast_1d(X.T if isinstance(X, np.ndarray) else np.asarray(X))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_density[png] - matplotlib...
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_stacked_stepfilled[png]
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_offset[png] - matplotlib....
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_step_horiz[png] - matplot...
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_stacked_weighted[png] - m...
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_stacked_stepfilled_alpha[png]
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_stacked_step[png] - matpl...
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_stacked_density[png] - ma...
+FAILED lib/matplotlib/tests/test_axes.py::test_hist_stacked_bar[png] - matplo...
+9 failed, 39 passed, 23 skipped, 592 deselected, 23 warnings in 2.47s
+EXIT=1
+
+Failure classification (9 total):
+- 8 x matplotlib.testing.exceptions.ImageComparisonFailure due to local freetype 2.12.1
+  vs expected 2.6.1: test_hist_density[png], test_hist_offset[png],
+  test_hist_step_horiz[png], test_hist_stacked_weighted[png],
+  test_hist_stacked_stepfilled_alpha[png], test_hist_stacked_step[png],
+  test_hist_stacked_density[png], test_hist_stacked_bar[png].
+- 1 x AttributeError: 'dict' object has no attribute 'move_to_end' (Python 3.11
+  compatibility in lib/matplotlib/__init__.py:1609): test_hist_stacked_stepfilled[png];
+  it fails during argument binding, before image comparison.
+
+Baseline control on a3e2897bfaf9eaac1d6649da535c4e721c89fa69 (same built extensions):
+9 failed, 27 passed, 23 skipped, 592 deselected - same 9 failure node ids as above.
+Fixed tree: 9 failed, 39 passed, 23 skipped, 592 deselected (+12 new tests).

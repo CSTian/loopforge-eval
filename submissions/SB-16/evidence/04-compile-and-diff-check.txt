@@ -1,0 +1,5 @@
+$ python3 -m compileall -q lib/matplotlib/axes/_axes.py lib/matplotlib/tests/test_axes.py
+EXIT=0
+
+$ git diff --check a3e2897bfaf9eaac1d6649da535c4e721c89fa69..HEAD
+EXIT=0
