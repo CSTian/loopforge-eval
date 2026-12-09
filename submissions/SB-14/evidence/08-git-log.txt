@@ -1,0 +1,10 @@
+$ cd /workspace/upstream-work
+$ git log --oneline -2
+80ad9f8 Fix HTML writer to honor formats for column values
+19cc804 Merge pull request #13444 from eerovaher/unit-format-docs
+
+$ git show --stat --oneline HEAD
+80ad9f8 Fix HTML writer to honor formats for column values
+ astropy/io/ascii/html.py            |  4 +++
+ astropy/io/ascii/tests/test_html.py | 71 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 75 insertions(+)

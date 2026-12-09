@@ -1,0 +1,39 @@
+$ cd /workspace/upstream-work
+$ SETUPTOOLS_SCM_PRETEND_VERSION=5.1.dev0 /workspace/.venv310/bin/python -m pytest astropy/io/ascii/tests -q
+Internet access disabled
+.............................................x.......................... [  8%]
+.....x.......x.x.................ssssss..ssss..ss....ssssss............. [ 16%]
+...........xx........................................................... [ 24%]
+........................................................................ [ 33%]
+........................................................................ [ 41%]
+........................................................................ [ 49%]
+........................................................s............... [ 57%]
+.....................................F.................................. [ 66%]
+........................................................................ [ 74%]
+...................s.................................................... [ 82%]
+........................................................................ [ 91%]
+........................................................................ [ 99%]
+.....                                                                    [100%]
+=================================== FAILURES ===================================
+_________________________ test_convert_overflow[False] _________________________
+
+fast_reader = False
+
+    @pytest.mark.parametrize('fast_reader', [True, False, {'use_fast_converter': False},
+                                             {'use_fast_converter': True}, 'force'])
+    def test_convert_overflow(fast_reader):
+        """
+        Test reading an extremely large integer, which falls through to
+        string due to an overflow error (#2234). The C parsers used to
+        return inf (kind 'f') for this.
+        """
+        expected_kind = 'U'
+>       with pytest.warns(AstropyWarning, match="OverflowError converting to IntType in column a"):
+E       Failed: DID NOT WARN. No warnings of type (<class 'astropy.utils.exceptions.AstropyWarning'>,) were emitted.
+E       The list of emitted warnings is: [].
+
+/workspace/upstream-work/astropy/io/ascii/tests/test_read.py:63: Failed
+=========================== short test summary info ============================
+FAILED astropy/io/ascii/tests/test_read.py::test_convert_overflow[False] - Fa...
+1 failed, 842 passed, 20 skipped, 6 xfailed in 11.84s
+exit=1

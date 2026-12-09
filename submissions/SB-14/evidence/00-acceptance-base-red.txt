@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/workspace/acceptance_html_formats.py", line 14, in <module>
+    assert '<td>1.24e-24</td>' in s and '<td>3.23e-15</td>' in s
+AssertionError

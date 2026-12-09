@@ -1,0 +1,9 @@
+$ cd /workspace/loopforge-eval
+$ unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_KEY_1 GIT_CONFIG_VALUE_0 GIT_CONFIG_VALUE_1
+$ git -c credential.helper='!/run/loopforge-git/bin/agentflow-helper git-credential' push -u origin HEAD
+fatal: unable to access 'https://github.com/CSTian/loopforge-eval.git/': Failed to connect to github.com port 443 after 129877 ms: Couldn't connect to server
+exit=128
+
+# Note: outbound GitHub access is unavailable in this run environment.
+# Deliverables are committed locally on feature/requirement-14-20261209-0611
+# and remain in the workspace for platform collection.

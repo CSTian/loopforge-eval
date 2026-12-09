@@ -1,0 +1,16 @@
+$ diff -ru evidence/baseline evidence/after  # 6 no-formats golden renders
+exit=0
+
+$ sha256sum evidence/baseline/*.html evidence/after/*.html
+685ece2f457fcd100c8138b3a9ce1c78d3cb8476a1166c353afc48fe7cb93883  /workspace/loopforge-eval/submissions/SB-14/evidence/baseline/01-multicol.html
+b3c2e95bab84f4ed30efad0a5f0143fb19acb7b401b64c65e5add6ba168daad5  /workspace/loopforge-eval/submissions/SB-14/evidence/baseline/02-no-multicol.html
+df76d440b66a85cb0491e84b2c2de641ded172cff1858a0af2dc8757a2f53896  /workspace/loopforge-eval/submissions/SB-14/evidence/baseline/03-multicol-fill.html
+8bebce75ce0459d2625ab102c5210dc7a96afc56daf34fc499cdc7ec05e4b957  /workspace/loopforge-eval/submissions/SB-14/evidence/baseline/04-masked-fill.html
+53e32c713f70bdd366f899be22b10778492ecdaf2d08b5f6b00ede8f60ee4498  /workspace/loopforge-eval/submissions/SB-14/evidence/baseline/05-raw-html.html
+f227e0bd14d63af5c0a9f46ed5278c6c87501d13a82baf1c98678497f51cff10  /workspace/loopforge-eval/submissions/SB-14/evidence/baseline/06-unicode.html
+685ece2f457fcd100c8138b3a9ce1c78d3cb8476a1166c353afc48fe7cb93883  /workspace/loopforge-eval/submissions/SB-14/evidence/after/01-multicol.html
+b3c2e95bab84f4ed30efad0a5f0143fb19acb7b401b64c65e5add6ba168daad5  /workspace/loopforge-eval/submissions/SB-14/evidence/after/02-no-multicol.html
+df76d440b66a85cb0491e84b2c2de641ded172cff1858a0af2dc8757a2f53896  /workspace/loopforge-eval/submissions/SB-14/evidence/after/03-multicol-fill.html
+8bebce75ce0459d2625ab102c5210dc7a96afc56daf34fc499cdc7ec05e4b957  /workspace/loopforge-eval/submissions/SB-14/evidence/after/04-masked-fill.html
+53e32c713f70bdd366f899be22b10778492ecdaf2d08b5f6b00ede8f60ee4498  /workspace/loopforge-eval/submissions/SB-14/evidence/after/05-raw-html.html
+f227e0bd14d63af5c0a9f46ed5278c6c87501d13a82baf1c98678497f51cff10  /workspace/loopforge-eval/submissions/SB-14/evidence/after/06-unicode.html

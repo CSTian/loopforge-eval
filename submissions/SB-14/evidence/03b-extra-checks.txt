@@ -1,0 +1,8 @@
+$ cd /workspace/upstream-work
+$ SETUPTOOLS_SCM_PRETEND_VERSION=5.1.dev0 /workspace/.venv310/bin/python /workspace/loopforge-eval/submissions/SB-14/evidence/acceptance_extra.py
+OK ascii.write entry point
+OK multicol=False whole-column formatting
+OK unknown column warns once (AstropyWarning)
+OK raw_html_cols path keeps formatted HTML
+ALL EXTRA CHECKS PASSED
+exit=0

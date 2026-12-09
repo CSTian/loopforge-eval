@@ -1,0 +1,106 @@
+diff --git a/astropy/io/ascii/html.py b/astropy/io/ascii/html.py
+index 266cf22..8caa030 100644
+--- a/astropy/io/ascii/html.py
++++ b/astropy/io/ascii/html.py
+@@ -349,11 +349,13 @@ class HTML(core.BaseReader):
+         cols = list(table.columns.values())
+ 
+         self.data.header.cols = cols
++        self.data.cols = cols
+ 
+         if isinstance(self.data.fill_values, tuple):
+             self.data.fill_values = [self.data.fill_values]
+ 
+         self.data._set_fill_values(cols)
++        self.data._set_col_formats()
+ 
+         lines = []
+ 
+@@ -429,6 +431,8 @@ class HTML(core.BaseReader):
+                                 for i in range(span):
+                                     # Split up multicolumns into separate columns
+                                     new_col = Column([el[i] for el in col])
++                                    if col.info.format is not None:
++                                        new_col.info.format = col.info.format
+ 
+                                     new_col_iter_str_vals = self.fill_values(
+                                         col, new_col.info.iter_str_vals())
+diff --git a/astropy/io/ascii/tests/test_html.py b/astropy/io/ascii/tests/test_html.py
+index 0515efa..d61add8 100644
+--- a/astropy/io/ascii/tests/test_html.py
++++ b/astropy/io/ascii/tests/test_html.py
+@@ -728,3 +728,74 @@ def test_read_html_unicode():
+                 '</table>']
+     dat = Table.read(table_in, format='ascii.html')
+     assert np.all(dat['col1'] == ['Δ', 'Δ'])
++
++
++def test_write_table_html_formats_callable():
++    """HTML output applies a callable ``formats`` entry to a 1-d column."""
++    t = Table([(1.23875234858e-24, 3.2348748432e-15), (2, 4)], names=('a', 'b'))
++    out = StringIO()
++    t.write(out, format='html', formats={'a': lambda x: f'{x:.2e}'})
++    output = out.getvalue()
++
++    assert '<td>1.24e-24</td>' in output
++    assert '<td>3.23e-15</td>' in output
++    assert '<td>1.23875234858e-24</td>' not in output
++
++
++def test_write_table_html_formats_string():
++    """``ascii.write`` applies a format string ``formats`` entry."""
++    t = Table({'a': [1.23456, 2.34567]})
++    out = StringIO()
++    ascii.write(t, out, format='html', formats={'a': '%.2f'})
++    output = out.getvalue()
++
++    assert '<td>1.23</td>' in output
++    assert '<td>2.35</td>' in output
++
++
++def test_write_table_html_formats_multicol():
++    """``formats`` is applied to each cell split out of a 2-d column."""
++    t = Table([np.array([[1.11, 2.22], [3.33, 4.44]])], names=['a'])
++    out = StringIO()
++    t.write(out, format='html', formats={'a': '%.1f'})
++    output = out.getvalue()
++
++    assert '<th colspan="2">a</th>' in output
++    for value in ('1.1', '2.2', '3.3', '4.4'):
++        assert f'<td>{value}</td>' in output
++    assert '1.11' not in output
++
++
++def test_write_table_html_info_format():
++    """A directly assigned ``col.info.format`` is still honored."""
++    t = Table({'a': [1.24, 2.36]})
++    t['a'].info.format = '%.1f'
++    out = StringIO()
++    t.write(out, format='html')
++    output = out.getvalue()
++
++    assert '<td>1.2</td>' in output
++    assert '<td>2.4</td>' in output
++
++
++def test_write_table_html_formats_escape():
++    """Formatted values are still HTML-escaped before being written."""
++    t = Table({'a': [1]})
++    out = StringIO()
++    t.write(out, format='html', formats={'a': lambda x: '<b>x</b>'})
++    output = out.getvalue()
++
++    assert '&lt;b&gt;x&lt;/b&gt;' in output
++    assert '<b>x</b>' not in output
++
++
++def test_write_table_html_formats_fill_values():
++    """``fill_values`` matches the formatted string, not the raw value."""
++    t = Table({'a': [1.234, 2.345]})
++    out = StringIO()
++    t.write(out, format='html', formats={'a': '%.2f'},
++            fill_values=[('1.23', 'X')])
++    output = out.getvalue()
++
++    assert '<td>X</td>' in output
++    assert '<td>2.35</td>' in output
