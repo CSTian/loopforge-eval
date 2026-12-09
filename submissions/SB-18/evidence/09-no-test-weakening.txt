@@ -1,0 +1,6 @@
+$ git diff 493d608e39d32a67173c23a7bbc47d6bfedcef61..HEAD | grep -nE "^\\+.*(pytest\\.mark\\.(skip|xfail)|skipif|xfail)"
+NO_NEW_SKIP_OR_XFAIL
+
+$ git diff --numstat 493d608e39d32a67173c23a7bbc47d6bfedcef61..HEAD
+5	1	lib/matplotlib/axes/_base.py
+26	0	lib/matplotlib/tests/test_axes_hist_autoscale.py

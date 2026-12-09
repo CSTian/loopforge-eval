@@ -1,0 +1,5 @@
+$ MPLBACKEND=Agg python3 -m pytest lib/matplotlib/tests/test_patches.py lib/matplotlib/tests/test_path.py -q
+.......ss.ss.ss..ss....ss..ss..........ss...............s.sss.sss....... [ 47%]
+.......s.....ssss....................................................... [ 94%]
+........                                                                 [100%]
+126 passed, 26 skipped in 4.62s

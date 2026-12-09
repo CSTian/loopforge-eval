@@ -1,0 +1,4 @@
+$ MPLBACKEND=Agg python3 -m pytest lib/matplotlib/tests/test_axes_hist_autoscale.py -q
+# HEAD = 10063ad (fix applied)
+..                                                                       [100%]
+2 passed in 0.31s

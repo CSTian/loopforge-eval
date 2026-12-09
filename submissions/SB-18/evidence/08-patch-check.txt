@@ -1,0 +1,10 @@
+$ git worktree add --detach /tmp/sb18/base-check 493d608e39d32a67173c23a7bbc47d6bfedcef61
+$ git apply --check /workspace/loopforge-eval/submissions/SB-18/patch.diff
+$ git apply /workspace/loopforge-eval/submissions/SB-18/patch.diff
+Preparing worktree (detached HEAD 493d608)
+HEAD is now at 493d608 Merge pull request #24144 from anntzer/ctrlps
+APPLY_CHECK_EXIT=0
+APPLY_EXIT=0
+
+$ wc -l /workspace/loopforge-eval/submissions/SB-18/patch.diff
+49 /workspace/loopforge-eval/submissions/SB-18/patch.diff

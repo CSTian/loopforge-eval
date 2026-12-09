@@ -1,0 +1,4 @@
+$ python3 -m compileall -q lib/matplotlib/axes/_base.py lib/matplotlib/tests/test_axes_hist_autoscale.py
+COMPILEALL_EXIT=0
+/usr/bin/python3: No module named flake8
+FLAKE8_EXIT=1
