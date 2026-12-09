@@ -1,0 +1,81 @@
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index 000e2e8d3..5afe2993a 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -354,7 +354,7 @@ class PyObject(ObjectDescription):
+                             'keyword', 'kwarg', 'kwparam'),
+                      typerolename='class', typenames=('paramtype', 'type'),
+                      can_collapse=True),
+-        PyTypedField('variable', label=_('Variables'), rolename='obj',
++        PyTypedField('variable', label=_('Variables'),
+                      names=('var', 'ivar', 'cvar'),
+                      typerolename='class', typenames=('vartype',),
+                      can_collapse=True),
+diff --git a/tests/test_domain_py.py b/tests/test_domain_py.py
+index e0c690518..6f706241d 100644
+--- a/tests/test_domain_py.py
++++ b/tests/test_domain_py.py
+@@ -838,6 +838,63 @@ def test_info_field_list(app):
+                 **{"py:module": "example", "py:class": "Class"})
+ 
+ 
++@pytest.mark.parametrize('field', ['var', 'ivar', 'cvar'])
++def test_info_field_list_var_does_not_create_xref(app, field):
++    text = (".. py:class:: Class\n"
++            "\n"
++            "   :%s foo: blah blah\n" % field)
++    doctree = restructuredtext.parse(app, text)
++
++    # the variable name is rendered as emphasized text, not as a cross-reference
++    assert list(doctree.traverse(pending_xref)) == []
++    assert [node.astext() for node in doctree.traverse(addnodes.literal_strong)] == ['foo']
++    assert 'blah blah' in doctree.astext()
++
++    desc_node = doctree.traverse(desc)[0]
++    field_node = desc_node.traverse(nodes.field)[0]
++    assert field_node[0].astext() == 'Variables'
++    # a single variable field is collapsed into a normal paragraph
++    assert_node(field_node[1], [nodes.field_body, nodes.paragraph])
++
++
++def test_info_field_list_var_grouping(app):
++    text = (".. py:class:: Class\n"
++            "\n"
++            "   :var foo: blah blah\n"
++            "   :var bar: blah blah\n")
++    doctree = restructuredtext.parse(app, text)
++
++    assert list(doctree.traverse(pending_xref)) == []
++    desc_node = doctree.traverse(desc)[0]
++    field_node = desc_node.traverse(nodes.field)[0]
++    assert field_node[0].astext() == 'Variables'
++    assert_node(field_node[1], [nodes.field_body, nodes.bullet_list,
++                                ([nodes.list_item, nodes.paragraph],
++                                 [nodes.list_item, nodes.paragraph])])
++
++    text = doctree.astext()
++    assert 'foo' in text
++    assert 'bar' in text
++    assert 'blah blah' in text
++
++
++def test_info_field_list_var_type_still_creates_xref(app):
++    text = (".. py:class:: Foo\n"
++            "\n"
++            "   :var limit: upper bound\n"
++            "   :vartype limit: int\n")
++    doctree = restructuredtext.parse(app, text)
++
++    xrefs = list(doctree.traverse(pending_xref))
++    assert len(xrefs) == 1
++    assert_node(xrefs[0], pending_xref, refdomain='py', reftype='class',
++                reftarget='int')
++
++    # the variable name itself is still not linked
++    assert [node.astext() for node in doctree.traverse(addnodes.literal_strong)] == ['limit']
++    assert 'upper bound' in doctree.astext()
++
++
+ @pytest.mark.sphinx(freshenv=True)
+ def test_module_index(app):
+     text = (".. py:module:: docutils\n"

@@ -1,0 +1,68 @@
+{
+  "run_id": "feature-requirement-34-20261209-0607",
+  "arm": "loopforge",
+  "task_id": "SB-34",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": null,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": 8,
+      "total": 8
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 10,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 58,
+    "deletions": 1,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": true,
+    "source": "session-log"
+  },
+  "process": {
+    "phases": [
+      {"name": "explore", "min": 2, "tokens": null},
+      {"name": "code", "min": 2, "tokens": null},
+      {"name": "test", "min": 3, "tokens": null},
+      {"name": "deliver", "min": 3, "tokens": null}
+    ],
+    "retries": 2,
+    "rework_cycles": 0,
+    "blockers": []
+  },
+  "quality": {
+    "self_confidence": 0.9
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Base declares Python >= 3.6 (CI 3.6-3.9); verification ran on Python 3.11.2 with pinned compatible deps (docutils 0.17.1, Jinja2 3.0.3, pytest 7.4.4).",
+      "3 autodoc tests fail in this environment, but the same 3 fail on the unmodified base commit (see evidence/06).",
+      "Hidden acceptance tests are not available; behavior is locked by the added regression tests for var/ivar/cvar, grouping and vartype."
+    ],
+    "notes": "tasks/SB-34/task-brief.md is absent from the loopforge-eval baseline; requirements were reconstructed from issue #5977 per requirement.md, clarify.md and design.md. No post-base upstream commit, fix PR or hidden test was inspected."
+  }
+}

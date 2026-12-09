@@ -1,0 +1,11 @@
+# Verify patch.diff applies to a clean base worktree and the result passes tests
+# Worktree: detached at 4b452338f914d4f6b54704222d70ae8a746e3db5
+
+$ git apply --check /workspace/loopforge-eval/submissions/SB-34/patch.diff
+(no output, exit 0)
+
+$ git apply /workspace/loopforge-eval/submissions/SB-34/patch.diff
+
+$ /workspace/.agentflow/tmp/venv/bin/python -m pytest tests/test_domain_py.py -q
+39 passed, 87 warnings in 1.00s
+EXIT=0
