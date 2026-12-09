@@ -1,0 +1,19 @@
+# AC-6: working tree and commit
+
+$ git status --porcelain
+exit=0
+
+$ git log --oneline bfc4a566423e036fbdc9fb02765fd893e4860c85..HEAD
+639583a FIX: clone estimator type parameters
+exit=0
+
+$ git show --stat --oneline HEAD
+639583a FIX: clone estimator type parameters
+ sklearn/base.py            |  5 +++--
+ sklearn/tests/test_base.py | 33 +++++++++++++++++++++++++++++++++
+ 2 files changed, 36 insertions(+), 2 deletions(-)
+exit=0
+
+$ git rev-parse HEAD
+639583a36f7318e923a22d4a792f1da1ce27f333
+exit=0

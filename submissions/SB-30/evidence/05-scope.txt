@@ -1,0 +1,17 @@
+# AC-5: change scope
+
+$ git diff --name-only bfc4a566423e036fbdc9fb02765fd893e4860c85..HEAD
+sklearn/base.py
+sklearn/tests/test_base.py
+exit=0
+
+$ git diff --stat bfc4a566423e036fbdc9fb02765fd893e4860c85..HEAD
+ sklearn/base.py            |  5 +++--
+ sklearn/tests/test_base.py | 33 +++++++++++++++++++++++++++++++++
+ 2 files changed, 36 insertions(+), 2 deletions(-)
+exit=0
+
+$ git diff --numstat bfc4a566423e036fbdc9fb02765fd893e4860c85..HEAD
+3	2	sklearn/base.py
+33	0	sklearn/tests/test_base.py
+exit=0

@@ -1,0 +1,23 @@
+# AC-7: patch generation and clean-base application
+
+$ wc -l submissions/SB-30/patch.diff
+67 /workspace/loopforge-eval/submissions/SB-30/patch.diff
+exit=0
+
+## files named by the patch:
+diff --git a/sklearn/base.py b/sklearn/base.py
+diff --git a/sklearn/tests/test_base.py b/sklearn/tests/test_base.py
+
+$ git worktree add --detach /tmp/sb30-clean bfc4a566423e036fbdc9fb02765fd893e4860c85
+Preparing worktree (detached HEAD bfc4a56)
+HEAD is now at bfc4a56 MNT Duplicate import
+exit=0
+
+$ git -C /tmp/sb30-clean apply --check submissions/SB-30/patch.diff
+exit=0
+
+$ git -C /tmp/sb30-clean apply submissions/SB-30/patch.diff && diff against fixed files
+apply exit=0
+base.py diff exit=0
+test_base.py diff exit=0
+cleanup exit=0
