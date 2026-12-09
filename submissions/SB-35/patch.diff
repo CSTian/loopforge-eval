@@ -1,0 +1,80 @@
+diff --git a/sphinx/util/docfields.py b/sphinx/util/docfields.py
+index 3a3367ebe..6d48e910c 100644
+--- a/sphinx/util/docfields.py
++++ b/sphinx/util/docfields.py
+@@ -298,7 +298,7 @@ class DocFieldTransformer:
+             # also support syntax like ``:param type name:``
+             if typedesc.is_typed:
+                 try:
+-                    argtype, argname = fieldarg.split(None, 1)
++                    argtype, argname = fieldarg.rsplit(None, 1)
+                 except ValueError:
+                     pass
+                 else:
+diff --git a/tests/test_domain_py.py b/tests/test_domain_py.py
+index 569390c40..4eb61d9bb 100644
+--- a/tests/test_domain_py.py
++++ b/tests/test_domain_py.py
+@@ -1008,6 +1008,62 @@ def test_info_field_list_var(app):
+                 refdomain="py", reftype="class", reftarget="int", **{"py:class": "Class"})
+ 
+ 
++def test_info_field_list_typed_argument_with_spaces(app):
++    text = (".. py:module:: example\n"
++            ".. py:class:: Class\n"
++            "\n"
++            "   :param dict(str, str) opc_meta: (optional)\n")
++    doctree = restructuredtext.parse(app, text)
++
++    field = list(doctree.traverse(nodes.field))[0]
++    paragraph = list(field.traverse(nodes.paragraph))[0]
++
++    assert paragraph.astext() == "opc_meta (dict(str, str)) -- (optional)"
++    assert "str) opc_meta" not in paragraph.astext()
++    assert "dict(str,)" not in paragraph.astext()
++
++    xrefs = list(paragraph.traverse(pending_xref))
++    assert [(xref['reftarget'], xref['reftype']) for xref in xrefs] == [
++        ('dict', 'class'), ('str', 'class'), ('str', 'class')
++    ]
++    assert all(xref['refdomain'] == 'py' for xref in xrefs)
++
++
++@pytest.mark.parametrize(('annotation', 'targets'), [
++    ('dict(str, str)', ['dict', 'str', 'str']),
++    ('Tuple[str, ...]', ['Tuple', 'str']),
++    ('Callable[[int, str], bool]', ['Callable', 'int', 'str', 'bool']),
++    ('Dict[str, list[int]]', ['Dict', 'str', 'list', 'int']),
++    ('list[dict(str, str)]', ['list', 'dict', 'str', 'str']),
++])
++def test_info_field_list_typed_argument_complex_types(app, annotation, targets):
++    text = (".. py:class:: Class\n"
++            "\n"
++            "   :param %s value: blah\n" % annotation)
++    doctree = restructuredtext.parse(app, text)
++
++    field = list(doctree.traverse(nodes.field))[0]
++    paragraph = list(field.traverse(nodes.paragraph))[0]
++
++    assert paragraph.astext() == "value (%s) -- blah" % annotation
++    assert [x['reftarget'] for x in paragraph.traverse(pending_xref)] == targets
++
++
++def test_info_field_list_var_typed_argument_with_spaces(app):
++    text = (".. py:class:: Class\n"
++            "\n"
++            "   :var dict(str, str) meta: blah\n")
++    doctree = restructuredtext.parse(app, text)
++
++    field = list(doctree.traverse(nodes.field))[0]
++    paragraph = list(field.traverse(nodes.paragraph))[0]
++
++    assert paragraph.astext() == "meta (dict(str, str)) -- blah"
++    assert [x['reftarget'] for x in paragraph.traverse(pending_xref)] == [
++        'dict', 'str', 'str'
++    ]
++
++
+ @pytest.mark.sphinx(freshenv=True)
+ def test_module_index(app):
+     text = (".. py:module:: docutils\n"

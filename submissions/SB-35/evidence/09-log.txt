@@ -1,0 +1,4 @@
+$ git log --oneline 567ff22716ac258b9edd2c1711d766b440ac0b11..HEAD
+EXIT_CODE=0
+--- output ---
+8d6b9dc01 Fix #9230: keep inline parameter types with spaces intact

@@ -1,0 +1,71 @@
+{
+  "run_id": "lf-SB-35-20261209-0643",
+  "arm": "loopforge",
+  "task_id": "SB-35",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": 9,
+      "total": 9
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 33,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 57,
+    "deletions": 1,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {"name": "setup", "min": null, "tokens": null},
+      {"name": "explore", "min": null, "tokens": null},
+      {"name": "plan", "min": null, "tokens": null},
+      {"name": "code", "min": null, "tokens": null},
+      {"name": "test", "min": null, "tokens": null},
+      {"name": "fix", "min": null, "tokens": null},
+      {"name": "deliver", "min": null, "tokens": null}
+    ],
+    "retries": 4,
+    "rework_cycles": 0,
+    "blockers": []
+  },
+  "quality": {
+    "self_confidence": 0.95
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "Hidden FAIL_TO_PASS/PASS_TO_PASS tests were not available and were not run; only local regression tests were executed.",
+      "Sphinx 4.1 cannot run on the available Python 3.12 because types.Union is unavailable; tests used Python 3.11 with a sitecustomize compatibility shim and cached dependency wheels.",
+      "The shared TypedField change alters multi-word inline type splitting in C/JS domains; covered by their regression suites, but edge cases outside tested paths remain possible."
+    ],
+    "notes": "Phase minutes are node-level approximations and are left null; total wall clock is measured from the runtime context start to delivery. Events are summarized at node level in events.jsonl."
+  }
+}

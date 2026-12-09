@@ -1,0 +1,4 @@
+$ /usr/bin/python3.11 -m compileall -q sphinx/util/docfields.py tests/test_domain_py.py
+EXIT_CODE=0
+NOTE=No output means success.
+--- output tail (40 lines) ---
