@@ -1,0 +1,68 @@
+# AC-7: changed paths only (after commit)
+# command: git -C upstream-work diff --name-only a5e6a101869e027e7930e694f8b1cfb082603453..HEAD
+sympy/polys/polytools.py
+sympy/polys/tests/test_polytools.py
+# exit: 0
+
+# patch applies cleanly on base (temporary worktree at a5e6a10):
+# command: git -C <worktree> apply --check submissions/SB-12/patch.diff
+# exit: 0
+
+# full patch:
+diff --git a/sympy/polys/polytools.py b/sympy/polys/polytools.py
+index d5ac051..30186c8 100644
+--- a/sympy/polys/polytools.py
++++ b/sympy/polys/polytools.py
+@@ -107,6 +107,12 @@ class Poly(Expr):
+     is_commutative = True
+     is_Poly = True
+ 
++    # Expr.__mul__ and friends dispatch to the higher-priority operand's
++    # reverse method.  Poly must outrank plain Expr (10.0) so that, e.g.,
++    # x*Poly(x) is evaluated as Poly(x**2, x) instead of staying a Mul.
++    # Keep this below the matrix (10.01) and quaternion (11) priorities.
++    _op_priority = 10.001
++
+     def __new__(cls, rep, *gens, **args):
+         """Create a new polynomial instance out of something useful. """
+         opt = options.build_options(gens, args)
+diff --git a/sympy/polys/tests/test_polytools.py b/sympy/polys/tests/test_polytools.py
+index 1f889e9..79d6424 100644
+--- a/sympy/polys/tests/test_polytools.py
++++ b/sympy/polys/tests/test_polytools.py
+@@ -3243,3 +3243,35 @@ def test_issue_12400():
+     # Correction of check for negative exponents
+     assert poly(1/(1+sqrt(2)), x) == \
+             Poly(1/(1+sqrt(2)), x , domain='EX')
++
++
++def test_Poly_reverse_arithmetic_priority():
++    # issue 13757: a Poly on the right must handle the operation
++    assert x*Poly(x) == Poly(x**2, x, domain='ZZ')
++    assert isinstance(x*Poly(x), Poly)
++    assert S(-2)*Poly(x) == Poly(-2*x, x, domain='ZZ')
++    assert isinstance(S(-2)*Poly(x), Poly)
++
++    # Poly-on-the-left behaviour must be unchanged
++    assert Poly(x)*x == Poly(x**2, x, domain='ZZ')
++    assert Poly(x)*S(-2) == Poly(-2*x, x, domain='ZZ')
++
++    # general left operands and domain promotion
++    assert Rational(1, 2)*Poly(x) == Poly(x)*Rational(1, 2)
++    assert y*Poly(x) == Poly(x)*y
++    assert (x + 1)*Poly(x) == Poly(x)*(x + 1)
++    assert x*Poly(x*y, x, y) == Poly(x*y, x, y)*x
++
++    # non-absorbable operand degrades to a Poly-free Mul
++    result = sin(x)*Poly(x)
++    assert result == Poly(x)*sin(x) == x*sin(x)
++    assert not result.atoms(Poly)
++
++    # shared dispatch surface (add/sub/div/mod/floordiv)
++    assert x + Poly(x) == Poly(2*x, x, domain='ZZ')
++    assert x - Poly(x) == Poly(0, x, domain='ZZ')
++    assert x // Poly(x) == Poly(1, x, domain='ZZ')
++    assert x % Poly(x) == Poly(0, x, domain='ZZ')
++    assert x / Poly(x) == 1
++    assert S(2) + Poly(x) == Poly(x + 2, x, domain='ZZ')
++    assert S(2)*Poly(x) == Poly(2*x, x, domain='ZZ')

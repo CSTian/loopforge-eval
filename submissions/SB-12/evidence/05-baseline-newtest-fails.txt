@@ -1,0 +1,34 @@
+# AC-5 control: new regression test on baseline source (expect failure)
+## setup: git worktree at a5e6a10, test file taken from fixed HEAD
+## command: (cd verify-base && PYTHONPATH=... python3 bin/test sympy/polys/tests/test_polytools.py)
+/workspace/.scratch/sb12/verify-base/sympy/external/importtools.py:5: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+  from distutils.version import StrictVersion
+/workspace/.scratch/sb12/verify-base/sympy/solvers/diophantine.py:3188: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if feasible is 1:  # it's prime and k == 2
+/workspace/.scratch/sb12/verify-base/sympy/external/importtools.py:5: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+  from distutils.version import StrictVersion
+============================= test process starts ==============================
+executable:         /usr/bin/python3  (3.11.2-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              None
+random seed:        82908331
+hash randomization: on (PYTHONHASHSEED=3268186512)
+
+sympy/polys/tests/test_polytools.py[142] ........./workspace/.scratch/sb12/verify-base/sympy/polys/agca/modules.py:351: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  elif elem is 0:
+..............................
+...........................................................................f....
+..............ff......F                                                   [FAIL]
+
+________________________________________________________________________________
+__ sympy/polys/tests/test_polytools.py:test_Poly_reverse_arithmetic_priority ___
+  File "/workspace/.scratch/sb12/verify-base/sympy/polys/tests/test_polytools.py", line 3250, in test_Poly_reverse_arithmetic_priority
+    assert x*Poly(x) == Poly(x**2, x, domain='ZZ')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+== tests finished: 138 passed, 1 failed, 3 expected to fail, in 1.51 seconds ===
+DO *NOT* COMMIT!
+## exit=1

@@ -1,0 +1,113 @@
+# broader regression: full sympy/polys/tests (after fix)
+# command: (cd upstream-work && PYTHONPATH=.:../.scratch/pycompat:../.scratch/deps/mpmath-1.1.0 python3 bin/test sympy/polys/tests)
+# exit: 1 (expected: 3 Python 3.11 random.sample(set) exceptions in test_modulargcd.py, unrelated to this change)
+
+/workspace/upstream-work/sympy/external/importtools.py:5: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+  from distutils.version import StrictVersion
+/workspace/upstream-work/sympy/external/importtools.py:5: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+  from distutils.version import StrictVersion
+============================= test process starts ==============================
+executable:         /usr/bin/python3  (3.11.2-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              None
+random seed:        47647234
+hash randomization: on (PYTHONHASHSEED=1821145244)
+
+sympy/polys/tests/test_constructor.py[4] ....                               [OK]
+sympy/polys/tests/test_densearith.py[49] .......................................
+..........                                                                  [OK]
+sympy/polys/tests/test_densebasic.py[58] .......................................
+...................                                                         [OK]
+sympy/polys/tests/test_densetools.py[36] .................................... 
+                                                                            [OK]
+sympy/polys/tests/test_dispersion.py[1] .                                   [OK]
+sympy/polys/tests/test_distributedmodules.py[20] ....................       [OK]
+sympy/polys/tests/test_euclidtools.py[16] ................                  [OK]
+sympy/polys/tests/test_factortools.py[20] ....................              [OK]
+sympy/polys/tests/test_fields.py[20] ................f...                   [OK]
+sympy/polys/tests/test_galoistools.py[33] ................................. [OK]
+sympy/polys/tests/test_groebnertools.py[22] .........w............          [OK]
+sympy/polys/tests/test_heuristicgcd.py[2] ..                                [OK]
+sympy/polys/tests/test_injections.py[2] ..                                  [OK]
+sympy/polys/tests/test_modulargcd.py[7] ...E.EE                           [FAIL]
+sympy/polys/tests/test_monomials.py[10] ..........                          [OK]
+sympy/polys/tests/test_numberfields.py[17] ...............w.                [OK]
+sympy/polys/tests/test_orderings.py[7] .......                              [OK]
+sympy/polys/tests/test_orthopolys.py[7] .......                             [OK]
+sympy/polys/tests/test_partfrac.py[11] ........f..                          [OK]
+sympy/polys/tests/test_polyclasses.py[19] ...................               [OK]
+sympy/polys/tests/test_polyfuncs.py[5] .....                                [OK]
+sympy/polys/tests/test_polymatrix.py[1] .                                   [OK]
+sympy/polys/tests/test_polyoptions.py[46] ......................................
+........                                                                    [OK]
+sympy/polys/tests/test_polyroots.py[20] .................w..                [OK]
+sympy/polys/tests/test_polytools.py[142] .......................................
+...........................................................................f....
+..............Xf.......                                                     [OK]
+sympy/polys/tests/test_polyutils.py[11] ...........                         [OK]
+sympy/polys/tests/test_pythonrational.py[14] ..............                 [OK]
+sympy/polys/tests/test_rationaltools.py[1] .                                [OK]
+sympy/polys/tests/test_ring_series.py[31] ...............................   [OK]
+sympy/polys/tests/test_rings.py[62] ............................................
+..................                                                          [OK]
+sympy/polys/tests/test_rootisolation.py[20] ....................            [OK]
+sympy/polys/tests/test_rootoftools.py[24] ........................          [OK]
+sympy/polys/tests/test_solvers.py[9] .........                              [OK]
+sympy/polys/tests/test_specialpolys.py[8] ........                          [OK]
+sympy/polys/tests/test_sqfreetools.py[3] ...                                [OK]
+sympy/polys/tests/test_subresultants_qq_zz.py[20] ....................      [OK]
+
+________________________________ xpassed tests _________________________________
+sympy/polys/tests/test_polytools.py: test_poly_matching_consistency
+
+________________________________________________________________________________
+____ sympy/polys/tests/test_modulargcd.py:test_modgcd_multivariate_integers ____
+  File "/workspace/upstream-work/sympy/polys/tests/test_modulargcd.py", line 162, in test_modgcd_multivariate_integers
+    assert modgcd_multivariate(f, g) == (x + 1, 2*x + 2, 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/sympy/polys/modulargcd.py", line 1179, in modgcd_multivariate
+    hp = _modgcd_multivariate_p(fp, gp, p, degbound, contbound)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/sympy/polys/modulargcd.py", line 1018, in _modgcd_multivariate_p
+    a = random.sample(points, 1)[0]
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/random.py", line 439, in sample
+    raise TypeError("Population must be a sequence.  "
+TypeError: Population must be a sequence.  For dicts or sets, use sorted(d).
+________________________________________________________________________________
+_______ sympy/polys/tests/test_modulargcd.py:test_modgcd_algebraic_field _______
+  File "/workspace/upstream-work/sympy/polys/tests/test_modulargcd.py", line 291, in test_modgcd_algebraic_field
+    assert func_field_modgcd(f, g) == (one, f, g)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/sympy/polys/modulargcd.py", line 2271, in func_field_modgcd
+    h = _func_field_modgcd_m(f_, g_, minpoly)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/sympy/polys/modulargcd.py", line 1942, in _func_field_modgcd_m
+    hp = _func_field_modgcd_p(fp, gp, minpolyp, p)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/sympy/polys/modulargcd.py", line 1615, in _func_field_modgcd_p
+    a = random.sample(points, 1)[0]
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/random.py", line 439, in sample
+    raise TypeError("Population must be a sequence.  "
+TypeError: Population must be a sequence.  For dicts or sets, use sorted(d).
+________________________________________________________________________________
+_________ sympy/polys/tests/test_modulargcd.py:test_modgcd_func_field __________
+  File "/workspace/upstream-work/sympy/polys/tests/test_modulargcd.py", line 325, in test_modgcd_func_field
+    assert _func_field_modgcd_m(f, g, minpoly) == R.one
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/sympy/polys/modulargcd.py", line 1942, in _func_field_modgcd_m
+    hp = _func_field_modgcd_p(fp, gp, minpolyp, p)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/upstream-work/sympy/polys/modulargcd.py", line 1615, in _func_field_modgcd_p
+    a = random.sample(points, 1)[0]
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/random.py", line 439, in sample
+    raise TypeError("Population must be a sequence.  "
+TypeError: Population must be a sequence.  For dicts or sets, use sorted(d).
+
+ tests finished: 767 passed, 3 skipped, 4 expected to fail, 
+1 expected to fail but passed, 3 exceptions, in 21.98 seconds 
+DO *NOT* COMMIT!

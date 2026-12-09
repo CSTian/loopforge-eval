@@ -1,0 +1,17 @@
+# AC-6: static compilation
+# command: (cd upstream-work && PYTHONPATH=.:../.scratch/pycompat:../.scratch/deps/mpmath-1.1.0 python3 -m compileall -q sympy/polys/polytools.py sympy/polys/tests/test_polytools.py)
+
+### compileall
+COMPILE_EXIT=0
+
+### git diff --check
+DIFFCHECK_EXIT=0
+
+### git diff --stat
+ sympy/polys/polytools.py            |  6 ++++++
+ sympy/polys/tests/test_polytools.py | 32 ++++++++++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+
+### git status --porcelain
+ M sympy/polys/polytools.py
+ M sympy/polys/tests/test_polytools.py

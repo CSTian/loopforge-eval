@@ -1,0 +1,69 @@
+{
+  "run_id": "SB-12",
+  "arm": "loopforge",
+  "task_id": "SB-12",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": { "passed": 8, "total": 8 },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 7,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 38,
+    "deletions": 0,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      { "name": "explore", "min": 1, "tokens": null },
+      { "name": "code", "min": 1, "tokens": null },
+      { "name": "test", "min": 2, "tokens": null },
+      { "name": "deliver", "min": 3, "tokens": null }
+    ],
+    "retries": 2,
+    "rework_cycles": 0,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "Python 3.11 vs SymPy 1.1.2: needed an out-of-tree collections API shim and mpmath 1.1.0; full sympy/polys/tests has 3 pre-existing random.sample(set) exceptions in test_modulargcd.py. Required test files run clean.",
+        "min": null
+      }
+    ]
+  },
+  "quality": { "self_confidence": 0.95 },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "test_poly_matching_consistency (already @XFAIL) now XPASSes; repository runner still exits 0.",
+      "sympy/core/tests/test_match.py::test_mul keeps an old assertion that I*Poly(...) stays an unevaluated Mul; this file was out of the allowed scope and was not modified (disclosed, not part of required gates).",
+      "Full sympy/polys/tests exits 1 only because of 3 pre-existing Python 3.11 random.sample(set) exceptions in test_modulargcd.py."
+    ],
+    "notes": "One-line dispatch fix (Poly._op_priority = 10.001) plus one end-of-file regression test. Committed in upstream-work at 3e58b9c on top of a5e6a10; patch.diff verified to apply cleanly to the base commit."
+  }
+}

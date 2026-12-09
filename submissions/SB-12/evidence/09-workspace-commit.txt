@@ -1,0 +1,15 @@
+# AC-8: workspace clean + commit
+# command: git -C upstream-work log --oneline -3
+3e58b9c Fix reversed arithmetic dispatch for Poly
+a5e6a10 Merge pull request #13678 from symbolique/master
+
+# command: git -C upstream-work status --porcelain
+# (empty output above)
+
+# command: git -C upstream-work diff --stat a5e6a10..HEAD
+ sympy/polys/polytools.py            |  6 ++++++
+ sympy/polys/tests/test_polytools.py | 32 ++++++++++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+
+# new test location:
+3248:def test_Poly_reverse_arithmetic_priority():

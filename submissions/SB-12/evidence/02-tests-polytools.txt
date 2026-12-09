@@ -1,0 +1,26 @@
+# AC-4: existing test_polytools.py (after fix)
+# command: (cd upstream-work && PYTHONPATH=.:../.scratch/pycompat:../.scratch/deps/mpmath-1.1.0 python3 bin/test sympy/polys/tests/test_polytools.py)
+# exit: 0
+
+/workspace/upstream-work/sympy/external/importtools.py:5: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+  from distutils.version import StrictVersion
+/workspace/upstream-work/sympy/external/importtools.py:5: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+  from distutils.version import StrictVersion
+============================= test process starts ==============================
+executable:         /usr/bin/python3  (3.11.2-final-0) [CPython]
+architecture:       64-bit
+cache:              yes
+ground types:       python 
+numpy:              None
+random seed:        87541421
+hash randomization: on (PYTHONHASHSEED=4272734107)
+
+sympy/polys/tests/test_polytools.py[142] .......................................
+...........................................................................f....
+..............Xf.......                                                     [OK]
+
+________________________________ xpassed tests _________________________________
+sympy/polys/tests/test_polytools.py: test_poly_matching_consistency
+
+ tests finished: 139 passed, 2 expected to fail, 1 expected to fail but passed, 
+in 1.52 seconds 
