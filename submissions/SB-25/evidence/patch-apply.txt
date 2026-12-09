@@ -1,0 +1,18 @@
+# End-to-end patch application on a clean worktree at base commit 51ef2a66
+
+## Command: git apply --check submissions/SB-25/patch.diff
+# EXIT=0
+
+## Command: git apply submissions/SB-25/patch.diff
+# EXIT=0
+
+## Command: PYTHONPATH=. python -m pytest xarray/tests/test_dataarray.py -k 'named_like_sel_argument or method_dimension' -q
+# EXIT=0
+    codes = cartesian_product(codes)
+
+xarray/tests/test_dataarray.py: 18 warnings
+  /workspace/.venv311/lib/python3.11/site-packages/pandas/core/reshape/util.py:60: DeprecationWarning: `product` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `prod` instead.
+    return [
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 884 deselected, 34 warnings in 0.98s

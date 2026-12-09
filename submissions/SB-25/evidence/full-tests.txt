@@ -1,0 +1,30 @@
+# Full-file regression runs after fix
+
+## Command: PYTHONPATH=. python -m pytest xarray/tests/test_dataarray.py -q
+# EXIT=0
+
+xarray/tests/test_dataarray.py::test_raise_no_warning_for_nan_in_binary_ops
+  /workspace/.venv311/lib/python3.11/site-packages/_pytest/python.py:194: PytestRemovedIn8Warning: Passing None has been deprecated.
+  See https://docs.pytest.org/en/latest/how-to/capture-warnings.html#additional-use-cases-of-warnings-in-tests for alternatives in common use cases.
+    result = testfunction(**testargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+765 passed, 126 skipped, 1 xfailed, 1 xpassed, 1061 warnings in 4.51s
+
+## Command: PYTHONPATH=. python -m pytest xarray/tests/test_dataset.py -q
+# EXIT=1
+  /workspace/upstream-work/xarray/core/duck_array_ops.py:180: RuntimeWarning: invalid value encountered in cast
+    return data.astype(**kwargs)
+
+xarray/tests/test_dataset.py::test_coarsen_coords[1-True]
+xarray/tests/test_dataset.py::test_coarsen_coords[1-False]
+  /workspace/upstream-work/xarray/tests/test_dataset.py:5938: UserWarning: Parsing dates in DD/MM/YYYY format when dayfirst=False (the default) was specified. This may lead to inconsistently parsed dates! Specify a format to ensure consistent parsing.
+    coords={"time": pd.date_range("15/12/1999", periods=364)},
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED xarray/tests/test_dataset.py::TestDataset::test_polyfit_warnings - ass...
+1 failed, 815 passed, 117 skipped, 3 xfailed, 1 xpassed, 290 warnings in 8.22s
+
+# Note: the single test_dataset failure (test_polyfit_warnings) is pre-existing on
+# the base commit and unrelated to DataArray.loc; see new-tests-before-fix.txt.

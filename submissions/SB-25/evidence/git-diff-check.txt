@@ -1,0 +1,15 @@
+# Command: git diff 51ef2a66c4e0896eab7d2b03e3dfb3963e338e3c..HEAD --check
+# EXIT=0
+
+# Command: git diff --stat 51ef2a66c4e0896eab7d2b03e3dfb3963e338e3c..HEAD
+ doc/whats-new.rst              |  2 ++
+ xarray/core/dataarray.py       |  2 +-
+ xarray/tests/test_dataarray.py | 46 ++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 49 insertions(+), 1 deletion(-)
+
+# Command: git diff --name-only 51ef2a66c4e0896eab7d2b03e3dfb3963e338e3c..HEAD
+doc/whats-new.rst
+xarray/core/dataarray.py
+xarray/tests/test_dataarray.py
+
+# Command: git status --porcelain (upstream-work)

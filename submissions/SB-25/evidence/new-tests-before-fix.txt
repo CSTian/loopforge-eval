@@ -1,0 +1,57 @@
+# New regression tests run against the unmodified base source (git worktree at HEAD)
+# Command: PYTHONPATH=. python -m pytest xarray/tests/test_dataarray.py -k 'named_like_sel_argument or method_dimension' -q
+# EXIT=1 (expected before fix)
+
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[method]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[tolerance]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[drop]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[indexers]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_method_dimension
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_assign_with_dimension_named_like_sel_argument[method]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_assign_with_dimension_named_like_sel_argument[tolerance]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_assign_with_dimension_named_like_sel_argument[drop]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_assign_with_dimension_named_like_sel_argument[indexers]
+  /workspace/.venv311/lib/python3.11/site-packages/pandas/core/indexes/multi.py:643: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    codes = cartesian_product(codes)
+
+xarray/tests/test_dataarray.py: 18 warnings
+  /workspace/.venv311/lib/python3.11/site-packages/pandas/core/reshape/util.py:60: DeprecationWarning: `product` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `prod` instead.
+    return [
+
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[method]
+xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_method_dimension
+  /tmp/xarray-base-check/xarray/core/indexing.py:191: FutureWarning: Passing method to Index.get_loc is deprecated and will raise in a future version. Use index.get_indexer([item], method=...) instead.
+    indexer = index.get_loc(label_value, method=method, tolerance=tolerance)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[method]
+FAILED xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[tolerance]
+FAILED xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[drop]
+FAILED xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_dimension_named_like_sel_argument[indexers]
+FAILED xarray/tests/test_dataarray.py::TestDataArray::test_loc_with_method_dimension
+5 failed, 4 passed, 884 deselected, 36 warnings in 2.12s
+
+# Pre-existing unrelated failure check on base source
+# Command: PYTHONPATH=. python -m pytest xarray/tests/test_dataset.py::TestDataset::test_polyfit_warnings -q
+# EXIT=1 (fails on base commit too; unrelated to this patch)
+  /tmp/xarray-base-check/xarray/__init__.py:1: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    import pkg_resources
+
+xarray/core/dask_array_compat.py:61
+xarray/core/dask_array_compat.py:61
+  /tmp/xarray-base-check/xarray/core/dask_array_compat.py:61: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(dask_version) > LooseVersion("2.9.0"):
+
+xarray/core/pdcompat.py:45
+  /tmp/xarray-base-check/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(pd.__version__) < "0.25.0":
+
+../../workspace/.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337
+  /workspace/.venv311/lib/python3.11/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED xarray/tests/test_dataset.py::TestDataset::test_polyfit_warnings - ass...
+1 failed, 5 warnings in 0.92s

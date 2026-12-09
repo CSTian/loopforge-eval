@@ -1,0 +1,83 @@
+diff --git a/doc/whats-new.rst b/doc/whats-new.rst
+index 94a3875..abf76ae 100644
+--- a/doc/whats-new.rst
++++ b/doc/whats-new.rst
+@@ -32,6 +32,8 @@ Bug fixes
+ ~~~~~~~~~
+ 
+ - :py:func:`merge` with ``combine_attrs='override'`` makes a copy of the attrs (:issue:`4627`).
++- Fix ``DataArray.loc`` when a dimension is named the same as an argument to
++  :py:meth:`DataArray.sel` (e.g. ``method``) (:issue:`2840`).
+ 
+ Documentation
+ ~~~~~~~~~~~~~
+diff --git a/xarray/core/dataarray.py b/xarray/core/dataarray.py
+index 32b24ef..6316afd 100644
+--- a/xarray/core/dataarray.py
++++ b/xarray/core/dataarray.py
+@@ -196,7 +196,7 @@ class _LocIndexer:
+             # expand the indexer so we can handle Ellipsis
+             labels = indexing.expanded_indexer(key, self.data_array.ndim)
+             key = dict(zip(self.data_array.dims, labels))
+-        return self.data_array.sel(**key)
++        return self.data_array.sel(key)
+ 
+     def __setitem__(self, key, value) -> None:
+         if not utils.is_dict_like(key):
+diff --git a/xarray/tests/test_dataarray.py b/xarray/tests/test_dataarray.py
+index a8c62a2..fefe429 100644
+--- a/xarray/tests/test_dataarray.py
++++ b/xarray/tests/test_dataarray.py
+@@ -1090,6 +1090,52 @@ class TestDataArray:
+         assert_identical(da[:3, :4], da.loc[["a", "b", "c"], np.arange(4)])
+         assert_identical(da[:, :4], da.loc[:, self.ds["y"] < 4])
+ 
++    @pytest.mark.parametrize("dim", ["method", "tolerance", "drop", "indexers"])
++    def test_loc_with_dimension_named_like_sel_argument(self, dim):
++        # regression test for https://github.com/pydata/xarray/issues/2840
++        arr = DataArray(
++            np.arange(4).reshape(2, 2),
++            dims=["dim1", dim],
++            coords={"dim1": ["x", "y"], dim: ["a", "b"]},
++        )
++        expected = arr.sel({"dim1": "x", dim: "a"})
++        assert_identical(arr.loc[{"dim1": "x", dim: "a"}], expected)
++        assert_identical(arr.loc["x", "a"], expected)
++        assert_identical(arr.loc[..., "a"], arr.sel({dim: "a"}))
++
++    def test_loc_with_method_dimension(self):
++        # original report for https://github.com/pydata/xarray/issues/2840
++        empty = np.zeros((2, 2))
++        da = DataArray(
++            empty,
++            dims=["dim1", "method"],
++            coords={"dim1": ["x", "y"], "method": ["a", "b"]},
++        )
++        actual = da.loc[dict(dim1="x", method="a")]
++        assert_identical(actual, da.sel({"dim1": "x", "method": "a"}))
++        assert actual.dims == ()
++        assert float(actual) == 0.0
++
++    @pytest.mark.parametrize("dim", ["method", "tolerance", "drop", "indexers"])
++    def test_loc_assign_with_dimension_named_like_sel_argument(self, dim):
++        arr = DataArray(
++            np.arange(4).reshape(2, 2),
++            dims=["dim1", dim],
++            coords={"dim1": ["x", "y"], dim: ["a", "b"]},
++        )
++        arr.loc[{"dim1": "x", dim: "a"}] = 7.0
++        assert float(arr.sel({"dim1": "x", dim: "a"})) == 7.0
++
++        ds = DataArray(
++            np.arange(4).reshape(2, 2),
++            dims=["dim1", dim],
++            coords={"dim1": ["x", "y"], dim: ["a", "b"]},
++        ).to_dataset(name="v")
++        assert_identical(
++            ds.loc[{"dim1": "x", dim: "a"}],
++            ds.sel({"dim1": "x", dim: "a"}),
++        )
++
+     def test_loc_datetime64_value(self):
+         # regression test for https://github.com/pydata/xarray/issues/4283
+         t = np.array(["2017-09-05T12", "2017-09-05T15"], dtype="datetime64[ns]")
