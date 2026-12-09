@@ -1,0 +1,74 @@
+{
+  "run_id": "local-SB-17",
+  "arm": "local",
+  "task_id": "SB-17",
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": true,
+      "lint_pass": true,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true
+    },
+    "acceptance": {
+      "passed": null,
+      "total": null
+    },
+    "failure_class": null
+  },
+  "delivery": {
+    "wall_clock_min": 26,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 64,
+    "deletions": 0,
+    "test_files_touched": 1
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {"name": "explore", "min": 5, "tokens": null},
+      {"name": "code", "min": 4, "tokens": null},
+      {"name": "test", "min": 8, "tokens": null},
+      {"name": "fix", "min": 6, "tokens": null},
+      {"name": "deliver", "min": 3, "tokens": null}
+    ],
+    "retries": 7,
+    "rework_cycles": 0,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "初始环境缺 numpy/pip/Python 3.11 头文件及 Freetype/Qhull 源码；已在用户级目录安装依赖并本地构建，最终完成运行验证。",
+        "min": 15
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": 0.9
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": false,
+    "secrets_touched": false
+  },
+  "self_report": {
+    "risks": [
+      "本地验证使用 Python 3.11.2、FreeType 2.6.1、Qhull 2020.2 与 pyparsing 2.4.7，评分/复核环境若不同可能产生图像基线差异。",
+      "未运行或推断隐藏验收测试，acceptance 计数保持为 null；DoD 依据本仓库内实际执行的测试与静态检查。"
+    ],
+    "notes": "修复为 Axes3D.draw 入口可见性早退；新增 3 个测试。3D 测试 119 passed，2D 可见性测试 3 passed + test_invisible_axes 1 passed，compileall exit 0，patch 在 base 上 apply --check/apply 均成功。"
+  }
+}
