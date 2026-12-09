@@ -1,0 +1,51 @@
+Testing against Django installed in '/workspace/upstream-work/django' with up to 176 processes
+Importing application staticfiles_tests
+Found 36 test(s).
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+test_hashed_name (staticfiles_tests.test_storage.TestCollectionNoneHashStorage.test_hashed_name) ... ok
+test_collect_static_files_default_permissions (staticfiles_tests.test_storage.TestStaticFilePermissions.test_collect_static_files_default_permissions) ... ok
+test_collect_static_files_permissions (staticfiles_tests.test_storage.TestStaticFilePermissions.test_collect_static_files_permissions) ... ok
+test_collect_static_files_subclass_of_static_storage (staticfiles_tests.test_storage.TestStaticFilePermissions.test_collect_static_files_subclass_of_static_storage) ... ok
+test_multi_extension_patterns (staticfiles_tests.test_storage.TestExtraPatternsStorage.test_multi_extension_patterns)
+With storage classes having several file extension patterns, only the ... ok
+test_template_tag_return (staticfiles_tests.test_storage.TestCollectionSimpleStorage.test_template_tag_return) ... ok
+test_template_tag_simple_content (staticfiles_tests.test_storage.TestCollectionSimpleStorage.test_template_tag_simple_content) ... ok
+test_file_change_after_collectstatic (staticfiles_tests.test_storage.TestCollectionHashedFilesCache.test_file_change_after_collectstatic) ... ok
+test_aggregating_modules (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_aggregating_modules) ... ok
+test_clear_empties_manifest (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_clear_empties_manifest) ... ok
+test_css_import_case_insensitive (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_css_import_case_insensitive) ... ok
+test_import_loop (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_import_loop) ... ok
+test_import_replacement (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_import_replacement)
+See #18050 ... ok
+test_intermediate_files (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_intermediate_files) ... ok
+test_js_source_map (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_js_source_map) ... ok
+test_js_source_map_sensitive (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_js_source_map_sensitive) ... ok
+test_loaded_cache (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_loaded_cache) ... ok
+test_manifest_does_not_exist (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_manifest_does_not_exist) ... ok
+test_manifest_does_not_ignore_permission_error (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_manifest_does_not_ignore_permission_error) ... ok
+test_manifest_exists (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_manifest_exists) ... ok
+test_missing_entry (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_missing_entry) ... ok
+test_module_import (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_module_import) ... ok
+test_parse_cache (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_parse_cache) ... ok
+test_path_ignored_completely (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_path_ignored_completely) ... ok
+test_path_with_fragment (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_path_with_fragment) ... ok
+test_path_with_querystring (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_path_with_querystring) ... ok
+test_path_with_querystring_and_fragment (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_path_with_querystring_and_fragment) ... ok
+test_post_processing (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_post_processing)
+post_processing behaves correctly. ... ok
+test_post_processing_failure (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_post_processing_failure)
+post_processing indicates the origin of the error when it fails. ... ok
+test_template_tag_absolute (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_template_tag_absolute) ... ok
+test_template_tag_absolute_root (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_template_tag_absolute_root)
+Like test_template_tag_absolute, but for a file in STATIC_ROOT (#26249). ... ok
+test_template_tag_deep_relative (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_template_tag_deep_relative) ... ok
+test_template_tag_relative (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_template_tag_relative) ... ok
+test_template_tag_return (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_template_tag_return) ... ok
+test_template_tag_simple_content (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_template_tag_simple_content) ... ok
+test_template_tag_url (staticfiles_tests.test_storage.TestCollectionManifestStorage.test_template_tag_url) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.793s
+
+OK

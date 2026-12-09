@@ -1,0 +1,21 @@
+# git state (base 7272e1963ffdf39c1d4fe225d5425a45dd095d11..HEAD)
+HEAD: 497eadc10328ed5f01c2d9ace6b72a05edfe2640
+
+# git diff --stat
+ django/contrib/staticfiles/storage.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+# git diff --check
+no whitespace errors
+
+# substitutions markers
+264:        substitutions = False
+266:            substitutions = False
+270:                substitutions = substitutions or subst
+272:            if not substitutions:
+275:        if substitutions:
+290:            substitutions = True
+340:                        substitutions = False
+354:                yield name, hashed_name, processed, substitutions
+
+# git status --porcelain (should be empty)
