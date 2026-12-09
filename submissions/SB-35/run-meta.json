@@ -1,0 +1,26 @@
+{
+  "run_id": "lf-SB-35-20261209-0643",
+  "arm": "loopforge",
+  "task_id": "SB-35",
+  "base_sha": "567ff22716ac258b9edd2c1711d766b440ac0b11",
+  "workdir": "upstream-work",
+  "outdir": "submissions/SB-35",
+  "model_ids": {
+    "executor": "dsh",
+    "model": "deepseek-v4-flash"
+  },
+  "started_at": "2026-12-09T06:43:57Z",
+  "finished_at": "2026-12-09T07:16:37Z",
+  "start_head": "567ff22716ac258b9edd2c1711d766b440ac0b11",
+  "start_status": [],
+  "final_head": "8d6b9dc01",
+  "final_status": [],
+  "environment": {
+    "test_python": "/usr/bin/python3.11 (3.11.2)",
+    "compat_shim": "sitecustomize sets types.Union = types.UnionType",
+    "pythonpath": "/workspace/compat:/workspace/.venv-sphinx/lib/python3.12/site-packages",
+    "docutils": "0.17.1",
+    "pytest": "7.4.4",
+    "sphinx_source": "upstream-work at 567ff22716ac258b9edd2c1711d766b440ac0b11"
+  }
+}

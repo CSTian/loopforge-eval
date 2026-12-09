@@ -1,0 +1,20 @@
+$ PYTHONPATH=/workspace/compat:/workspace/.venv-sphinx/lib/python3.12/site-packages /usr/bin/python3.11 -m pytest tests/test_domain_py.py -q
+EXIT_CODE=0
+NOTE=After fix; 52 passed.
+--- output tail (40 lines) ---
+....................................................                     [100%]
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:15
+  /workspace/upstream-work/sphinx/util/docutils.py:15: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+    from distutils.version import LooseVersion
+
+sphinx/registry.py:24
+  /workspace/upstream-work/sphinx/registry.py:24: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+tests/test_domain_py.py::test_domain_py_xrefs
+  /workspace/upstream-work/sphinx/util/images.py:12: DeprecationWarning: 'imghdr' is deprecated and slated for removal in Python 3.13
+    import imghdr
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+52 passed, 3 warnings in 1.47s

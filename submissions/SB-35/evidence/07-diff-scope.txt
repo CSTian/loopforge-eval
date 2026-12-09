@@ -1,0 +1,8 @@
+$ git diff --name-only 567ff22716ac258b9edd2c1711d766b440ac0b11..HEAD; git diff --stat 567ff22716ac258b9edd2c1711d766b440ac0b11..HEAD
+EXIT_CODE=0
+--- output ---
+sphinx/util/docfields.py
+tests/test_domain_py.py
+ sphinx/util/docfields.py |  2 +-
+ tests/test_domain_py.py  | 56 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 57 insertions(+), 1 deletion(-)

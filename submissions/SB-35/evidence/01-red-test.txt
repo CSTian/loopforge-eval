@@ -1,0 +1,44 @@
+$ PYTHONPATH=/workspace/compat:/workspace/.venv-sphinx/lib/python3.12/site-packages /usr/bin/python3.11 -m pytest tests/test_domain_py.py -q -k 'typed_argument_with_spaces or typed_argument_complex_types'
+EXIT_CODE=1
+NOTE=Run after adding tests but before applying the source fix; 7 failed, 45 deselected.
+--- output tail (40 lines) ---
+E       AssertionError: assert 'str) meta (d...str,) -- blah' == 'meta (dict(s...str)) -- blah'
+E         - meta (dict(str, str)) -- blah
+E         ?                ---- -
+E         + str) meta (dict(str,) -- blah
+E         ? +++++
+
+tests/test_domain_py.py:1061: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-2/root
+# outdir: /workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-2/root/_build/html
+# status: 
+[01mRunning Sphinx v4.1.0[39;49;00m
+
+# warning: 
+
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:15
+  /workspace/upstream-work/sphinx/util/docutils.py:15: DeprecationWarning: The distutils package is deprecated and slated for removal in Python 3.12. Use setuptools or check PEP 632 for potential alternatives
+    from distutils.version import LooseVersion
+
+sphinx/registry.py:24
+  /workspace/upstream-work/sphinx/registry.py:24: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+tests/test_domain_py.py::test_info_field_list_typed_argument_with_spaces
+  /workspace/upstream-work/sphinx/util/images.py:12: DeprecationWarning: 'imghdr' is deprecated and slated for removal in Python 3.13
+    import imghdr
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_domain_py.py::test_info_field_list_typed_argument_with_spaces
+FAILED tests/test_domain_py.py::test_info_field_list_typed_argument_complex_types[dict(str, str)-targets0]
+FAILED tests/test_domain_py.py::test_info_field_list_typed_argument_complex_types[Tuple[str, ...]-targets1]
+FAILED tests/test_domain_py.py::test_info_field_list_typed_argument_complex_types[Callable[[int, str], bool]-targets2]
+FAILED tests/test_domain_py.py::test_info_field_list_typed_argument_complex_types[Dict[str, list[int]]-targets3]
+FAILED tests/test_domain_py.py::test_info_field_list_typed_argument_complex_types[list[dict(str, str)]-targets4]
+FAILED tests/test_domain_py.py::test_info_field_list_var_typed_argument_with_spaces
+7 failed, 45 deselected, 3 warnings in 0.33s

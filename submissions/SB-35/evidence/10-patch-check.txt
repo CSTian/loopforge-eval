@@ -1,0 +1,4 @@
+$ git apply --check --reverse submissions/SB-35/patch.diff
+EXIT_CODE=0
+--- output tail (40 lines) ---
+patch reverse-check OK
