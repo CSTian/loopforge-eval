@@ -1,0 +1,169 @@
+$ PYTHONPATH=. /tmp/venv-sb23/bin/python -m pytest xarray/tests/test_dataset.py xarray/tests/test_dataarray.py -q
+....................................ss.................................. [  8%]
+...................xX........s.................s........................ [ 16%]
+............................s......s.................................... [ 24%]
+...s........................................sss......................... [ 32%]
+........s...ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 40%]
+sssssssssssssssssssssssss............................................... [ 48%]
+........................................................................ [ 56%]
+.................................................ssssssssssssssss....... [ 64%]
+........................................................................ [ 72%]
+........................................................................ [ 80%]
+........................................................................ [ 88%]
+........................................................................ [ 96%]
+................ss....ss...                                              [100%]
+=============================== warnings summary ===============================
+../../tmp/venv-sb23/lib/python3.11/site-packages/_pytest/config/__init__.py:1373
+  /tmp/venv-sb23/lib/python3.11/site-packages/_pytest/config/__init__.py:1373: PytestConfigWarning: Unknown config option: env
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+xarray/__init__.py:1
+  /workspace/upstream-work/xarray/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+
+xarray/core/dask_array_compat.py:16
+xarray/core/dask_array_compat.py:16
+  /workspace/upstream-work/xarray/core/dask_array_compat.py:16: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(dask_version) >= LooseVersion("2.0.0"):
+
+xarray/core/dask_array_compat.py:149
+xarray/core/dask_array_compat.py:149
+  /workspace/upstream-work/xarray/core/dask_array_compat.py:149: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(dask_version) >= LooseVersion("2.8.1"):
+
+xarray/core/dask_array_compat.py:186
+xarray/core/dask_array_compat.py:186
+  /workspace/upstream-work/xarray/core/dask_array_compat.py:186: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(dask_version) > LooseVersion("2.9.0"):
+
+xarray/core/pdcompat.py:45
+  /workspace/upstream-work/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(pd.__version__) < "0.25.0":
+
+../../tmp/venv-sb23/lib/python3.11/site-packages/setuptools/_distutils/version.py:336
+../../tmp/venv-sb23/lib/python3.11/site-packages/setuptools/_distutils/version.py:336
+../../tmp/venv-sb23/lib/python3.11/site-packages/setuptools/_distutils/version.py:336
+../../tmp/venv-sb23/lib/python3.11/site-packages/setuptools/_distutils/version.py:336
+  /tmp/venv-sb23/lib/python3.11/site-packages/setuptools/_distutils/version.py:336: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    other = LooseVersion(other)
+
+xarray/tests/__init__.py:54
+xarray/tests/__init__.py:54
+xarray/tests/__init__.py:54
+  /workspace/upstream-work/xarray/tests/__init__.py:54: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    return version.LooseVersion(vstring)
+
+xarray/tests/test_dataset.py: 44 warnings
+  /tmp/venv-sb23/lib/python3.11/site-packages/pandas/core/indexes/multi.py:643: DeprecationWarning: `cumproduct` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `cumprod` instead.
+    codes = cartesian_product(codes)
+
+xarray/tests/test_dataset.py: 81 warnings
+  /tmp/venv-sb23/lib/python3.11/site-packages/pandas/core/reshape/util.py:60: DeprecationWarning: `product` is deprecated as of NumPy 1.25.0, and will be removed in NumPy 2.0. Please use `prod` instead.
+    return [
+
+xarray/tests/test_dataset.py: 19 warnings
+  /workspace/upstream-work/xarray/core/alignment.py:304: FutureWarning: Index.__or__ operating as a set operation is deprecated, in the future this will be a logical operation matching Series.__or__.  Use index.union(other) instead.
+    index = joiner(matching_indexes)
+
+xarray/tests/test_dataset.py::TestDataset::test_constructor_pandas_single
+  /workspace/upstream-work/xarray/core/merge.py:393: FutureWarning: iteritems is deprecated and will be removed in a future version. Use .items instead.
+    obj = dict(obj.iteritems())
+
+xarray/tests/test_dataset.py::TestDataset::test_sel_method
+xarray/tests/test_dataset.py::TestDataset::test_sel_method
+xarray/tests/test_dataset.py::TestDataset::test_sel_method
+  /workspace/upstream-work/xarray/core/indexing.py:189: FutureWarning: Passing method to Float64Index.get_loc is deprecated and will raise in a future version. Use index.get_indexer([item], method=...) instead.
+    indexer = index.get_loc(
+
+xarray/tests/test_dataset.py::TestDataset::test_reindex_warning
+xarray/tests/test_dataset.py::test_raise_no_warning_for_nan_in_binary_ops
+  /tmp/venv-sb23/lib/python3.11/site-packages/_pytest/python.py:194: PytestRemovedIn8Warning: Passing None has been deprecated.
+  See https://docs.pytest.org/en/latest/how-to/capture-warnings.html#additional-use-cases-of-warnings-in-tests for alternatives in common use cases.
+    result = testfunction(**testargs)
+
+xarray/tests/test_dataset.py::TestDataset::test_reindex_method
+xarray/tests/test_dataset.py::TestDataset::test_reindex_method
+xarray/tests/test_dataset.py::TestDataset::test_reindex_method
+xarray/tests/test_dataset.py::TestDataset::test_reindex_method
+  /tmp/venv-sb23/lib/python3.11/site-packages/pandas/core/dtypes/cast.py:1641: DeprecationWarning: np.find_common_type is deprecated.  Please use `np.result_type` or `np.promote_types`.
+  See https://numpy.org/devdocs/release/1.25.0-notes.html and the docs for more information.  (Deprecated NumPy 1.25)
+    return np.find_common_type(types, [])
+
+xarray/tests/test_dataset.py::TestDataset::test_align
+xarray/tests/test_dataset.py::TestDataset::test_align_non_unique
+xarray/tests/test_dataset.py::TestDataset::test_dataset_dataset_math
+xarray/tests/test_dataset.py::TestDataset::test_dataset_dataset_math
+xarray/tests/test_dataset.py::TestDataset::test_dataset_math_auto_align
+xarray/tests/test_dataset.py::TestDataset::test_dataset_math_auto_align
+  /workspace/upstream-work/xarray/core/alignment.py:304: FutureWarning: Index.__and__ operating as a set operation is deprecated, in the future this will be a logical operation matching Series.__and__.  Use index.intersection(other) instead.
+    index = joiner(matching_indexes)
+
+xarray/tests/test_dataset.py::TestDataset::test_groupby
+xarray/tests/test_dataset.py::TestDataset::test_groupby
+xarray/tests/test_dataset.py::TestDataset::test_groupby
+xarray/tests/test_dataset.py::TestDataset::test_groupby_math
+xarray/tests/test_dataset.py::TestDataset::test_groupby_math
+  /workspace/upstream-work/xarray/core/groupby.py:208: FutureWarning: is_monotonic is deprecated and will be removed in a future version. Use is_monotonic_increasing instead.
+    return index.is_unique and index.is_monotonic
+
+xarray/tests/test_dataset.py: 10 warnings
+  /workspace/upstream-work/xarray/core/common.py:1123: FutureWarning: 'base' in .resample() and in Grouper() is deprecated.
+  The new arguments that you should use are 'offset' or 'origin'.
+  
+  >>> df.resample(freq="3s", base=2)
+  
+  becomes:
+  
+  >>> df.resample(freq="3s", offset="2s")
+  
+    grouper = pd.Grouper(
+
+xarray/tests/test_dataset.py: 10 warnings
+  /workspace/upstream-work/xarray/core/groupby.py:349: FutureWarning: is_monotonic is deprecated and will be removed in a future version. Use is_monotonic_increasing instead.
+    if not index.is_monotonic:
+
+xarray/tests/test_dataset.py::TestDataset::test_resample_loffset
+  /workspace/upstream-work/xarray/core/common.py:1123: FutureWarning: 'loffset' in .resample() and in Grouper() is deprecated.
+  
+  >>> df.resample(freq="3s", loffset="8H")
+  
+  becomes:
+  
+  >>> from pandas.tseries.frequencies import to_offset
+  >>> df = df.resample(freq="3s").mean()
+  >>> df.index = df.index.to_timestamp() + to_offset("8H")
+  
+    grouper = pd.Grouper(
+
+xarray/tests/test_dataset.py::TestDataset::test_resample_loffset
+  /workspace/upstream-work/xarray/tests/test_dataset.py:3813: FutureWarning: 'loffset' in .resample() and in Grouper() is deprecated.
+  
+  >>> df.resample(freq="3s", loffset="8H")
+  
+  becomes:
+  
+  >>> from pandas.tseries.frequencies import to_offset
+  >>> df = df.resample(freq="3s").mean()
+  >>> df.index = df.index.to_timestamp() + to_offset("8H")
+  
+    ds.bar.to_series().resample("24H", loffset="-12H").mean()
+
+xarray/tests/test_dataset.py: 64 warnings
+  /workspace/upstream-work/xarray/core/computation.py:604: DeprecationWarning: the `interpolation=` argument to nanquantile was renamed to `method=`, which has additional options.
+  Users of the modes 'nearest', 'lower', 'higher', or 'midpoint' are encouraged to review the method they used. (Deprecated NumPy 1.22)
+    result_data = func(*input_data)
+
+xarray/tests/test_dataset.py: 64 warnings
+  /workspace/upstream-work/xarray/core/computation.py:604: DeprecationWarning: the `interpolation=` argument to quantile was renamed to `method=`, which has additional options.
+  Users of the modes 'nearest', 'lower', 'higher', or 'midpoint' are encouraged to review the method they used. (Deprecated NumPy 1.22)
+    result_data = func(*input_data)
+
+xarray/tests/test_dataset.py::test_coarsen_coords[1-True]
+xarray/tests/test_dataset.py::test_coarsen_coords[1-False]
+  /workspace/upstream-work/xarray/tests/test_dataset.py:5790: UserWarning: Parsing dates in DD/MM/YYYY format when dayfirst=False (the default) was specified. This may lead to inconsistently parsed dates! Specify a format to ensure consistent parsing.
+    coords={"time": pd.date_range("15/12/1999", periods=364)},
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+773 passed, 117 skipped, 1 xfailed, 1 xpassed, 333 warnings in 5.51s
+EXIT_CODE=0
