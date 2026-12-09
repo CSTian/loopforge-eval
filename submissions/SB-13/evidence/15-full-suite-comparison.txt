@@ -1,0 +1,13 @@
+# Full-suite comparison (Python 3.11.2, local AST shim)
+
+Fixed: 82 failed, 2520 passed, 106 skipped, 9 xfailed, 7 errors
+Base : 82 failed, 2513 passed, 106 skipped, 9 xfailed, 7 errors
+Delta: +7 passed = the 7 new regression tests; swap/removal of failures:
+
+$ diff <(baseline FAILED/ERROR nodes) <(fixed FAILED/ERROR nodes)
+(identical failure/error sets)
+
+Consequence: no failure/error regression introduced by the patch.
+The 82 failures / 7 errors are environment-level on Python 3.11 (pytest 6.0
+does not support 3.11) or missing optional test dependencies; they are
+identical before and after the fix.

@@ -1,0 +1,26 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting testing/test_junitxml.py ___________________
+ImportError while importing test module '/workspace/upstream-work/testing/test_junitxml.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+testing/test_junitxml.py:10: in <module>
+    import xmlschema
+E   ModuleNotFoundError: No module named 'xmlschema'
+_________________ ERROR collecting testing/python/metafunc.py __________________
+ImportError while importing test module '/workspace/upstream-work/testing/python/metafunc.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+testing/python/metafunc.py:16: in <module>
+    import hypothesis
+E   ModuleNotFoundError: No module named 'hypothesis'
+=========================== short test summary info ============================
+ERROR testing/test_junitxml.py
+ERROR testing/python/metafunc.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 2.97s
+exit=2

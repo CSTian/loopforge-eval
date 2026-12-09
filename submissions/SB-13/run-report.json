@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "task_id": "SB-13",
+  "platform_issue_id": "issue-1796703534765542223",
+  "instance_id": "pytest-dev__pytest-7521",
+  "source": "local",
+  "repo": "pytest-dev/pytest",
+  "base_commit": "41d211c24a6781843b174379d6d6538f5c17adb9",
+  "head_commit": "f681895fae21fe92dcc510956f9dffb15d8bb752",
+  "work_branch": "feature/requirement-13-20261209-0611",
+  "deliverable_dir": "submissions/SB-13",
+  "outcome": {
+    "status": "delivered",
+    "self_assessed_resolved": true,
+    "summary": "EncodedFile used by FDCaptureBinary now sets newline='' so text fd capture no longer applies universal-newline translation. capfd, global --capture=fd and captured report sections preserve \\r and \\r\\n. Added 7 regression tests; baseline fails 5 of them and the fix makes all 7 pass. Existing capture and terminal test outcomes are unchanged versus baseline."
+  },
+  "change": {
+    "source": [
+      {
+        "path": "src/_pytest/capture.py",
+        "kind": "modified",
+        "summary": "Pass newline='' when constructing EncodedFile in FDCaptureBinary.__init__.",
+        "lines_added": 3,
+        "lines_removed": 0
+      }
+    ],
+    "tests": [
+      {
+        "path": "testing/test_capture_cr.py",
+        "kind": "added",
+        "summary": "7 regression tests: issue repro, mixed CR/LF/CRLF, stderr, readouterr clearing, capsys, capfdbinary, direct FDCapture.snap.",
+        "lines_added": 59,
+        "lines_removed": 0
+      }
+    ],
+    "unexpected_paths": [],
+    "patch_file": "patch.diff",
+    "patch_sha256": "875ca24207a8c739a90daef504337aa9eabfc19fb3d2168be94840b3de5228d8",
+    "patch_bytes": 2357,
+    "diff_stat": "2 files changed, 62 insertions(+)",
+    "applies_cleanly_to_base": true
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "kernel": "Linux 5.15.0-107-generic x86_64",
+    "python": "3.11.2",
+    "pytest": "6.0.0rc1 (source checkout at base commit)",
+    "test_dependencies": [
+      "attrs 26.1.0",
+      "iniconfig 2.3.1",
+      "more-itertools 11.2.1",
+      "packaging 26.4",
+      "pluggy 0.13.1",
+      "py 1.11.0",
+      "toml 0.10.2"
+    ],
+    "pytest_6_python_311_note": "pytest 6.0's assertion rewriter emits AST nodes without position attributes, which Python 3.11 rejects. For local suite runs a sitecustomize shim in /workspace/.agentflow/tmp/py311compat filled missing locations before compile. The shim is outside the repo and is not part of patch.diff. Regression tests also pass without it using -p no:assertion.",
+    "supported_python_3_8_3_9_available": false,
+    "windows_available": false,
+    "static_check_tools_available": false
+  },
+  "acceptance": {
+    "AC-1": {
+      "status": "pass",
+      "detail": "Issue repro: print('Greetings from DOS', end='\\r'); baseline returned '...\\n', fixed returns '...\\r'.",
+      "evidence": [
+        "evidence/03-baseline-red.txt",
+        "evidence/05-fixed-regression-tests.txt"
+      ]
+    },
+    "AC-2": {
+      "status": "pass",
+      "detail": "os.write(1, b'a\\r\\nb\\rc\\n') is returned byte-for-byte as 'a\\r\\nb\\rc\\n'.",
+      "evidence": [
+        "evidence/03-baseline-red.txt",
+        "evidence/05-fixed-regression-tests.txt"
+      ]
+    },
+    "AC-3": {
+      "status": "pass",
+      "detail": "fd 2 content b'e\\r\\n' is returned as 'e\\r\\n'.",
+      "evidence": [
+        "evidence/03-baseline-red.txt",
+        "evidence/05-fixed-regression-tests.txt"
+      ]
+    },
+    "AC-4": {
+      "status": "pass",
+      "detail": "capsys regression test passes on baseline and fixed; CaptureIO already uses newline=''.",
+      "evidence": [
+        "evidence/03-baseline-red.txt",
+        "evidence/05-fixed-regression-tests.txt"
+      ]
+    },
+    "AC-5": {
+      "status": "pass",
+      "detail": "capfdbinary returns raw b'a\\r\\nb\\rc\\xfe' unchanged on baseline and fixed.",
+      "evidence": [
+        "evidence/03-baseline-red.txt",
+        "evidence/05-fixed-regression-tests.txt"
+      ]
+    },
+    "AC-6": {
+      "status": "pass",
+      "detail": "First readouterr() returns content, second returns ('', '').",
+      "evidence": [
+        "evidence/05-fixed-regression-tests.txt"
+      ]
+    },
+    "AC-7": {
+      "status": "pass",
+      "detail": "Direct capture.FDCapture(fd).snap() preserves 'a\\r\\nb\\rc\\n'; the same class backs global --capture=fd and fail-report sections.",
+      "evidence": [
+        "evidence/03-baseline-red.txt",
+        "evidence/05-fixed-regression-tests.txt"
+      ]
+    },
+    "AC-8": {
+      "status": "pass",
+      "detail": "testing/test_capture.py: 122 passed, 3 skipped, 1 xfailed (exit 0) after fix; identical on baseline.",
+      "evidence": [
+        "evidence/04-baseline-test_capture.txt",
+        "evidence/06-fixed-test_capture.txt"
+      ]
+    },
+    "AC-9": {
+      "status": "pass",
+      "detail": "test_capture.py has no new failures. test_terminal.py has the same 3 colour/highlight environment failures on base and fixed (135 passed, 7 skipped). Full testing suite excluding two modules with missing optional deps: failure/error node sets are identical before/after; passed count rises 2513 -> 2520, exactly the 7 new tests.",
+      "evidence": [
+        "evidence/07-fixed-test_terminal.txt",
+        "evidence/08-baseline-test_terminal.txt",
+        "evidence/13-fixed-full-testing-excluding-missing-deps.txt",
+        "evidence/14-baseline-full-testing-excluding-missing-deps.txt",
+        "evidence/15-full-suite-comparison.txt"
+      ]
+    },
+    "AC-10": {
+      "status": "pass",
+      "detail": "Baseline + new tests: 5 failed, 2 passed (exit 1). Fixed: 7 passed (exit 0).",
+      "evidence": [
+        "evidence/03-baseline-red.txt",
+        "evidence/05-fixed-regression-tests.txt"
+      ]
+    },
+    "AC-11": {
+      "status": "pass",
+      "detail": "Changed paths are src/_pytest/capture.py and testing/test_capture_cr.py only. FR-8 permits a same-directory test file; a new file was used instead of editing the shared testing/test_capture.py.",
+      "evidence": [
+        "evidence/10-diff-and-status.txt"
+      ]
+    },
+    "AC-12": {
+      "status": "pass",
+      "detail": "upstream-work status --porcelain is empty after the commit.",
+      "evidence": [
+        "evidence/10-diff-and-status.txt"
+      ]
+    },
+    "AC-13": {
+      "status": "null",
+      "detail": "black, flake8, mypy and pre-commit are not installed; installing them was not reliable in this environment. No result claimed.",
+      "evidence": [
+        "evidence/01-environment.txt"
+      ]
+    },
+    "AC-14": {
+      "status": "pass",
+      "detail": "patch.diff, run-report.json, notes.md and evidence/ are present and reviewable.",
+      "evidence": [
+        "evidence/"
+      ]
+    }
+  },
+  "verification_commands": [
+    {
+      "command": "PYTHONPATH=<shim>:<base>/src python -m pytest -q testing/test_capture_cr.py",
+      "cwd": "/workspace/.agentflow/tmp/upstream-base",
+      "exit_code": 1,
+      "result": "5 failed, 2 passed",
+      "evidence": "evidence/03-baseline-red.txt"
+    },
+    {
+      "command": "PYTHONPATH=<shim>:<fixed>/src python -m pytest -q testing/test_capture_cr.py",
+      "cwd": "/workspace/upstream-work",
+      "exit_code": 0,
+      "result": "7 passed",
+      "evidence": "evidence/05-fixed-regression-tests.txt"
+    },
+    {
+      "command": "PYTHONPATH=<fixed>/src python -m pytest -p no:assertion -q testing/test_capture_cr.py",
+      "cwd": "/workspace/upstream-work",
+      "exit_code": 0,
+      "result": "7 passed (no local AST shim)",
+      "evidence": "evidence/12-fixed-regression-tests-no-shim.txt"
+    },
+    {
+      "command": "PYTHONPATH=<shim>:<base>/src python -m pytest -q testing/test_capture.py",
+      "cwd": "/workspace/.agentflow/tmp/upstream-base",
+      "exit_code": 0,
+      "result": "122 passed, 3 skipped, 1 xfailed",
+      "evidence": "evidence/04-baseline-test_capture.txt"
+    },
+    {
+      "command": "PYTHONPATH=<shim>:<fixed>/src python -m pytest -q testing/test_capture.py",
+      "cwd": "/workspace/upstream-work",
+      "exit_code": 0,
+      "result": "122 passed, 3 skipped, 1 xfailed",
+      "evidence": "evidence/06-fixed-test_capture.txt"
+    },
+    {
+      "command": "PYTHONPATH=<shim>:<fixed>/src python -m pytest -q testing/test_terminal.py",
+      "cwd": "/workspace/upstream-work",
+      "exit_code": 1,
+      "result": "3 failed, 135 passed, 7 skipped (same 3 failures on baseline)",
+      "evidence": "evidence/07-fixed-test_terminal.txt"
+    },
+    {
+      "command": "git -C upstream-work diff 41d211c24a6781843b174379d6d6538f5c17adb9..HEAD > submissions/SB-13/patch.diff",
+      "cwd": "/workspace",
+      "exit_code": 0,
+      "result": "2 files changed, 62 insertions(+); applies cleanly to base",
+      "evidence": "evidence/10-diff-and-status.txt"
+    }
+  ],
+  "not_measured": {
+    "python_3_8_3_9": null,
+    "windows": null,
+    "static_checks": null,
+    "full_suite_green": null
+  },
+  "limitations": [
+    "Only Python 3.11.2 was available; the repo declares support for Python 3.5-3.9, so supported-version and Windows results are not measured.",
+    "A local-only Python 3.11 AST compatibility shim was needed to run pytest 6.0's assertion rewriting; it is outside the repository and absent from patch.diff.",
+    "The full testing suite is not green on Python 3.11 and also misses optional deps (xmlschema, hypothesis); it is used only for a before/after failure-set comparison, not as a pass signal.",
+    "Black/flake8/mypy/pre-commit were unavailable, so style/type checks are null.",
+    "tasks/SB-13/task-brief.md is absent from the baseline; requirements were reconstructed from requirement.md/design.md and issue #7517 as described in notes.md."
+  ],
+  "assumptions": [
+    "SB-13's missing task-brief is a material gap, not a signal that no implementation is needed.",
+    "SWE-bench instance 7521 corresponds to the upstream PR; only the issue #7517 problem statement was used, not the PR fix.",
+    "The regression test file may live beside testing/test_capture.py per FR-8; a separate file avoids touching the shared test module.",
+    "Hidden acceptance tests are not visible and were not guessed."
+  ],
+  "deliverables": [
+    "patch.diff",
+    "run-report.json",
+    "notes.md",
+    "evidence/"
+  ]
+}

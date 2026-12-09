@@ -1,0 +1,79 @@
+diff --git a/src/_pytest/capture.py b/src/_pytest/capture.py
+index 3f9c60fb9..ff0fcb0c3 100644
+--- a/src/_pytest/capture.py
++++ b/src/_pytest/capture.py
+@@ -388,6 +388,9 @@ class FDCaptureBinary:
+                 TemporaryFile(buffering=0),  # type: ignore[arg-type]
+                 encoding="utf-8",
+                 errors="replace",
++                # Do not translate newlines: captured text must be identical
++                # to what was written to the file descriptor (#7517).
++                newline="",
+                 write_through=True,
+             )
+             if targetfd in patchsysdict:
+diff --git a/testing/test_capture_cr.py b/testing/test_capture_cr.py
+new file mode 100644
+index 000000000..d35f3b34b
+--- /dev/null
++++ b/testing/test_capture_cr.py
+@@ -0,0 +1,59 @@
++"""Regression tests for issue #7517: fd capture must preserve CR / CRLF."""
++import os
++import tempfile
++
++from _pytest import capture
++
++
++def test_capfd_preserves_carriage_return(capfd):
++    print("Greetings from DOS", end="\r")
++    out, err = capfd.readouterr()
++    assert out == "Greetings from DOS\r"
++    assert err == ""
++
++
++def test_capfd_preserves_mixed_newlines(capfd):
++    os.write(1, b"a\r\nb\rc\n")
++    out, err = capfd.readouterr()
++    assert out == "a\r\nb\rc\n"
++    assert err == ""
++
++
++def test_capfd_preserves_stderr_newlines(capfd):
++    os.write(2, b"e\r\n")
++    out, err = capfd.readouterr()
++    assert out == ""
++    assert err == "e\r\n"
++
++
++def test_capfd_readouterr_clears_buffer(capfd):
++    os.write(1, b"one\r\n")
++    assert capfd.readouterr() == ("one\r\n", "")
++    assert capfd.readouterr() == ("", "")
++
++
++def test_capsys_preserves_carriage_return(capsys):
++    print("a\r\nb\rc", end="")
++    out, err = capsys.readouterr()
++    assert out == "a\r\nb\rc"
++    assert err == ""
++
++
++def test_capfdbinary_preserves_raw_newlines(capfdbinary):
++    os.write(1, b"a\r\nb\rc\xfe")
++    out, err = capfdbinary.readouterr()
++    assert out == b"a\r\nb\rc\xfe"
++    assert err == b""
++
++
++def test_fdcapture_snap_preserves_newlines():
++    with tempfile.TemporaryFile() as tmpfile:
++        fd = tmpfile.fileno()
++        cap = capture.FDCapture(fd)
++        cap.start()
++        try:
++            os.write(fd, b"a\r\nb\rc\n")
++            s = cap.snap()
++        finally:
++            cap.done()
++    assert s == "a\r\nb\rc\n"

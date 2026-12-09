@@ -1,0 +1,28 @@
+# Environment
+date_utc=2026-12-09T11:21:35Z
+os="Debian GNU/Linux 12 (bookworm)"
+kernel=Linux 47706c17f927 5.15.0-107-generic #117-Ubuntu SMP Fri Apr 26 12:26:49 UTC 2024 x86_64 GNU/Linux
+python=3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]
+python_executable=/workspace/.agentflow/tmp/sb13-venv/bin/python
+pytest_source_version=6.0.0rc1
+base_commit=41d211c24a6781843b174379d6d6538f5c17adb9
+worktree_fixed=/workspace/upstream-work
+worktree_base=/workspace/.agentflow/tmp/upstream-base
+sitecustomize_shim=/workspace/.agentflow/tmp/py311compat (local-only Python 3.11 AST compatibility shim; not part of patch)
+
+# Installed test dependencies (venv site-packages)
+attr
+attrs
+attrs-26.1.0.dist-info
+iniconfig
+iniconfig-2.3.1.dist-info
+more_itertools
+more_itertools-11.2.1.dist-info
+packaging
+packaging-26.4.dist-info
+pluggy
+pluggy-0.13.1.dist-info
+py
+py-1.11.0.dist-info
+toml
+toml-0.10.2.dist-info

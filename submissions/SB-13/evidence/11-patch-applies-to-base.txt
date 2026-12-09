@@ -1,0 +1,2 @@
+$ git -C /workspace/.agentflow/tmp/upstream-base apply --check /workspace/loopforge-eval/submissions/SB-13/patch.diff
+exit_code=0

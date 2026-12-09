@@ -1,0 +1,8 @@
+# Baseline worktree git state
+$ git -C /workspace/.agentflow/tmp/upstream-base rev-parse HEAD
+41d211c24a6781843b174379d6d6538f5c17adb9
+
+$ git -C /workspace/.agentflow/tmp/upstream-base status --porcelain
+?? testing/test_capture_cr.py
+
+note: src/_pytest/_version.py is generated (gitignored) only to run pytest from source.

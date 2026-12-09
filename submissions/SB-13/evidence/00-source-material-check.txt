@@ -1,0 +1,19 @@
+# Source material check
+$ ls tasks
+SB-01
+SB-02
+SB-03
+SB-04
+SB-05
+manifest.json
+
+$ find tasks -maxdepth 2 -iname '*SB-13*'
+(no output = task-brief.md for SB-13 is absent in the baseline)
+
+$ grep -n 'SB-13' tasks/manifest.json || true
+
+$ git status --short
+?? submissions/SB-13/
+
+$ git branch --show-current
+feature/requirement-13-20261209-0611
