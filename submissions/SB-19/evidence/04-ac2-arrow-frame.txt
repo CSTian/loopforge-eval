@@ -1,0 +1,4 @@
+$ MPLBACKEND=agg python checks/ac2.py
+groups with id My_label: 1
+AC-2 PASS
+exit code: 0

@@ -1,0 +1,30 @@
+$ MPLBACKEND=agg python -m pytest lib/matplotlib/tests/test_backend_svg.py::test_gid_annotation_bbox -q
+(run with offsetbox.py from base commit a9ba9d5, new test present)
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_gid_annotation_bbox ___________________________
+
+    def test_gid_annotation_bbox():
+        """AnnotationBbox gid is emitted as the SVG group id."""
+        from matplotlib.offsetbox import AnnotationBbox, OffsetImage
+    
+        fig, ax = plt.subplots()
+        imagebox = OffsetImage(np.ones((4, 4, 3)), zoom=2)
+        ab = AnnotationBbox(imagebox, (0.5, 0.5))
+        ab.set_gid("My_label")
+        ax.add_artist(ab)
+    
+        with BytesIO() as fd:
+            fig.savefig(fd, format="svg")
+            svg = fd.getvalue().decode("utf-8")
+    
+>       assert 'id="My_label"' in svg
+E       assert 'id="My_label"' in '<?xml version="1.0" encoding="utf-8" standalone="no"?>\n<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"\n  "http://www...transform="scale(1 -1) translate(0 -8.64)" x="291.2" y="-211.36" width="8.64" height="8.64"/>\n  </g>\n </g>\n</svg>\n'
+
+lib/matplotlib/tests/test_backend_svg.py:315: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  matplotlib.testing:__init__.py:38 Could not set locale to English/United States. Some date-related tests may fail.
+=========================== short test summary info ============================
+FAILED lib/matplotlib/tests/test_backend_svg.py::test_gid_annotation_bbox - a...
+1 failed in 0.24s
+exit code: 1

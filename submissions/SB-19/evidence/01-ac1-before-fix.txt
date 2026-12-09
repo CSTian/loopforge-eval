@@ -1,0 +1,8 @@
+$ MPLBACKEND=agg python checks/ac1.py
+(run with offsetbox.py from base commit a9ba9d5)
+gid in svg: False
+Traceback (most recent call last):
+  File "/workspace/checks/ac1.py", line 22, in <module>
+    assert present, 'AnnotationBbox gid "My_label" missing from SVG'
+AssertionError: AnnotationBbox gid "My_label" missing from SVG
+exit code: 1

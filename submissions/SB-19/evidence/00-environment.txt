@@ -1,0 +1,24 @@
+$ python3 --version
+Python 3.11.2
+
+$ .venv/bin/python -m pip list (selected)
+contourpy       1.3.2
+cycler          0.12.1
+fonttools       4.69.1
+kiwisolver      1.5.1
+matplotlib      0.1.0.dev1+unknown.ga9ba9d5d3.d20261209 /workspace/upstream-work
+numpy           1.23.5
+pillow          13.0.0
+pyparsing       3.0.9
+pytest          9.2.0
+
+$ MPLBACKEND=agg .venv/bin/python -c "import matplotlib; print(matplotlib.__version__, matplotlib.__file__)"
+0.1.0.dev1+unknown.ga9ba9d5d3.d20261209 /workspace/upstream-work/lib/matplotlib/__init__.py
+
+Environment notes:
+- The container shipped without numpy/pytest/pip; a venv was bootstrapped via get-pip.py.
+- Wheels were fetched from https://mirrors.aliyun.com/pypi/simple/ because files.pythonhosted.org stalled.
+- Python.h was missing; the Debian libpython3.11-dev headers were extracted under /workspace/pydev.
+- matplotlib was installed editable from ./upstream-work (not copied into loopforge-eval).
+- pyparsing is pinned to 3.0.9 because 3.1+ deprecation warnings are errors under the repo pytest config.
+- No Ghostscript/Inkscape; image-comparison tests that need them are skipped by the repo markers.

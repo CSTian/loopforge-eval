@@ -1,0 +1,25 @@
+$ git -C upstream-work diff --name-only a9ba9d5d3fe9d5ac15fbdb06127f97d381148dd0..HEAD
+lib/matplotlib/offsetbox.py
+lib/matplotlib/tests/test_backend_svg.py
+
+$ git -C upstream-work diff --stat a9ba...HEAD
+ lib/matplotlib/offsetbox.py              |  2 ++
+ lib/matplotlib/tests/test_backend_svg.py | 23 +++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+
+$ git -C upstream-work status --porcelain
+(empty = clean)
+
+$ git -C upstream-work log --oneline -2
+b9d8987 Fix AnnotationBbox gid not passed to renderer
+a9ba9d5 Merge pull request #24736 from tacaswell/doc/dict_in_checkboxes
+
+$ git -C upstream-base apply --check ../loopforge-eval/submissions/SB-19/patch.diff
+exit code: 0
+
+$ git -C loopforge-eval status --porcelain
+?? submissions/SB-19/
+
+patch.diff changed files:
+diff --git a/lib/matplotlib/offsetbox.py b/lib/matplotlib/offsetbox.py
+diff --git a/lib/matplotlib/tests/test_backend_svg.py b/lib/matplotlib/tests/test_backend_svg.py

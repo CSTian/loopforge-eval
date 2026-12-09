@@ -1,0 +1,3 @@
+$ MPLBACKEND=agg python checks/ac4.py
+AC-4 PASS
+exit code: 0
