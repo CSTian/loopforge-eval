@@ -1,0 +1,12 @@
+$ cd /workspace/upstream-work
+$ git diff --name-only cc183652bf6e1273e985e1c4b3cba79c896c1193..HEAD
+xarray/core/common.py
+xarray/core/variable.py
+xarray/tests/test_dataset.py
+
+$ git status --porcelain
+[git status exit code: 0]
+
+$ git log --oneline -2
+2ec0d42b Avoid loading lazy data when inspecting chunks
+cc183652 resolve the timeouts on RTD (#6727)

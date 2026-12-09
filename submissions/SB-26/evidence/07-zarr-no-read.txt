@@ -1,0 +1,8 @@
+$ cd /workspace/upstream-work && PYTHONPATH=. /workspace/.venv/bin/python - <<PY ... (local zarr store, block zarr reads, access .chunks/.chunksizes)
+type(_data): MemoryCachedArray
+has chunks on _data: False
+ds.chunks -> {}
+ds.chunksizes -> {}
+da.chunksizes -> {}
+OK: no zarr data read while accessing .chunks/.chunksizes
+[exit code: 0]

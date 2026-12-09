@@ -1,0 +1,45 @@
+$ cd /workspace/upstream-work && PYTHONPATH=. /workspace/.venv/bin/python -m pytest xarray/tests/test_backends.py -q -k "zarr or chunks"
+sssss......................X.......x.....s.............................. [ 27%]
+.X...........................................................X.......x.. [ 55%]
+...s...............................X.................................... [ 83%]
+.ssssssss................s............ssss                               [100%]
+=============================== warnings summary ===============================
+xarray/tests/test_backends.py::TestZarrDictStore::test_roundtrip_numpy_datetime_data
+xarray/tests/test_backends.py::TestZarrDictStore::test_roundtrip_timedelta_data
+xarray/tests/test_backends.py::TestZarrDirectoryStore::test_roundtrip_numpy_datetime_data
+xarray/tests/test_backends.py::TestZarrDirectoryStore::test_roundtrip_timedelta_data
+  /workspace/upstream-work/xarray/coding/times.py:585: RuntimeWarning: invalid value encountered in cast
+    int_num = np.array(num, dtype=np.int64)
+
+xarray/tests/test_backends.py::TestZarrDictStore::test_roundtrip_numpy_datetime_data
+xarray/tests/test_backends.py::TestZarrDictStore::test_roundtrip_numpy_datetime_data
+xarray/tests/test_backends.py::TestZarrDirectoryStore::test_roundtrip_numpy_datetime_data
+xarray/tests/test_backends.py::TestZarrDirectoryStore::test_roundtrip_numpy_datetime_data
+  /workspace/upstream-work/xarray/coding/times.py:237: RuntimeWarning: invalid value encountered in cast
+    flat_num_dates_ns_int = (flat_num_dates * _NS_PER_TIME_DELTA[delta]).astype(
+
+xarray/tests/test_backends.py::TestZarrDictStore::test_roundtrip_timedelta_data
+xarray/tests/test_backends.py::TestZarrDirectoryStore::test_roundtrip_timedelta_data
+  /workspace/.venv/lib/python3.11/site-packages/pandas/core/arrays/timedeltas.py:908: RuntimeWarning: invalid value encountered in cast
+    base = data.astype(np.int64)
+
+xarray/tests/test_backends.py::TestZarrDictStore::test_roundtrip_timedelta_data
+xarray/tests/test_backends.py::TestZarrDirectoryStore::test_roundtrip_timedelta_data
+  /workspace/.venv/lib/python3.11/site-packages/pandas/core/arrays/timedeltas.py:912: RuntimeWarning: invalid value encountered in cast
+    data = (base * m + (frac * m).astype(np.int64)).view("timedelta64[ns]")
+
+xarray/tests/test_backends.py::TestZarrDictStore::test_roundtrip_mask_and_scale[create_unsigned_masked_scaled_data-create_encoded_unsigned_masked_scaled_data]
+xarray/tests/test_backends.py::TestZarrDictStore::test_roundtrip_mask_and_scale[create_unsigned_masked_scaled_data-create_encoded_unsigned_masked_scaled_data]
+xarray/tests/test_backends.py::TestZarrDictStore::test_roundtrip_mask_and_scale[create_bad_unsigned_masked_scaled_data-create_bad_encoded_unsigned_masked_scaled_data]
+xarray/tests/test_backends.py::TestZarrDirectoryStore::test_roundtrip_mask_and_scale[create_unsigned_masked_scaled_data-create_encoded_unsigned_masked_scaled_data]
+xarray/tests/test_backends.py::TestZarrDirectoryStore::test_roundtrip_mask_and_scale[create_unsigned_masked_scaled_data-create_encoded_unsigned_masked_scaled_data]
+xarray/tests/test_backends.py::TestZarrDirectoryStore::test_roundtrip_mask_and_scale[create_bad_unsigned_masked_scaled_data-create_bad_encoded_unsigned_masked_scaled_data]
+  /workspace/upstream-work/xarray/coding/variables.py:167: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of 255 to int8 will fail in the future.
+  For the old behavior, usually:
+      np.array(value).astype(dtype)
+  will give the desired result (the cast overflows).
+    encoding["_FillValue"] = dtype.type(fv)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+232 passed, 20 skipped, 1076 deselected, 2 xfailed, 4 xpassed, 18 warnings in 4.81s
+[exit code: 0]
