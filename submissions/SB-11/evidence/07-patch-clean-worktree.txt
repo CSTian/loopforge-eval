@@ -1,0 +1,12 @@
+PASS scenario_issue_repro
+PASS scenario_queries_and_defer
+PASS scenario_concrete_control
+PASS scenario_proxy_root
+PASS scenario_pure_select_related
+PASS scenario_only_without_select_related
+PASS scenario_defer_proxy_relation
+PASS scenario_null_fk
+PASS scenario_multi_field_only
+PASS scenario_proxy_of_proxy
+PASS scenario_error_semantics
+SUMMARY 11/11 scenarios passed

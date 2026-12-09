@@ -222,6 +222,14 @@
       "V-10": "pass (scenario_null_fk)",
       "V-11": "pass (scenario_proxy_of_proxy)",
       "V-12": "pass (scenario_multi_field_only)"
+    },
+    "clean_base_worktree": {
+      "command": "git worktree add --detach <base>; git apply patch.diff; python3 verify_sb11.py",
+      "exit_code": 0,
+      "scenarios_passed": 11,
+      "scenarios_total": 11,
+      "result": "patch.diff applies cleanly to 5eb6a2b3 and all scenarios pass",
+      "evidence": "evidence/07-patch-clean-worktree.txt"
     }
   }
 }

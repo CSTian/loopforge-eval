@@ -40,3 +40,14 @@ git -C upstream-work diff 5eb6a2b33d70b9889e1cafa12594ad6f80773d3a..HEAD \
 git -C upstream-work apply --reverse --check \
   /workspace/loopforge-eval/submissions/SB-11/patch.diff
 # exit 0; patch contains 1 file, +1/-0, no test files
+
+## 7. clean-base worktree check of the delivered patch
+git -C upstream-work worktree add --detach /workspace/.verify-clean \
+  5eb6a2b33d70b9889e1cafa12594ad6f80773d3a
+cd /workspace/.verify-clean
+git apply --check /workspace/loopforge-eval/submissions/SB-11/patch.diff  # exit 0
+git apply /workspace/loopforge-eval/submissions/SB-11/patch.diff          # exit 0
+PYTHONPATH=/workspace/.verify-clean:/workspace/.deps python3 \
+  /workspace/loopforge-eval/submissions/SB-11/evidence/verify_sb11.py
+# exit 0; 11/11 scenarios passed on pristine base + patch.diff
+# evidence: 07-patch-clean-worktree.txt
