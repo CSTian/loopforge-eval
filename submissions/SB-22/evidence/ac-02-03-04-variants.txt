@@ -1,0 +1,13 @@
+$ cd upstream-work
+$ PYTHONPATH=. <venv-python> - <<"PY"  # variants: bad must raise InvalidURL, good must prepare
+OK bad: http://.example.com
+OK bad: http://.example.com/
+OK bad: http://.example.com:8080/path?q=1#frag
+OK bad: http://user:pass@.example.com/
+OK bad: http://..example.com/
+OK bad: b'http://.example.com'
+OK good: http://example.com -> http://example.com/
+OK good: http://sub.example.com/ -> http://sub.example.com/
+OK good: http://example.com. -> http://example.com./
+OK good: http://user:pass@example.com:8080/path?q=1#frag -> http://user:pass@example.com:8080/path?q=1#frag
+exit_code=0

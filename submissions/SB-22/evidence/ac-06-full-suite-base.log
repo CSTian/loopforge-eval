@@ -1,0 +1,446 @@
+[2026-12-09 09:22:31,662] WARNING in core: flasgger is not installed; serving the static landing page at / and skipping the Swagger UI and /spec.json.
+..............FFFFFFFF.................................................. [ 12%]
+...............................................................Epytest-httpbin server hit an exception serving request: [SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:992)
+attempting to ignore so the rest of the tests can run
+........ [ 25%]
+..................................................................127.0.0.1 - - [09/Dec/2026 09:23:22] "GET /get HTTP/1.1" 200 272
+...... [ 38%]
+..........x............................................................. [ 51%]
+................F.....................................s......s.......... [ 64%]
+........................................................................ [ 77%]
+........................................................................ [ 90%]
+.......................................ssssssssss.....                   [100%]
+==================================== ERRORS ====================================
+______________ ERROR at setup of TestRequests.test_https_warnings ______________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7fe8c00c28d0>, _basetemp=PosixP...workspace/.agentflow/tmp/dsh-gbd-auto-implement/pytest-of-node/pytest-4'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture
+    def nosan_server(tmp_path_factory):
+        # delay importing until the fixture in order to make it possible
+        # to deselect the test via command-line when trustme is not available
+        import trustme
+    
+        tmpdir = tmp_path_factory.mktemp("certs")
+        ca = trustme.CA()
+        # only commonName, no subjectAltName
+>       server_cert = ca.issue_cert(common_name=u"localhost")
+
+tests/conftest.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../venv/lib/python3.11/site-packages/trustme/__init__.py:412: in issue_cert
+    x509.SubjectAlternativeName(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'SubjectAlternativeName' object has no attribute '_general_names'") raised in repr()] SubjectAlternativeName object at 0x7fe8bfd3ed50>
+general_names = []
+
+    def __init__(self, general_names: Iterable[GeneralName]) -> None:
+        general_names = list(general_names)
+        if not general_names:
+>           raise ValueError("general_names must be a non-empty list")
+E           ValueError: general_names must be a non-empty list
+
+../venv/lib/python3.11/site-packages/cryptography/x509/extensions.py:1674: ValueError
+=================================== FAILURES ===================================
+_______________ test_use_proxy_from_environment[http_proxy-http] _______________
+
+httpbin = <function prepare_url.<locals>.inner at 0x7fe8bfddab60>
+var = 'http_proxy', scheme = 'http'
+
+    @pytest.mark.parametrize("var,scheme", _proxy_combos)
+    def test_use_proxy_from_environment(httpbin, var, scheme):
+        url = "{}://httpbin.org".format(scheme)
+        fake_proxy = Server()  # do nothing with the requests; just close the socket
+        with fake_proxy as (host, port):
+            proxy_url = "socks5://{}:{}".format(host, port)
+            kwargs = {var: proxy_url}
+            with override_environ(**kwargs):
+                # fake proxy's lack of response will cause a ConnectionError
+                with pytest.raises(requests.exceptions.ConnectionError):
+>                   requests.get(url)
+
+tests/test_lowlevel.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+requests/api.py:75: in get
+    return request('get', url, params=params, **kwargs)
+requests/api.py:61: in request
+    return session.request(method=method, url=url, **kwargs)
+requests/sessions.py:529: in request
+    resp = self.send(prep, **send_kwargs)
+requests/sessions.py:645: in send
+    r = adapter.send(request, **kwargs)
+requests/adapters.py:413: in send
+    conn = self.get_connection(request.url, proxies)
+requests/adapters.py:310: in get_connection
+    proxy_manager = self.proxy_manager_for(proxy)
+requests/adapters.py:183: in proxy_manager_for
+    manager = self.proxy_manager[proxy] = SOCKSProxyManager(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('socks5://localhost:40385',)
+kwargs = {'block': False, 'maxsize': 10, 'num_pools': 10, 'password': '', ...}
+
+    def SOCKSProxyManager(*args, **kwargs):
+>       raise InvalidSchema("Missing dependencies for SOCKS support.")
+E       requests.exceptions.InvalidSchema: Missing dependencies for SOCKS support.
+
+requests/adapters.py:48: InvalidSchema
+______________ test_use_proxy_from_environment[https_proxy-https] ______________
+
+httpbin = <function prepare_url.<locals>.inner at 0x7fe8bfddb600>
+var = 'https_proxy', scheme = 'https'
+
+    @pytest.mark.parametrize("var,scheme", _proxy_combos)
+    def test_use_proxy_from_environment(httpbin, var, scheme):
+        url = "{}://httpbin.org".format(scheme)
+        fake_proxy = Server()  # do nothing with the requests; just close the socket
+        with fake_proxy as (host, port):
+            proxy_url = "socks5://{}:{}".format(host, port)
+            kwargs = {var: proxy_url}
+            with override_environ(**kwargs):
+                # fake proxy's lack of response will cause a ConnectionError
+                with pytest.raises(requests.exceptions.ConnectionError):
+>                   requests.get(url)
+
+tests/test_lowlevel.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+requests/api.py:75: in get
+    return request('get', url, params=params, **kwargs)
+requests/api.py:61: in request
+    return session.request(method=method, url=url, **kwargs)
+requests/sessions.py:529: in request
+    resp = self.send(prep, **send_kwargs)
+requests/sessions.py:645: in send
+    r = adapter.send(request, **kwargs)
+requests/adapters.py:413: in send
+    conn = self.get_connection(request.url, proxies)
+requests/adapters.py:310: in get_connection
+    proxy_manager = self.proxy_manager_for(proxy)
+requests/adapters.py:183: in proxy_manager_for
+    manager = self.proxy_manager[proxy] = SOCKSProxyManager(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('socks5://localhost:35799',)
+kwargs = {'block': False, 'maxsize': 10, 'num_pools': 10, 'password': '', ...}
+
+    def SOCKSProxyManager(*args, **kwargs):
+>       raise InvalidSchema("Missing dependencies for SOCKS support.")
+E       requests.exceptions.InvalidSchema: Missing dependencies for SOCKS support.
+
+requests/adapters.py:48: InvalidSchema
+_______________ test_use_proxy_from_environment[all_proxy-http] ________________
+
+httpbin = <function prepare_url.<locals>.inner at 0x7fe8bfddbb00>
+var = 'all_proxy', scheme = 'http'
+
+    @pytest.mark.parametrize("var,scheme", _proxy_combos)
+    def test_use_proxy_from_environment(httpbin, var, scheme):
+        url = "{}://httpbin.org".format(scheme)
+        fake_proxy = Server()  # do nothing with the requests; just close the socket
+        with fake_proxy as (host, port):
+            proxy_url = "socks5://{}:{}".format(host, port)
+            kwargs = {var: proxy_url}
+            with override_environ(**kwargs):
+                # fake proxy's lack of response will cause a ConnectionError
+                with pytest.raises(requests.exceptions.ConnectionError):
+>                   requests.get(url)
+
+tests/test_lowlevel.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+requests/api.py:75: in get
+    return request('get', url, params=params, **kwargs)
+requests/api.py:61: in request
+    return session.request(method=method, url=url, **kwargs)
+requests/sessions.py:529: in request
+    resp = self.send(prep, **send_kwargs)
+requests/sessions.py:645: in send
+    r = adapter.send(request, **kwargs)
+requests/adapters.py:413: in send
+    conn = self.get_connection(request.url, proxies)
+requests/adapters.py:310: in get_connection
+    proxy_manager = self.proxy_manager_for(proxy)
+requests/adapters.py:183: in proxy_manager_for
+    manager = self.proxy_manager[proxy] = SOCKSProxyManager(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('socks5://localhost:57595',)
+kwargs = {'block': False, 'maxsize': 10, 'num_pools': 10, 'password': '', ...}
+
+    def SOCKSProxyManager(*args, **kwargs):
+>       raise InvalidSchema("Missing dependencies for SOCKS support.")
+E       requests.exceptions.InvalidSchema: Missing dependencies for SOCKS support.
+
+requests/adapters.py:48: InvalidSchema
+_______________ test_use_proxy_from_environment[all_proxy-https] _______________
+
+httpbin = <function prepare_url.<locals>.inner at 0x7fe8bfce42c0>
+var = 'all_proxy', scheme = 'https'
+
+    @pytest.mark.parametrize("var,scheme", _proxy_combos)
+    def test_use_proxy_from_environment(httpbin, var, scheme):
+        url = "{}://httpbin.org".format(scheme)
+        fake_proxy = Server()  # do nothing with the requests; just close the socket
+        with fake_proxy as (host, port):
+            proxy_url = "socks5://{}:{}".format(host, port)
+            kwargs = {var: proxy_url}
+            with override_environ(**kwargs):
+                # fake proxy's lack of response will cause a ConnectionError
+                with pytest.raises(requests.exceptions.ConnectionError):
+>                   requests.get(url)
+
+tests/test_lowlevel.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+requests/api.py:75: in get
+    return request('get', url, params=params, **kwargs)
+requests/api.py:61: in request
+    return session.request(method=method, url=url, **kwargs)
+requests/sessions.py:529: in request
+    resp = self.send(prep, **send_kwargs)
+requests/sessions.py:645: in send
+    r = adapter.send(request, **kwargs)
+requests/adapters.py:413: in send
+    conn = self.get_connection(request.url, proxies)
+requests/adapters.py:310: in get_connection
+    proxy_manager = self.proxy_manager_for(proxy)
+requests/adapters.py:183: in proxy_manager_for
+    manager = self.proxy_manager[proxy] = SOCKSProxyManager(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('socks5://localhost:59147',)
+kwargs = {'block': False, 'maxsize': 10, 'num_pools': 10, 'password': '', ...}
+
+    def SOCKSProxyManager(*args, **kwargs):
+>       raise InvalidSchema("Missing dependencies for SOCKS support.")
+E       requests.exceptions.InvalidSchema: Missing dependencies for SOCKS support.
+
+requests/adapters.py:48: InvalidSchema
+_______________ test_use_proxy_from_environment[HTTP_PROXY-http] _______________
+
+httpbin = <function prepare_url.<locals>.inner at 0x7fe8bfce49a0>
+var = 'HTTP_PROXY', scheme = 'http'
+
+    @pytest.mark.parametrize("var,scheme", _proxy_combos)
+    def test_use_proxy_from_environment(httpbin, var, scheme):
+        url = "{}://httpbin.org".format(scheme)
+        fake_proxy = Server()  # do nothing with the requests; just close the socket
+        with fake_proxy as (host, port):
+            proxy_url = "socks5://{}:{}".format(host, port)
+            kwargs = {var: proxy_url}
+            with override_environ(**kwargs):
+                # fake proxy's lack of response will cause a ConnectionError
+                with pytest.raises(requests.exceptions.ConnectionError):
+>                   requests.get(url)
+
+tests/test_lowlevel.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+requests/api.py:75: in get
+    return request('get', url, params=params, **kwargs)
+requests/api.py:61: in request
+    return session.request(method=method, url=url, **kwargs)
+requests/sessions.py:529: in request
+    resp = self.send(prep, **send_kwargs)
+requests/sessions.py:645: in send
+    r = adapter.send(request, **kwargs)
+requests/adapters.py:413: in send
+    conn = self.get_connection(request.url, proxies)
+requests/adapters.py:310: in get_connection
+    proxy_manager = self.proxy_manager_for(proxy)
+requests/adapters.py:183: in proxy_manager_for
+    manager = self.proxy_manager[proxy] = SOCKSProxyManager(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('socks5://localhost:50523',)
+kwargs = {'block': False, 'maxsize': 10, 'num_pools': 10, 'password': '', ...}
+
+    def SOCKSProxyManager(*args, **kwargs):
+>       raise InvalidSchema("Missing dependencies for SOCKS support.")
+E       requests.exceptions.InvalidSchema: Missing dependencies for SOCKS support.
+
+requests/adapters.py:48: InvalidSchema
+______________ test_use_proxy_from_environment[HTTPS_PROXY-https] ______________
+
+httpbin = <function prepare_url.<locals>.inner at 0x7fe8bfce4e00>
+var = 'HTTPS_PROXY', scheme = 'https'
+
+    @pytest.mark.parametrize("var,scheme", _proxy_combos)
+    def test_use_proxy_from_environment(httpbin, var, scheme):
+        url = "{}://httpbin.org".format(scheme)
+        fake_proxy = Server()  # do nothing with the requests; just close the socket
+        with fake_proxy as (host, port):
+            proxy_url = "socks5://{}:{}".format(host, port)
+            kwargs = {var: proxy_url}
+            with override_environ(**kwargs):
+                # fake proxy's lack of response will cause a ConnectionError
+                with pytest.raises(requests.exceptions.ConnectionError):
+>                   requests.get(url)
+
+tests/test_lowlevel.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+requests/api.py:75: in get
+    return request('get', url, params=params, **kwargs)
+requests/api.py:61: in request
+    return session.request(method=method, url=url, **kwargs)
+requests/sessions.py:529: in request
+    resp = self.send(prep, **send_kwargs)
+requests/sessions.py:645: in send
+    r = adapter.send(request, **kwargs)
+requests/adapters.py:413: in send
+    conn = self.get_connection(request.url, proxies)
+requests/adapters.py:310: in get_connection
+    proxy_manager = self.proxy_manager_for(proxy)
+requests/adapters.py:183: in proxy_manager_for
+    manager = self.proxy_manager[proxy] = SOCKSProxyManager(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('socks5://localhost:51373',)
+kwargs = {'block': False, 'maxsize': 10, 'num_pools': 10, 'password': '', ...}
+
+    def SOCKSProxyManager(*args, **kwargs):
+>       raise InvalidSchema("Missing dependencies for SOCKS support.")
+E       requests.exceptions.InvalidSchema: Missing dependencies for SOCKS support.
+
+requests/adapters.py:48: InvalidSchema
+_______________ test_use_proxy_from_environment[ALL_PROXY-http] ________________
+
+httpbin = <function prepare_url.<locals>.inner at 0x7fe8bfce5120>
+var = 'ALL_PROXY', scheme = 'http'
+
+    @pytest.mark.parametrize("var,scheme", _proxy_combos)
+    def test_use_proxy_from_environment(httpbin, var, scheme):
+        url = "{}://httpbin.org".format(scheme)
+        fake_proxy = Server()  # do nothing with the requests; just close the socket
+        with fake_proxy as (host, port):
+            proxy_url = "socks5://{}:{}".format(host, port)
+            kwargs = {var: proxy_url}
+            with override_environ(**kwargs):
+                # fake proxy's lack of response will cause a ConnectionError
+                with pytest.raises(requests.exceptions.ConnectionError):
+>                   requests.get(url)
+
+tests/test_lowlevel.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+requests/api.py:75: in get
+    return request('get', url, params=params, **kwargs)
+requests/api.py:61: in request
+    return session.request(method=method, url=url, **kwargs)
+requests/sessions.py:529: in request
+    resp = self.send(prep, **send_kwargs)
+requests/sessions.py:645: in send
+    r = adapter.send(request, **kwargs)
+requests/adapters.py:413: in send
+    conn = self.get_connection(request.url, proxies)
+requests/adapters.py:310: in get_connection
+    proxy_manager = self.proxy_manager_for(proxy)
+requests/adapters.py:183: in proxy_manager_for
+    manager = self.proxy_manager[proxy] = SOCKSProxyManager(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('socks5://localhost:51183',)
+kwargs = {'block': False, 'maxsize': 10, 'num_pools': 10, 'password': '', ...}
+
+    def SOCKSProxyManager(*args, **kwargs):
+>       raise InvalidSchema("Missing dependencies for SOCKS support.")
+E       requests.exceptions.InvalidSchema: Missing dependencies for SOCKS support.
+
+requests/adapters.py:48: InvalidSchema
+_______________ test_use_proxy_from_environment[ALL_PROXY-https] _______________
+
+httpbin = <function prepare_url.<locals>.inner at 0x7fe8bfddb380>
+var = 'ALL_PROXY', scheme = 'https'
+
+    @pytest.mark.parametrize("var,scheme", _proxy_combos)
+    def test_use_proxy_from_environment(httpbin, var, scheme):
+        url = "{}://httpbin.org".format(scheme)
+        fake_proxy = Server()  # do nothing with the requests; just close the socket
+        with fake_proxy as (host, port):
+            proxy_url = "socks5://{}:{}".format(host, port)
+            kwargs = {var: proxy_url}
+            with override_environ(**kwargs):
+                # fake proxy's lack of response will cause a ConnectionError
+                with pytest.raises(requests.exceptions.ConnectionError):
+>                   requests.get(url)
+
+tests/test_lowlevel.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+requests/api.py:75: in get
+    return request('get', url, params=params, **kwargs)
+requests/api.py:61: in request
+    return session.request(method=method, url=url, **kwargs)
+requests/sessions.py:529: in request
+    resp = self.send(prep, **send_kwargs)
+requests/sessions.py:645: in send
+    r = adapter.send(request, **kwargs)
+requests/adapters.py:413: in send
+    conn = self.get_connection(request.url, proxies)
+requests/adapters.py:310: in get_connection
+    proxy_manager = self.proxy_manager_for(proxy)
+requests/adapters.py:183: in proxy_manager_for
+    manager = self.proxy_manager[proxy] = SOCKSProxyManager(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('socks5://localhost:58335',)
+kwargs = {'block': False, 'maxsize': 10, 'num_pools': 10, 'password': '', ...}
+
+    def SOCKSProxyManager(*args, **kwargs):
+>       raise InvalidSchema("Missing dependencies for SOCKS support.")
+E       requests.exceptions.InvalidSchema: Missing dependencies for SOCKS support.
+
+requests/adapters.py:48: InvalidSchema
+_ TestPreparingURLs.test_redirecting_to_bad_url[http://localhost:-1-InvalidURL] _
+
+self = <tests.test_requests.TestPreparingURLs object at 0x7fe8bfeb6690>
+httpbin = <function prepare_url.<locals>.inner at 0x7fe8bde96840>
+url = 'http://localhost:-1'
+exception = <class 'requests.exceptions.InvalidURL'>
+
+    @pytest.mark.parametrize(
+        'url, exception',
+        (
+            ('http://localhost:-1', InvalidURL),
+        )
+    )
+    def test_redirecting_to_bad_url(self, httpbin, url, exception):
+>       with pytest.raises(exception):
+E       Failed: DID NOT RAISE <class 'requests.exceptions.InvalidURL'>
+
+tests/test_requests.py:2506: Failed
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/wsgiref/handlers.py", line 137, in run
+    self.result = application(self.environ, self.start_response)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.agentflow/tmp/venv/lib/python3.11/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.agentflow/tmp/venv/lib/python3.11/site-packages/flask/app.py", line 1518, in wsgi_app
+    return response(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.agentflow/tmp/venv/lib/python3.11/site-packages/werkzeug/wrappers/response.py", line 576, in __call__
+    app_iter, status, headers = self.get_wsgi_response(environ)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.agentflow/tmp/venv/lib/python3.11/site-packages/werkzeug/wrappers/response.py", line 562, in get_wsgi_response
+    headers = self.get_wsgi_headers(environ)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.agentflow/tmp/venv/lib/python3.11/site-packages/werkzeug/wrappers/response.py", line 481, in get_wsgi_headers
+    location = iri_to_uri(location)
+               ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.agentflow/tmp/venv/lib/python3.11/site-packages/werkzeug/urls.py", line 159, in iri_to_uri
+    if parts.port is not None:
+       ^^^^^^^^^^
+  File "/usr/lib/python3.11/urllib/parse.py", line 182, in port
+    raise ValueError(f"Port could not be cast to integer value as {port!r}")
+ValueError: Port could not be cast to integer value as '-1'
+127.0.0.1 - - [09/Dec/2026 09:23:52] "GET /redirect-to?url=http%3A%2F%2Flocalhost%3A-1 HTTP/1.1" 500 59
+=========================== short test summary info ============================
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[http_proxy-http]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[https_proxy-https]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[all_proxy-http]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[all_proxy-https]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[HTTP_PROXY-http]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[HTTPS_PROXY-https]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[ALL_PROXY-http]
+FAILED tests/test_lowlevel.py::test_use_proxy_from_environment[ALL_PROXY-https]
+FAILED tests/test_requests.py::TestPreparingURLs::test_redirecting_to_bad_url[http://localhost:-1-InvalidURL]
+ERROR tests/test_requests.py::TestRequests::test_https_warnings - ValueError:...
+9 failed, 535 passed, 12 skipped, 1 xfailed, 1 error in 101.14s (0:01:41)

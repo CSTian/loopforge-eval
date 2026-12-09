@@ -1,0 +1,15 @@
+# AC-07: final diff scope
+$ cd upstream-work
+$ GIT_CONFIG_COUNT=0 git diff --name-only 39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e..HEAD
+requests/models.py
+tests/test_requests.py
+exit_code=0
+
+$ GIT_CONFIG_COUNT=0 git diff --stat 39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e..HEAD
+ requests/models.py     |  2 +-
+ tests/test_requests.py | 24 +++++++++++++++++++++++-
+ 2 files changed, 24 insertions(+), 2 deletions(-)
+
+Review: only requests/models.py (one-line behaviour change) and
+tests/test_requests.py (2 params appended, 5 leading-dot variants, 1 trailing-dot).
+No existing test parameter was removed or weakened.

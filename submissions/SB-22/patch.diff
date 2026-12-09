@@ -1,0 +1,55 @@
+diff --git a/requests/models.py b/requests/models.py
+index e7d292d..d863881 100644
+--- a/requests/models.py
++++ b/requests/models.py
+@@ -403,7 +403,7 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):
+                 host = self._get_idna_encoded_host(host)
+             except UnicodeError:
+                 raise InvalidURL('URL has an invalid label.')
+-        elif host.startswith(u'*'):
++        elif host.startswith((u'*', u'.')):
+             raise InvalidURL('URL has an invalid label.')
+ 
+         # Carefully reconstruct the network location
+diff --git a/tests/test_requests.py b/tests/test_requests.py
+index 463e8bf..5c9cf1b 100644
+--- a/tests/test_requests.py
++++ b/tests/test_requests.py
+@@ -2488,7 +2488,9 @@ class TestPreparingURLs(object):
+             b"http://*",
+             u"http://*.google.com",
+             u"http://*",
+-            u"http://☃.net/"
++            u"http://☃.net/",
++            b"http://.example.com",
++            u"http://.example.com"
+         )
+     )
+     def test_preparing_bad_url(self, url):
+@@ -2496,6 +2498,26 @@ class TestPreparingURLs(object):
+         with pytest.raises(requests.exceptions.InvalidURL):
+             r.prepare()
+ 
++    @pytest.mark.parametrize(
++        'url',
++        (
++            u"http://.example.com/",
++            u"http://.example.com:8080/path?q=1#frag",
++            u"http://user:pass@.example.com/",
++            u"http://..example.com/",
++            b"http://.example.com",
++        )
++    )
++    def test_preparing_url_with_leading_dot_host_raises_invalid_url(self, url):
++        r = requests.Request('GET', url=url)
++        with pytest.raises(InvalidURL) as excinfo:
++            r.prepare()
++        assert 'URL has an invalid label.' in str(excinfo.value)
++
++    def test_preparing_url_with_trailing_dot_host_is_allowed(self):
++        p = requests.Request('GET', url=u'http://example.com.').prepare()
++        assert p.url == u'http://example.com./'
++
+     @pytest.mark.parametrize(
+         'url, exception',
+         (

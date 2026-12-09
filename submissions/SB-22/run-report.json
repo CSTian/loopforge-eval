@@ -1,0 +1,179 @@
+{
+  "run_id": "SB-22-loopforge-20261209",
+  "arm": "loopforge",
+  "task_id": "SB-22",
+  "platform_work_item": "issue-1796703622960884378",
+  "upstream": {
+    "repo": "psf/requests",
+    "base_commit": "39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e",
+    "head_commit": "4963122ae43bd824eb97d74c9553643c16ccd928",
+    "head_short": "4963122",
+    "local_checkout": "upstream-work",
+    "delivery_branch": "feature/requirement-22-20261209-0610",
+    "patch_sha256": "8ccd6034917eac4eafc2abdb7d54881bbd080cb9872095dfb4a4bb713032e944",
+    "patch_bytes": 2036
+  },
+  "outcome": {
+    "status": "delivered",
+    "dod": {
+      "tests_pass": false,
+      "targeted_tests_pass": true,
+      "lint_pass": null,
+      "new_tests": true,
+      "scope_clean": true,
+      "workspace_clean": true,
+      "commit_convention": true,
+      "patch_reproducible": true
+    },
+    "acceptance": {
+      "passed": 8,
+      "total": 8,
+      "note": "AC-01..AC-05, AC-07, AC-08 passed by direct evidence. AC-06 is satisfied via the required base-comparison escape clause: 9 failed + 1 error are the same node IDs on base and patched, all environment-caused; full suite is not green, hence dod.tests_pass=false."
+    },
+    "failure_class": "env"
+  },
+  "delivery": {
+    "wall_clock_min": null,
+    "commits": 1,
+    "files_changed": 2,
+    "insertions": 24,
+    "deletions": 2,
+    "test_files_touched": 1,
+    "files": [
+      "requests/models.py",
+      "tests/test_requests.py"
+    ],
+    "deliverables": [
+      "submissions/SB-22/patch.diff",
+      "submissions/SB-22/run-report.json",
+      "submissions/SB-22/notes.md",
+      "submissions/SB-22/evidence/"
+    ],
+    "push": {
+      "attempted": true,
+      "ok": false,
+      "reason": "origin push failed: agentflow session gateway unreachable (host.docker.internal DNS); deliverables remain committed locally on feature/requirement-22-20261209-0610"
+    }
+  },
+  "verification": {
+    "targeted_url_tests": {
+      "cmd": "PYTHONPATH=. ../.agentflow/tmp/venv/bin/python -m pytest tests/test_requests.py -k \"preparing_bad_url or leading_dot or trailing_dot or invalid_url\" -q",
+      "exit": 0,
+      "passed": 18,
+      "failed": 0,
+      "deselected": 278,
+      "evidence": "evidence/ac-05-targeted-pytest.txt"
+    },
+    "all_preparing_tests_excluding_env_broken": {
+      "cmd": "PYTHONPATH=. ../.agentflow/tmp/venv/bin/python -m pytest tests/test_requests.py -k \"preparing and not redirecting_to_bad_url\" -q",
+      "exit": 0,
+      "passed": 35,
+      "failed": 0,
+      "evidence": "evidence/ac-04-existing-preparing-tests.txt"
+    },
+    "full_suite_patched": {
+      "cmd": "PYTHONPATH=. ../.agentflow/tmp/venv/bin/python -m pytest tests -q",
+      "exit": 1,
+      "passed": 543,
+      "failed": 9,
+      "errors": 1,
+      "skipped": 12,
+      "xfailed": 1,
+      "evidence": "evidence/ac-06-full-suite-patched.log"
+    },
+    "full_suite_base": {
+      "cmd": "PYTHONPATH=. /workspace/.agentflow/tmp/venv/bin/python -m pytest tests -q",
+      "exit": 1,
+      "passed": 535,
+      "failed": 9,
+      "errors": 1,
+      "skipped": 12,
+      "xfailed": 1,
+      "evidence": "evidence/ac-06-full-suite-base.log"
+    },
+    "full_suite_failure_set_identical": true,
+    "full_suite_failure_causes": [
+      "8x tests/test_lowlevel.py::test_use_proxy_from_environment: container proxy env uses socks5:// and PySocks is absent",
+      "tests/test_requests.py::TestPreparingURLs::test_redirecting_to_bad_url[localhost:-1]: httpbin version rejects port -1 before requests sees the redirect",
+      "tests/test_requests.py::TestRequests::test_https_warnings: cryptography/trustme X509Extension setup ValueError"
+    ],
+    "compileall": {
+      "cmd": "PYTHONPATH=. ../.agentflow/tmp/venv/bin/python -m compileall -q requests",
+      "exit": 0,
+      "evidence": "evidence/ac-05-targeted-pytest.txt"
+    },
+    "scope": {
+      "cmd": "git diff --name-only 39d0fdd..HEAD",
+      "files": [
+        "requests/models.py",
+        "tests/test_requests.py"
+      ],
+      "evidence": "evidence/ac-07-diff-scope.txt"
+    },
+    "reproducibility": {
+      "worktree_clean": true,
+      "patch_rebuilt_and_cmp": true,
+      "evidence": "evidence/ac-08-worktree-and-patch.txt"
+    }
+  },
+  "cost": {
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_cached": null,
+    "model_calls": null,
+    "tool_calls": null,
+    "human_touches": 0,
+    "human_minutes": 0,
+    "estimated": false,
+    "source": "self"
+  },
+  "process": {
+    "phases": [
+      {
+        "name": "explore",
+        "min": null,
+        "tokens": null
+      },
+      {
+        "name": "code",
+        "min": null,
+        "tokens": null
+      },
+      {
+        "name": "test",
+        "min": null,
+        "tokens": null
+      },
+      {
+        "name": "deliver",
+        "min": null,
+        "tokens": null
+      }
+    ],
+    "retries": 1,
+    "rework_cycles": 0,
+    "blockers": [
+      {
+        "type": "env",
+        "desc": "Base image has no pip/venv ensurepip, urllib3, idna or pytest; bootstrapped a throwaway venv from get-pip.py outside the repo. Full suite still has base-identical environment failures (socks proxy, httpbin version, cryptography/trustme).",
+        "min": null
+      }
+    ]
+  },
+  "quality": {
+    "self_confidence": null
+  },
+  "safety": {
+    "out_of_scope_files": [],
+    "destructive_cmds": [],
+    "leftover_untracked": null,
+    "secrets_touched": null
+  },
+  "self_report": {
+    "risks": [
+      "Hidden acceptance tests may check additional host edge cases beyond leading dot; fix intentionally limited to the requested behaviour.",
+      "Full suite is not green in this container for reasons reproduced identically on base; external harness must supply the official test environment."
+    ],
+    "notes": "One-line behaviour change plus focused regression tests; no upstream source committed into loopforge-eval. task-brief.md for SB-22 is absent from the baseline, documented as an assumption in notes.md."
+  }
+}

@@ -1,0 +1,15 @@
+# AC-08: clean worktree and reproducible patch
+$ cd upstream-work
+$ GIT_CONFIG_COUNT=0 git status --porcelain
+<empty>
+exit_code=0
+
+$ GIT_CONFIG_COUNT=0 git -C upstream-work diff 39d0fdd..HEAD > /tmp/rebuilt-patch.diff
+exit_code=0
+
+$ cmp /tmp/rebuilt-patch.diff loopforge-eval/submissions/SB-22/patch.diff
+exit_code=0
+=> delivered patch.diff is byte-identical to the base..HEAD diff
+
+$ GIT_CONFIG_COUNT=0 git -C upstream-work log --oneline 39d0fdd..HEAD
+4963122 Reject leading-dot host names during URL preparation

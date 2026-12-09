@@ -1,0 +1,4 @@
+requests from: /workspace/upstream-work/requests/__init__.py
+requests version: 2.26.0
+BASE prepare result: http://.example.com/
+BASE get: unexpected urllib3.exceptions.LocationParseError : Failed to parse: '.example.com', label empty or too long
